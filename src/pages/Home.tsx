@@ -1,14 +1,19 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import PokemonCard from "@/components/PokemonCard";
 import SearchBar from "@/components/SearchBar";
 import TypeFilter from "@/components/TypeFilter";
+import CollectionFilter from "@/components/CollectionFilter";
+import FavouriteFilter from "@/components/FavouriteFilter";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
   useGetPokemonListQuery,
   useLazyGetPokemonByNameQuery,
 } from "@/store/services/pokemonApi";
-import { setGenerationLimit } from "@/store/slices/filtersSlice";
+import {
+  setCollectionFilterId,
+  setGenerationLimit,
+} from "@/store/slices/filtersSlice";
 import { getIdFromUrl } from "@/utils/typeColors";
 import type { Pokemon, PokemonType } from "@/types/pokemon";
 
@@ -25,8 +30,15 @@ const GENERATIONS = [
 
 export default function Home() {
   const dispatch = useAppDispatch();
-  const { search, types, sort, generationLimit } = useAppSelector(
-    (s) => s.filters
+  const { search, types, favouritesOnly, sort, generationLimit, collectionFilterId } =
+    useAppSelector((s) => s.filters);
+
+  const collections = useAppSelector((s) => s.collections.collections);
+  const savedFavourites = useAppSelector((s) => s.favorites.favourites);
+
+  const favouriteNameSet = useMemo(
+    () => new Set(savedFavourites.map((f) => f.name)),
+    [savedFavourites]
   );
 
   const { data, isLoading, isError, refetch } = useGetPokemonListQuery({
@@ -37,14 +49,67 @@ export default function Home() {
   const [typedPokemon, setTypedPokemon] = useState<Record<string, PokemonType[]>>(
     {}
   );
+  const typedPokemonRef = useRef(typedPokemon);
+  typedPokemonRef.current = typedPokemon;
+
   const [triggerGet] = useLazyGetPokemonByNameQuery();
   const [visible, setVisible] = useState(PAGE_SIZE);
+
+  useEffect(() => {
+    if (!collectionFilterId) return;
+    const exists = collections.some((c) => c.id === collectionFilterId);
+    if (!exists) dispatch(setCollectionFilterId(null));
+  }, [collectionFilterId, collections, dispatch]);
 
   // Lazy-load types for filtering when a type filter is active.
   // We only fetch detail-records for items that are candidates after name/id filter.
   const filteredByNameAndId = useMemo(() => {
-    if (!data) return [];
     const q = search.trim().toLowerCase();
+
+    if (collectionFilterId) {
+      const col = collections.find((c) => c.id === collectionFilterId);
+      if (!col || !data) return [];
+
+      const urlByName = new Map(data.results.map((r) => [r.name, r.url]));
+      let list = col.pokemonNames.map((name) => ({
+        name,
+        id: urlByName.has(name) ? getIdFromUrl(urlByName.get(name)!) : 0,
+      }));
+
+      if (q) {
+        list = list.filter(
+          (p) =>
+            p.name.includes(q) ||
+            String(p.id) === q ||
+            (p.id > 0 &&
+              String(p.id).padStart(3, "0") === q.padStart(3, "0"))
+        );
+      }
+
+      switch (sort) {
+        case "id-desc":
+          list.sort((a, b) => {
+            if (a.id > 0 && b.id > 0 && a.id !== b.id) return b.id - a.id;
+            return b.name.localeCompare(a.name);
+          });
+          break;
+        case "name-asc":
+          list.sort((a, b) => a.name.localeCompare(b.name));
+          break;
+        case "name-desc":
+          list.sort((a, b) => b.name.localeCompare(a.name));
+          break;
+        default:
+          list.sort((a, b) => {
+            if (a.id > 0 && b.id > 0 && a.id !== b.id) return a.id - b.id;
+            return a.name.localeCompare(b.name);
+          });
+      }
+
+      return list;
+    }
+
+    if (!data) return [];
     let list = data.results.map((r) => ({
       name: r.name,
       id: getIdFromUrl(r.url),
@@ -74,9 +139,9 @@ export default function Home() {
     }
 
     return list;
-  }, [data, search, sort]);
+  }, [data, search, sort, collectionFilterId, collections]);
 
-  const finalList = useMemo(() => {
+  const listAfterTypes = useMemo(() => {
     if (types.length === 0) return filteredByNameAndId;
     return filteredByNameAndId.filter((p) => {
       const t = typedPokemon[p.name];
@@ -85,35 +150,59 @@ export default function Home() {
     });
   }, [filteredByNameAndId, types, typedPokemon]);
 
-  // Prefetch types for items in view when a type filter is active.
+  const finalList = useMemo(() => {
+    if (!favouritesOnly) return listAfterTypes;
+    return listAfterTypes.filter((p) => favouriteNameSet.has(p.name));
+  }, [listAfterTypes, favouritesOnly, favouriteNameSet]);
+
+  // Prefetch typings for type filter. Omit `typedPokemon` from deps: each merge
+  // restarted the old effect (cleanup aborted in-flight work), so filtering broke.
   useEffect(() => {
     if (types.length === 0) return;
+
     const toFetch = filteredByNameAndId
       .slice(0, 200)
       .map((p) => p.name)
-      .filter((n) => !(n in typedPokemon));
+      .filter((n) => !(n in typedPokemonRef.current));
     if (toFetch.length === 0) return;
+
     let cancelled = false;
+    const CONCURRENCY = 8;
+
     (async () => {
-      const next: Record<string, PokemonType[]> = {};
-      for (const name of toFetch) {
-        try {
-          const res = await triggerGet(name, true).unwrap();
-          if (cancelled) return;
-          next[name] = (res as Pokemon).types.map((t) => t.type.name);
-        } catch {
-          if (cancelled) return;
-          next[name] = [];
+      let i = 0;
+      const worker = async () => {
+        while (!cancelled) {
+          const j = i++;
+          if (j >= toFetch.length) return;
+          const name = toFetch[j];
+          try {
+            const res = await triggerGet(name).unwrap();
+            if (cancelled) return;
+            const list = (res as Pokemon).types.map((t) => t.type.name);
+            setTypedPokemon((prev) =>
+              name in prev ? prev : { ...prev, [name]: list }
+            );
+          } catch {
+            if (cancelled) return;
+            setTypedPokemon((prev) =>
+              name in prev ? prev : { ...prev, [name]: [] }
+            );
+          }
         }
-      }
-      if (!cancelled) {
-        setTypedPokemon((prev) => ({ ...prev, ...next }));
-      }
+      };
+
+      await Promise.all(
+        Array.from({ length: Math.min(CONCURRENCY, toFetch.length) }, () =>
+          worker()
+        )
+      );
     })();
+
     return () => {
       cancelled = true;
     };
-  }, [types, filteredByNameAndId, triggerGet, typedPokemon]);
+  }, [types, filteredByNameAndId, triggerGet]);
 
   const itemsToShow = finalList.slice(0, visible);
 
@@ -160,7 +249,11 @@ export default function Home() {
 
       <section className="space-y-4">
         <SearchBar />
-        <TypeFilter />
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-6 sm:items-start sm:gap-x-8 sm:gap-y-4">
+          <FavouriteFilter />
+          <CollectionFilter />
+          <TypeFilter />
+        </div>
       </section>
 
       {isLoading ? (
@@ -199,8 +292,13 @@ export default function Home() {
             results
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-            {itemsToShow.map((p) => (
-              <PokemonCard key={p.name} name={p.name} />
+            {itemsToShow.map((p, i) => (
+              <PokemonCard
+                key={p.name}
+                name={p.name}
+                id={p.id}
+                fetchPriority={i < 18 ? "high" : "low"}
+              />
             ))}
           </div>
           {visible < finalList.length && (

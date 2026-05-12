@@ -6,6 +6,10 @@ export type SortKey = "id-asc" | "id-desc" | "name-asc" | "name-desc";
 interface FiltersState {
   search: string;
   types: PokemonType[];
+  /** When set, grid shows only Pokémon in this user collection (`collections` slice). */
+  collectionFilterId: string | null;
+  /** When true, Pokédex grid shows only Pokémon in `favorites.favourites`. */
+  favouritesOnly: boolean;
   sort: SortKey;
   generationLimit: number;
 }
@@ -13,6 +17,8 @@ interface FiltersState {
 const initialState: FiltersState = {
   search: "",
   types: [],
+  collectionFilterId: null,
+  favouritesOnly: false,
   sort: "id-asc",
   generationLimit: 151,
 };
@@ -32,6 +38,12 @@ const filtersSlice = createSlice({
     clearTypes: (state) => {
       state.types = [];
     },
+    setCollectionFilterId: (state, action: PayloadAction<string | null>) => {
+      state.collectionFilterId = action.payload;
+    },
+    toggleFavouritesOnly: (state) => {
+      state.favouritesOnly = !state.favouritesOnly;
+    },
     setSort: (state, action: PayloadAction<SortKey>) => {
       state.sort = action.payload;
     },
@@ -46,6 +58,8 @@ export const {
   setSearch,
   toggleType,
   clearTypes,
+  setCollectionFilterId,
+  toggleFavouritesOnly,
   setSort,
   setGenerationLimit,
   resetFilters,

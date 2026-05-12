@@ -1,3 +1,8 @@
+/** Pokémon saved as a favourite (pokeapi species slug, lowercase). */
+export interface Favourite {
+  name: string;
+}
+
 export type PokemonType =
   | "normal"
   | "fire"

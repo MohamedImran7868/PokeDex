@@ -7,7 +7,8 @@ const linkInactive = "text-white/80 hover:text-white hover:bg-white/10";
 const linkActive = "bg-white text-pokered shadow";
 
 export default function Navbar() {
-  const favCount = useAppSelector((s) => s.favorites.names.length);
+  const favCount = useAppSelector((s) => s.favorites.favourites.length);
+  const collectionCount = useAppSelector((s) => s.collections.collections.length);
 
   return (
     <header className="sticky top-0 z-30 bg-gradient-to-r from-pokered via-pokered2 to-pokered shadow-lg">
@@ -33,6 +34,19 @@ export default function Navbar() {
             }
           >
             Pokédex
+          </NavLink>
+          <NavLink
+            to="/collections"
+            className={({ isActive }) =>
+              `${linkBase} flex items-center gap-2 ${
+                isActive ? linkActive : linkInactive
+              }`
+            }
+          >
+            <span>Collections</span>
+            <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full bg-pokeyellow text-slate-900 text-[11px] font-bold">
+              {collectionCount}
+            </span>
           </NavLink>
           <NavLink
             to="/favorites"

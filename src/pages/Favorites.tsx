@@ -4,7 +4,7 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { clearFavorites } from "@/store/slices/favoritesSlice";
 
 export default function Favorites() {
-  const favorites = useAppSelector((s) => s.favorites.names);
+  const favorites = useAppSelector((s) => s.favorites.favourites);
   const dispatch = useAppDispatch();
 
   return (
@@ -49,8 +49,8 @@ export default function Favorites() {
         </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-          {favorites.map((name) => (
-            <PokemonCard key={name} name={name} />
+          {favorites.map((f) => (
+            <PokemonCard key={f.name} name={f.name} />
           ))}
         </div>
       )}

@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Home from "@/pages/Home";
 import PokemonDetail from "@/pages/PokemonDetail";
+import Collections from "@/pages/Collections";
 import Favorites from "@/pages/Favorites";
 
 export default function App() {
@@ -12,6 +13,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/pokemon/:name" element={<PokemonDetail />} />
+          <Route path="/collections" element={<Collections />} />
           <Route path="/favorites" element={<Favorites />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

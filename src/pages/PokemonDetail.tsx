@@ -1,12 +1,14 @@
+import { useEffect, useMemo } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   useGetEvolutionChainQuery,
   useGetPokemonByNameQuery,
   useGetSpeciesQuery,
 } from "@/store/services/pokemonApi";
+import AddToCollectionDropdown from "@/components/AddToCollectionDropdown";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { toggleFavorite } from "@/store/slices/favoritesSlice";
+import { favouritesContain, toggleFavorite } from "@/store/slices/favoritesSlice";
 import {
   formatId,
   getIdFromUrl,
@@ -16,6 +18,7 @@ import {
   typeSoftBg,
 } from "@/utils/typeColors";
 import type { EvolutionLink } from "@/types/pokemon";
+import { pokemonFrontSprite, pokemonOfficialArtwork } from "@/utils/spriteUrls";
 
 const STAT_LABELS: Record<string, string> = {
   hp: "HP",
@@ -40,11 +43,29 @@ function flattenEvolution(link: EvolutionLink): string[][] {
   return stages;
 }
 
+/** Breadth-by-stage order (same as evolution rows), unique names — for slideshow prev/next. */
+function flattenEvolutionSpeciesOrder(link: EvolutionLink): string[] {
+  const stages = flattenEvolution(link);
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const stage of stages) {
+    for (const n of stage) {
+      if (!seen.has(n)) {
+        seen.add(n);
+        out.push(n);
+      }
+    }
+  }
+  return out;
+}
+
 export default function PokemonDetail() {
   const { name = "" } = useParams<{ name: string }>();
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const isFav = useAppSelector((s) => s.favorites.names.includes(name));
+  const isFav = useAppSelector((s) =>
+    favouritesContain(s.favorites.favourites, name)
+  );
 
   const {
     data: pokemon,
@@ -56,6 +77,29 @@ export default function PokemonDetail() {
   const { data: evolution } = useGetEvolutionChainQuery(evoId, {
     skip: !evoId,
   });
+
+  const evoSlideshowOrder = useMemo(
+    () => (evolution ? flattenEvolutionSpeciesOrder(evolution.chain) : []),
+    [evolution]
+  );
+
+  useEffect(() => {
+    if (evoSlideshowOrder.length < 2 || !name) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      const n = evoSlideshowOrder.length;
+      const idx = evoSlideshowOrder.indexOf(name.toLowerCase());
+      const i = idx >= 0 ? idx : 0;
+      const target =
+        e.key === "ArrowLeft"
+          ? evoSlideshowOrder[(i - 1 + n) % n]
+          : evoSlideshowOrder[(i + 1) % n];
+      navigate(`/pokemon/${target}`);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [evoSlideshowOrder, name, navigate]);
 
   if (isLoading) return <LoadingSpinner label={`Loading ${titleCase(name)}…`} />;
 
@@ -78,7 +122,8 @@ export default function PokemonDetail() {
     pokemon.sprites.other["official-artwork"].front_default ||
     pokemon.sprites.other.home?.front_default ||
     pokemon.sprites.front_default ||
-    "";
+    pokemonOfficialArtwork(pokemon.id) ||
+    pokemonFrontSprite(pokemon.id);
 
   const flavor =
     species?.flavor_text_entries.find(
@@ -90,10 +135,26 @@ export default function PokemonDetail() {
 
   const totalStats = pokemon.stats.reduce((acc, s) => acc + s.base_stat, 0);
   const evoStages = evolution ? flattenEvolution(evolution.chain) : [];
+  const evoSlideCount = evoSlideshowOrder.length;
+  const evoSlideRawIdx = evoSlideshowOrder.indexOf(pokemon.name.toLowerCase());
+  const evoSlideIndex = evoSlideRawIdx >= 0 ? evoSlideRawIdx : 0;
+  const goEvoPrev = () => {
+    if (evoSlideCount < 2) return;
+    const prev =
+      evoSlideshowOrder[
+        (evoSlideIndex - 1 + evoSlideCount) % evoSlideCount
+      ];
+    navigate(`/pokemon/${prev}`);
+  };
+  const goEvoNext = () => {
+    if (evoSlideCount < 2) return;
+    const next = evoSlideshowOrder[(evoSlideIndex + 1) % evoSlideCount];
+    navigate(`/pokemon/${next}`);
+  };
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           onClick={() => navigate(-1)}
           className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 transition"
@@ -104,19 +165,23 @@ export default function PokemonDetail() {
           Back
         </button>
 
-        <button
-          onClick={() => dispatch(toggleFavorite(pokemon.name))}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm border transition ${
-            isFav
-              ? "bg-pokered text-white border-pokered shadow"
-              : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
-          }`}
-        >
-          <svg viewBox="0 0 24 24" fill={isFav ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" className="w-4 h-4">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-          </svg>
-          {isFav ? "Saved to favorites" : "Add to favorites"}
-        </button>
+        <div className="flex flex-wrap items-center gap-2 justify-end">
+          <button
+            type="button"
+            onClick={() => dispatch(toggleFavorite(pokemon.name))}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm border transition ${
+              isFav
+                ? "bg-pokered text-white border-pokered shadow"
+                : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+            }`}
+          >
+            <svg viewBox="0 0 24 24" fill={isFav ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" className="w-4 h-4">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+            {isFav ? "Saved to favorites" : "Add to favorites"}
+          </button>
+          <AddToCollectionDropdown pokemonName={pokemon.name} />
+        </div>
       </div>
 
       <section
@@ -168,11 +233,63 @@ export default function PokemonDetail() {
             </div>
           </div>
 
-          <div className="relative flex justify-center">
+          <div className="relative flex justify-center items-center min-h-[16rem] sm:min-h-[20rem] px-11 sm:px-14">
+            {evoSlideCount > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={goEvoPrev}
+                  className="absolute left-0 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-lg border border-slate-200 hover:bg-white hover:text-pokered transition md:left-2"
+                  aria-label="Previous evolution"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-6 h-6"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    aria-hidden
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="m15 18-6-6 6-6"
+                    />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onClick={goEvoNext}
+                  className="absolute right-0 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-lg border border-slate-200 hover:bg-white hover:text-pokered transition md:right-2"
+                  aria-label="Next evolution"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-6 h-6"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    aria-hidden
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="m9 18 6-6-6-6"
+                    />
+                  </svg>
+                </button>
+                <p className="absolute bottom-0 left-1/2 -translate-x-1/2 text-[11px] font-semibold text-slate-600/90 tabular-nums">
+                  {evoSlideIndex + 1} / {evoSlideCount}
+                </p>
+              </>
+            )}
             {img ? (
               <img
+                key={pokemon.name}
                 src={img}
                 alt={pokemon.name}
+                fetchPriority="high"
+                decoding="async"
                 className="w-64 h-64 sm:w-80 sm:h-80 object-contain drop-shadow-2xl animate-float"
               />
             ) : (
@@ -286,7 +403,10 @@ function Info({ label, value }: { label: string; value: string }) {
 
 function EvolutionItem({ name, active }: { name: string; active: boolean }) {
   const { data } = useGetPokemonByNameQuery(name);
-  const img = data?.sprites.other["official-artwork"].front_default ?? "";
+  const img = data
+    ? data.sprites.front_default ||
+      pokemonFrontSprite(data.id)
+    : "";
   return (
     <Link
       to={`/pokemon/${name}`}
