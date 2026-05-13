@@ -3,10 +3,22 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react({
+      jsxImportSource: "@emotion/react",
+      babel: {
+        plugins: ["@emotion/babel-plugin"],
+      },
+    }),
+  ],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@PokeComponent": path.resolve(__dirname, "./src/components"),
+      "@PokeFeature": path.resolve(__dirname, "./src/pages"),
+      "@PokeStore": path.resolve(__dirname, "./src/store"),
+      "@PokeTheme": path.resolve(__dirname, "./src/theme"),
+      "@PokeUtils": path.resolve(__dirname, "./src/utils"),
+      "@PokeTypes": path.resolve(__dirname, "./src/types"),
     },
   },
 });

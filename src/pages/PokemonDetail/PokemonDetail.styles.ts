@@ -1,0 +1,497 @@
+import { css, keyframes } from "@emotion/react";
+import { colors, radii, shadows } from "@PokeTheme/tokens";
+import { mq } from "@PokeTheme/media";
+
+const float = keyframes`
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+`;
+
+export const page = css`
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+`;
+
+export const topBar = css`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+`;
+
+export const backBtn = css`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: ${colors.slate600};
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: ${colors.slate900};
+  }
+`;
+
+export const backIcon = css`
+  width: 1rem;
+  height: 1rem;
+`;
+
+export const actionsRow = css`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: flex-end;
+`;
+
+export const favToggle = (isFav: boolean) => css`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: ${radii.xl};
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+
+  ${isFav
+    ? `
+    background: ${colors.pokered};
+    color: ${colors.white};
+    border: 1px solid ${colors.pokered};
+    box-shadow: ${shadows.md};
+  `
+    : `
+    background: ${colors.white};
+    color: ${colors.slate700};
+    border: 1px solid ${colors.slate200};
+    &:hover {
+      background: ${colors.slate50};
+    }
+  `}
+`;
+
+export const heroSection = css`
+  position: relative;
+  overflow: hidden;
+  border-radius: ${radii["3xl"]};
+  box-shadow: ${shadows.card};
+  border: 1px solid ${colors.slate100};
+  padding: 1.5rem;
+
+  ${mq.sm} {
+    padding: 2.5rem;
+  }
+`;
+
+export const heroBlur = css`
+  position: absolute;
+  right: -4rem;
+  top: -4rem;
+  width: 18rem;
+  height: 18rem;
+  border-radius: ${radii.full};
+  background: rgba(255, 255, 255, 0.5);
+  filter: blur(40px);
+`;
+
+export const heroPokeball = css`
+  position: absolute;
+  right: 2.5rem;
+  bottom: 2rem;
+  width: 6rem;
+  height: 6rem;
+  border-radius: ${radii.full};
+  opacity: 0.5;
+  animation: ${float} 4s ease-in-out infinite;
+`;
+
+export const heroGrid = css`
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+
+  ${mq.md} {
+    grid-template-columns: 1fr 1fr;
+  }
+`;
+
+export const genusLine = css`
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(51, 65, 85, 0.7);
+`;
+
+export const nameTitle = css`
+  margin-top: 0.5rem;
+  font-size: 2.25rem;
+  font-weight: 800;
+  text-transform: capitalize;
+  color: ${colors.slate900};
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.4);
+  line-height: 1.1;
+
+  ${mq.sm} {
+    font-size: 3rem;
+  }
+`;
+
+export const typeRow = css`
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+`;
+
+export const tagLegendary = css`
+  padding: 0.25rem 0.75rem;
+  border-radius: ${radii.full};
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: ${colors.slate900};
+  background: ${colors.pokeyellow};
+`;
+
+export const tagMythical = css`
+  padding: 0.25rem 0.75rem;
+  border-radius: ${radii.full};
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: ${colors.white};
+  background: ${colors.fuchsia500};
+`;
+
+export const flavor = css`
+  margin-top: 1.25rem;
+  color: ${colors.slate700};
+  line-height: 1.6;
+`;
+
+export const infoGrid = css`
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+
+  ${mq.sm} {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+`;
+
+export const infoBox = css`
+  border-radius: ${radii.xl};
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid ${colors.white};
+  padding: 0.5rem 0.75rem;
+`;
+
+export const infoLabel = css`
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: ${colors.slate500};
+`;
+
+export const infoValue = css`
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: ${colors.slate900};
+`;
+
+export const artWrap = css`
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 16rem;
+  padding-left: 2.75rem;
+  padding-right: 2.75rem;
+
+  ${mq.sm} {
+    min-height: 20rem;
+    padding-left: 3.5rem;
+    padding-right: 3.5rem;
+  }
+`;
+
+export const evoNavBtn = css`
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: ${radii.full};
+  background: rgba(255, 255, 255, 0.92);
+  color: ${colors.slate700};
+  border: 1px solid ${colors.slate200};
+  box-shadow: ${shadows.md};
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    background: ${colors.white};
+    color: ${colors.pokered};
+  }
+`;
+
+export const evoNavLeft = css`
+  ${evoNavBtn};
+  left: 0;
+
+  ${mq.md} {
+    left: 0.5rem;
+  }
+`;
+
+export const evoNavRight = css`
+  ${evoNavBtn};
+  right: 0;
+
+  ${mq.md} {
+    right: 0.5rem;
+  }
+`;
+
+export const evoCounter = css`
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(71, 85, 105, 0.9);
+  font-variant-numeric: tabular-nums;
+`;
+
+export const artwork = css`
+  width: 16rem;
+  height: 16rem;
+  object-fit: contain;
+  filter: drop-shadow(0 25px 35px rgba(15, 23, 42, 0.25));
+  animation: ${float} 4s ease-in-out infinite;
+
+  ${mq.sm} {
+    width: 20rem;
+    height: 20rem;
+  }
+`;
+
+export const artPlaceholder = css`
+  width: 16rem;
+  height: 16rem;
+  border-radius: ${radii.full};
+  background: rgba(255, 255, 255, 0.6);
+`;
+
+export const twoCol = css`
+  display: grid;
+  gap: 1.5rem;
+
+  ${mq.md} {
+    grid-template-columns: 1fr 1fr;
+  }
+`;
+
+export const panel = css`
+  border-radius: ${radii["2xl"]};
+  background: ${colors.white};
+  box-shadow: ${shadows.card};
+  border: 1px solid ${colors.slate100};
+  padding: 1.5rem;
+`;
+
+export const panelTitle = css`
+  font-weight: 800;
+  color: ${colors.slate900};
+  margin: 0 0 1rem;
+`;
+
+export const statRows = css`
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+`;
+
+export const statRowHead = css`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: ${colors.slate600};
+  margin-bottom: 0.25rem;
+`;
+
+export const statTotal = css`
+  padding-top: 0.5rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid ${colors.slate100};
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  font-weight: 700;
+`;
+
+export const abilitiesList = css`
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+`;
+
+export const abilityRow = css`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: ${radii.lg};
+  border: 1px solid ${colors.slate100};
+  background: ${colors.slate50};
+  padding: 0.5rem 0.75rem;
+`;
+
+export const abilityName = css`
+  text-transform: capitalize;
+  font-weight: 600;
+  color: ${colors.slate800};
+`;
+
+export const hiddenTag = css`
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.125rem 0.5rem;
+  border-radius: ${radii.full};
+  background: ${colors.slate900};
+  color: ${colors.white};
+`;
+
+export const habitatTitle = css`
+  font-weight: 700;
+  color: ${colors.slate900};
+  margin: 1.5rem 0 0.25rem;
+`;
+
+export const habitatText = css`
+  margin: 0;
+  color: ${colors.slate600};
+  text-transform: capitalize;
+`;
+
+export const evoSectionInner = css`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  ${mq.sm} {
+    gap: 1rem;
+  }
+`;
+
+export const evoStageRow = css`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  ${mq.sm} {
+    gap: 1rem;
+  }
+`;
+
+export const evoChevron = css`
+  width: 1.5rem;
+  height: 1.5rem;
+  color: ${colors.slate400};
+`;
+
+export const notFound = css`
+  text-align: center;
+  padding: 4rem 1rem;
+`;
+
+export const notFoundText = css`
+  color: ${colors.rose600};
+  font-weight: 600;
+`;
+
+export const evoItem = (active: boolean) => css`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: ${radii.xl};
+  padding: 0.75rem;
+  border: 1px solid
+    ${active ? "rgba(238, 21, 21, 0.3)" : colors.slate100};
+  background: ${active ? "rgba(238, 21, 21, 0.1)" : colors.slate50};
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: ${active ? "rgba(238, 21, 21, 0.12)" : colors.slate100};
+  }
+`;
+
+export const evoImg = css`
+  width: 5rem;
+  height: 5rem;
+  object-fit: contain;
+`;
+
+export const evoPlaceholder = css`
+  width: 5rem;
+  height: 5rem;
+  border-radius: ${radii.full};
+  background: ${colors.slate200};
+`;
+
+export const evoName = css`
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  color: ${colors.slate700};
+`;
+
+export const favIcon = css`
+  width: 1rem;
+  height: 1rem;
+`;
+
+export const evoNavIcon = css`
+  width: 1.5rem;
+  height: 1.5rem;
+`;

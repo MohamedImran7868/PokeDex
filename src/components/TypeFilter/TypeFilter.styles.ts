@@ -1,0 +1,65 @@
+import { css } from "@emotion/react";
+import { colors, radii } from "@PokeTheme/tokens";
+
+export const row = css`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+`;
+
+export const label = css`
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: ${colors.slate500};
+  margin-right: 0.25rem;
+`;
+
+export const typeBtn = (bg: string, isActive: boolean) => css`
+  padding: 0.25rem 0.75rem;
+  border-radius: ${radii.full};
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: ${colors.white};
+  background-color: ${bg};
+  border: 1px solid transparent;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  transition:
+    transform 0.15s ease,
+    opacity 0.15s ease,
+    box-shadow 0.15s ease;
+
+  ${isActive
+    ? `
+    box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.12);
+    transform: scale(1.05);
+  `
+    : `
+    opacity: 0.75;
+    &:hover {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+  `}
+`;
+
+export const clearBtn = css`
+  margin-left: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: ${radii.full};
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: ${colors.slate600};
+  border: 1px solid ${colors.slate300};
+  background: ${colors.white};
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: ${colors.slate100};
+  }
+`;

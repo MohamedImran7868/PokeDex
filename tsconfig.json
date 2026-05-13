@@ -11,13 +11,19 @@
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
+    "jsxImportSource": "@emotion/react",
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@PokeComponent/*": ["src/components/*"],
+      "@PokeFeature/*": ["src/pages/*"],
+      "@PokeStore/*": ["src/store/*"],
+      "@PokeTheme/*": ["src/theme/*"],
+      "@PokeUtils/*": ["src/utils/*"],
+      "@PokeTypes/*": ["src/types/*"]
     }
   },
   "include": ["src"],

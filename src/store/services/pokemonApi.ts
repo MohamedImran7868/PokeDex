@@ -4,7 +4,7 @@ import type {
   Pokemon,
   PokemonListResponse,
   PokemonSpecies,
-} from "@/types/pokemon";
+} from "@PokeTypes/pokemon";
 
 export const pokemonApi = createApi({
   reducerPath: "pokemonApi",

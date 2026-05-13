@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { Favourite } from "@/types/pokemon";
+import type { Favourite } from "@PokeTypes/pokemon";
 
 const STORAGE_KEY = "pokedex.favorites";
 

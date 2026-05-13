@@ -1,6 +1,7 @@
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import PokemonCard from "@/components/PokemonCard";
+import PokemonCard from "@PokeComponent/PokemonCard";
+import * as S from "./SortableCollectionCard.styles";
 
 interface Props {
   /** Must match `name` and be unique within the sortable list. */
@@ -36,7 +37,7 @@ export default function SortableCollectionCard({
     <div
       ref={setNodeRef}
       style={style}
-      className="relative touch-none cursor-grab active:cursor-grabbing"
+      css={S.sortableRoot}
       {...attributes}
       {...listeners}
     >

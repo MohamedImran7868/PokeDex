@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { PokemonType } from "@/types/pokemon";
+import type { PokemonType } from "@PokeTypes/pokemon";
 
 export type SortKey = "id-asc" | "id-desc" | "name-asc" | "name-desc";
 
