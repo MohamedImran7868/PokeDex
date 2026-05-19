@@ -1,6 +1,7 @@
 import { css } from "@emotion/react";
 import { colors, fonts, radii, shadows } from "@PokeTheme/tokens";
 import { mq } from "@PokeTheme/media";
+import { collectionCardGrid } from "@PokeTheme/pokeGridTokens";
 
 export const layout = css`
   display: flex;
@@ -55,7 +56,6 @@ export const lead = css`
 
 export const card = css`
   border-radius: ${radii["2xl"]};
-  border: 1px solid ${colors.slate200};
   background: ${colors.white};
   padding: 1rem;
   box-shadow: ${shadows.card};
@@ -310,3 +310,5 @@ export const reorderHint = css`
   border-radius: ${radii.xl};
   padding: 0.5rem 1rem;
 `;
+
+export const collectionGrid = collectionCardGrid;

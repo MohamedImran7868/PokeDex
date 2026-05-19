@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import AddToCollectionPanel from "@PokeComponent/AddToCollectionPanel";
 import { PokeButton } from "@PokeComponent/ui";
+import { useAppTranslation } from "@PokeI18n";
 import { zIndex } from "@PokeTheme/tokens";
 import * as S from "./PokemonCardMenu.styles";
 
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export default function PokemonCardMenu({ pokemonName }: Props) {
+  const { t } = useAppTranslation();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -44,7 +46,7 @@ export default function PokemonCardMenu({ pokemonName }: Props) {
         }}
         aria-expanded={open}
         aria-haspopup="true"
-        aria-label="Open card actions"
+        aria-label={t("LblAriaOpenCardActions")}
       >
         <svg
           viewBox="0 0 24 24"
@@ -65,10 +67,10 @@ export default function PokemonCardMenu({ pokemonName }: Props) {
       {open && (
         <div css={S.popover(zIndex.menu)} role="menu">
           <div css={S.popoverHeader}>
-            <p css={S.popoverHeaderText}>Quick actions</p>
+            <p css={S.popoverHeaderText}>{t("LblQuickActions")}</p>
           </div>
           <div css={S.popoverSection}>
-            <p css={S.sectionTitle}>Add to collection</p>
+            <p css={S.sectionTitle}>{t("LblAddToCollection")}</p>
             <AddToCollectionPanel pokemonName={pokemonName} />
           </div>
         </div>

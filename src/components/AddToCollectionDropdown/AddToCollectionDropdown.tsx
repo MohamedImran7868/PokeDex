@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import AddToCollectionPanel from "@PokeComponent/AddToCollectionPanel";
 import { PokeButton } from "@PokeComponent/ui";
+import { useAppTranslation } from "@PokeI18n";
 import { zIndex } from "@PokeTheme/tokens";
 import * as S from "./AddToCollectionDropdown.styles";
 
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export default function AddToCollectionDropdown({ pokemonName }: Props) {
+  const { t } = useAppTranslation();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -55,7 +57,7 @@ export default function AddToCollectionDropdown({ pokemonName }: Props) {
             d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
           />
         </svg>
-        Add to collection
+        {t("LblAddToCollection")}
         <svg
           viewBox="0 0 24 24"
           css={[S.icon, open ? S.chevronOpen : undefined]}

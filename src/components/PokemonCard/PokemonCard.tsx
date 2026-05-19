@@ -9,6 +9,7 @@ import {
 } from "@PokeUtils/typeColors";
 import type { Pokemon } from "@PokeTypes/pokemon";
 import { pokemonFrontSprite } from "@PokeUtils/spriteUrls";
+import { useAppTranslation } from "@PokeI18n";
 import { usePokemonCard } from "./usePokemonCard";
 import * as S from "./PokemonCard.styles";
 
@@ -31,7 +32,9 @@ export default function PokemonCard({
   linkToDetail = true,
   isolateInteractiveControls = false,
 }: PokemonCardProps) {
+  const { t } = useAppTranslation();
   const { data, isLoading, isError, isFav, onToggleFav } = usePokemonCard(name);
+  const favLabel = isFav ? t("LblRemoveFromFavorites") : t("LblAddToFavorites");
 
   const stopDrag: ((e: PointerEvent) => void) | undefined =
     isolateInteractiveControls ?
@@ -126,8 +129,8 @@ export default function PokemonCard({
               onToggleFav();
             }}
             css={S.favBtn(isFav)}
-            aria-label={isFav ? "Remove from favorites" : "Add to favorites"}
-            title={isFav ? "Remove from favorites" : "Add to favorites"}
+            aria-label={favLabel}
+            title={favLabel}
           >
             <svg
               viewBox="0 0 24 24"

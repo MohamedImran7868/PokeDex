@@ -5,10 +5,12 @@ import CollectionFilter from "@PokeComponent/CollectionFilter";
 import FavouriteFilter from "@PokeComponent/FavouriteFilter";
 import LoadingSpinner from "@PokeComponent/LoadingSpinner";
 import { PokeButton, PokeGrid } from "@PokeComponent/ui";
+import { useAppTranslation } from "@PokeI18n";
 import { GENERATIONS, useHome } from "./useHome";
 import * as S from "./Home.styles";
 
 export default function Home() {
+  const { t } = useAppTranslation();
   const {
     generationLimit,
     needsFullList,
@@ -31,24 +33,23 @@ export default function Home() {
         <div css={S.heroOrb} className="pokeball-bg" />
         <div css={S.heroFloatBall} className="pokeball-bg" />
         <div css={S.heroInner}>
-          <p css={S.heroKicker}>INDEX • {generationLimit} ENTRIES</p>
-          <h1 css={S.heroTitle}>Discover every Pokémon</h1>
-          <p css={S.heroLead}>
-            Search, filter by type, and explore detailed stats. Save your
-            favorites for quick access.
+          <p css={S.heroKicker}>
+            {t("LblHomeIndexKicker", { count: generationLimit })}
           </p>
+          <h1 css={S.heroTitle}>{t("LblHomeHeroTitle")}</h1>
+          <p css={S.heroLead}>{t("LblHomeHeroLead")}</p>
           <div css={S.genRow}>
             {GENERATIONS.map((g) => {
               const active = g.limit === generationLimit;
               return (
                 <PokeButton
-                  key={g.label}
+                  key={g.key}
                   type="button"
                   size="xs"
                   variant={active ? "pillActive" : "pillInactive"}
                   onClick={() => onPickGeneration(g.limit)}
                 >
-                  {g.label}
+                  {t(g.key)}
                 </PokeButton>
               );
             })}
@@ -65,54 +66,42 @@ export default function Home() {
         </div>
       </section>
 
-      {isLoading ? (
-        <LoadingSpinner label="Fetching the Pokédex…" />
-      ) : isError ? (
+      {isLoading ?
+        <LoadingSpinner label={t("LblLoadingPokedex")} />
+      : isError ?
         <div css={S.centerBlock}>
-          <p css={S.errorText}>
-            Could not load Pokémon. Check your connection.
-          </p>
+          <p css={S.errorText}>{t("LblErrorLoadPokemon")}</p>
           <PokeButton
             variant="primary"
             size="md"
             css={{ marginTop: "1rem" }}
             onClick={() => refetch()}
           >
-            Retry
+            {t("LblRetry")}
           </PokeButton>
         </div>
-      ) : finalList.length === 0 ? (
+      : finalList.length === 0 ?
         <div css={S.centerBlock}>
           <div css={S.emptyBall} className="pokeball-bg" />
-          <p css={S.emptyTitle}>No Pokémon found.</p>
-          <p css={S.emptyHint}>
-            Try a different search or clear your filters.
-          </p>
+          <p css={S.emptyTitle}>{t("LblNoPokemonFound")}</p>
+          <p css={S.emptyHint}>{t("LblNoPokemonFoundHint")}</p>
         </div>
-      ) : (
-        <>
+      : <>
           <div css={S.resultsMeta}>
-            Showing{" "}
-            <span css={S.resultsStrong}>{itemsToShow.length}</span>
             {needsFullList ?
-              <>
-                {" "}
-                of{" "}
-                <span css={S.resultsStrong}>{finalList.length}</span> results
+              t("LblShowingResults", {
+                shown: itemsToShow.length,
+                total: finalList.length,
+              })
+            : <>
+                {t("LblShowing")}{" "}
+                <span css={S.resultsStrong}>{itemsToShow.length}</span>{" "}
+                {t("LblShowingLoadedInRange", {
+                  loaded: Math.min(itemsToShow.length, generationLimit),
+                  limit: generationLimit,
+                })}
               </>
-            : null}
-            {!needsFullList && (
-              <>
-                {" "}
-                · loaded{" "}
-                <span css={S.resultsStrong}>
-                  {Math.min(itemsToShow.length, generationLimit)}
-                </span>{" "}
-                of{" "}
-                <span css={S.resultsStrong}>{generationLimit}</span> in this
-                range
-              </>
-            )}
+            }
           </div>
           <PokeGrid>
             {itemsToShow.map((p, i) => (
@@ -132,7 +121,7 @@ export default function Home() {
                 disabled={isFetchingMore}
                 onClick={loadMoreApiPages}
               >
-                {isFetchingMore ? "Loading…" : "Load more"}
+                {isFetchingMore ? t("LblLoading") : t("LblLoadMore")}
               </PokeButton>
             </div>
           )}
@@ -143,12 +132,12 @@ export default function Home() {
                 variant="primary"
                 onClick={loadMoreVisible}
               >
-                Load more
+                {t("LblLoadMore")}
               </PokeButton>
             </div>
           )}
         </>
-      )}
+      }
     </div>
   );
 }

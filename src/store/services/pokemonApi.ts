@@ -6,6 +6,14 @@ import type {
   PokemonSpecies,
 } from "@PokeTypes/pokemon";
 
+export type PokemonByNameArg =
+  | string
+  | { name: string; globalLoader?: boolean };
+
+function resolvePokemonName(arg: PokemonByNameArg): string {
+  return (typeof arg === "string" ? arg : arg.name).toLowerCase();
+}
+
 export const pokemonApi = createApi({
   reducerPath: "pokemonApi",
   baseQuery: fetchBaseQuery({ baseUrl: "https://pokeapi.co/api/v2/" }),
@@ -18,8 +26,8 @@ export const pokemonApi = createApi({
       query: ({ limit = 151, offset = 0 } = {}) =>
         `pokemon?limit=${limit}&offset=${offset}`,
     }),
-    getPokemonByName: builder.query<Pokemon, string>({
-      query: (name) => `pokemon/${name.toLowerCase()}`,
+    getPokemonByName: builder.query<Pokemon, PokemonByNameArg>({
+      query: (arg) => `pokemon/${resolvePokemonName(arg)}`,
     }),
     getPokemonById: builder.query<Pokemon, number>({
       query: (id) => `pokemon/${id}`,

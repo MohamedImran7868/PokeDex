@@ -1,6 +1,7 @@
 import { css } from "@emotion/react";
 import { colors } from "@PokeTheme/tokens";
 import { mq } from "@PokeTheme/media";
+import { pokeCardWidthVars } from "@PokeTheme/pokeGridTokens";
 
 export const appRoot = css`
   min-height: 100%;
@@ -9,6 +10,7 @@ export const appRoot = css`
 `;
 
 export const main = css`
+  ${pokeCardWidthVars};
   flex: 1;
   width: 100%;
   max-width: 80rem;

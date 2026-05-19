@@ -14,14 +14,7 @@ import type { Pokemon, PokemonType } from "@PokeTypes/pokemon";
 /** Grid page size (6×4); also API page size when listing without full dex load. */
 export const PAGE_SIZE = 24;
 
-export const GENERATIONS = [
-  { label: "Gen I", limit: 151 },
-  { label: "Gen II", limit: 251 },
-  { label: "Gen III", limit: 386 },
-  { label: "Gen IV", limit: 493 },
-  { label: "Gen V", limit: 649 },
-  { label: "All", limit: 1025 },
-] as const;
+export { GENERATION_LABEL_KEYS as GENERATIONS } from "@PokeI18n/config";
 
 /**
  * Full dex slice required for client-side search, type filter, favourites filter,
@@ -74,8 +67,6 @@ export function useHome() {
   const [mergedPageResults, setMergedPageResults] = useState<
     { name: string; url: string }[]
   >([]);
-  const lastPageMergeKey = useRef<string>("");
-
   const pageLimit = Math.min(
     PAGE_SIZE,
     Math.max(0, generationLimit - fetchOffset)
@@ -104,18 +95,19 @@ export function useHome() {
   useEffect(() => {
     setFetchOffset(0);
     setMergedPageResults([]);
-    lastPageMergeKey.current = "";
   }, [generationLimit, needsFullList]);
 
   useEffect(() => {
-    if (needsFullList || !pageData?.results?.length) return;
-    const key = `${fetchOffset}|${pageData.results.length}|${pageData.results[0]?.name}`;
-    if (lastPageMergeKey.current === key) return;
-    lastPageMergeKey.current = key;
-    setMergedPageResults((prev) =>
-      fetchOffset === 0 ? [...pageData.results] : [...prev, ...pageData.results]
-    );
-  }, [pageData, fetchOffset, needsFullList]);
+    if (needsFullList || pageFetching || !pageData?.results?.length) return;
+
+    setMergedPageResults((prev) => {
+      if (fetchOffset === 0) return [...pageData.results];
+
+      const seen = new Set(prev.map((r) => r.name));
+      const newItems = pageData.results.filter((r) => !seen.has(r.name));
+      return newItems.length > 0 ? [...prev, ...newItems] : prev;
+    });
+  }, [pageData, fetchOffset, needsFullList, pageFetching]);
 
   const listResults = needsFullList
     ? (fullData?.results ?? [])

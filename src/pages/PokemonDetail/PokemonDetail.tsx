@@ -6,7 +6,6 @@ import {
   useGetSpeciesQuery,
 } from "@PokeStore/services/pokemonApi";
 import AddToCollectionDropdown from "@PokeComponent/AddToCollectionDropdown";
-import LoadingSpinner from "@PokeComponent/LoadingSpinner";
 import { PokeLink, PokeStatBar } from "@PokeComponent/ui";
 import { useAppDispatch, useAppSelector } from "@PokeStore/hooks";
 import { favouritesContain, toggleFavorite } from "@PokeStore/slices/favoritesSlice";
@@ -20,17 +19,10 @@ import {
 } from "@PokeUtils/typeColors";
 import type { EvolutionLink } from "@PokeTypes/pokemon";
 import { pokemonFrontSprite, pokemonOfficialArtwork } from "@PokeUtils/spriteUrls";
+import { useAppTranslation } from "@PokeI18n";
+import { STAT_LABEL_KEYS } from "@PokeI18n/config";
 import { colors } from "@PokeTheme/tokens";
 import * as S from "./PokemonDetail.styles";
-
-const STAT_LABELS: Record<string, string> = {
-  hp: "HP",
-  attack: "Attack",
-  defense: "Defense",
-  "special-attack": "Sp. Atk",
-  "special-defense": "Sp. Def",
-  speed: "Speed",
-};
 
 function flattenEvolution(link: EvolutionLink): string[][] {
   const stages: string[][] = [[link.species.name]];
@@ -62,6 +54,7 @@ function flattenEvolutionSpeciesOrder(link: EvolutionLink): string[] {
 }
 
 export default function PokemonDetail() {
+  const { t } = useAppTranslation();
   const { name = "" } = useParams<{ name: string }>();
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
@@ -73,7 +66,10 @@ export default function PokemonDetail() {
     data: pokemon,
     isLoading,
     isError,
-  } = useGetPokemonByNameQuery(name, { skip: !name });
+  } = useGetPokemonByNameQuery(
+    { name, globalLoader: true },
+    { skip: !name }
+  );
   const { data: species } = useGetSpeciesQuery(name, { skip: !name });
   const evoId = species ? getIdFromUrl(species.evolution_chain.url) : 0;
   const { data: evolution } = useGetEvolutionChainQuery(evoId, {
@@ -103,14 +99,14 @@ export default function PokemonDetail() {
     return () => window.removeEventListener("keydown", onKey);
   }, [evoSlideshowOrder, name, navigate]);
 
-  if (isLoading) return <LoadingSpinner label={`Loading ${titleCase(name)}…`} />;
+  if (isLoading) return null;
 
   if (isError || !pokemon) {
     return (
       <div css={S.notFound}>
-        <p css={S.notFoundText}>Pokémon not found.</p>
+        <p css={S.notFoundText}>{t("LblPokemonNotFound")}</p>
         <PokeLink to="/" variant="primaryButton" css={{ marginTop: "1rem" }}>
-          Back to Pokédex
+          {t("LblBackToPokedex")}
         </PokeLink>
       </div>
     );
@@ -130,7 +126,7 @@ export default function PokemonDetail() {
     )?.flavor_text.replace(/[\f\n\r]+/g, " ") ?? "";
   const genus =
     species?.genera.find((g) => g.language.name === "en")?.genus ??
-    "Unknown Pokémon";
+    t("LblUnknownPokemon");
 
   const totalStats = pokemon.stats.reduce((acc, s) => acc + s.base_stat, 0);
   const evoStages = evolution ? flattenEvolution(evolution.chain) : [];
@@ -168,7 +164,7 @@ export default function PokemonDetail() {
               d="m15 18-6-6 6-6"
             />
           </svg>
-          Back
+          {t("LblBack")}
         </button>
 
         <div css={S.actionsRow}>
@@ -190,7 +186,7 @@ export default function PokemonDetail() {
                 d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
               />
             </svg>
-            {isFav ? "Saved to favorites" : "Add to favorites"}
+            {isFav ? t("LblSavedToFavorites") : t("LblAddToFavorites")}
           </button>
           <AddToCollectionDropdown pokemonName={pokemon.name} />
         </div>
@@ -212,10 +208,10 @@ export default function PokemonDetail() {
                 </span>
               ))}
               {species?.is_legendary && (
-                <span css={S.tagLegendary}>Legendary</span>
+                <span css={S.tagLegendary}>{t("LblLegendary")}</span>
               )}
               {species?.is_mythical && (
-                <span css={S.tagMythical}>Mythical</span>
+                <span css={S.tagMythical}>{t("LblMythical")}</span>
               )}
             </div>
 
@@ -223,18 +219,18 @@ export default function PokemonDetail() {
 
             <div css={S.infoGrid}>
               <Info
-                label="Height"
+                label={t("LblHeight")}
                 value={`${(pokemon.height / 10).toFixed(1)} m`}
               />
               <Info
-                label="Weight"
+                label={t("LblWeight")}
                 value={`${(pokemon.weight / 10).toFixed(1)} kg`}
               />
               <Info
-                label="Base Exp"
+                label={t("LblBaseExp")}
                 value={`${pokemon.base_experience ?? "?"}`}
               />
-              <Info label="Order" value={`${pokemon.order}`} />
+              <Info label={t("LblOrder")} value={`${pokemon.order}`} />
             </div>
           </div>
 
@@ -245,7 +241,7 @@ export default function PokemonDetail() {
                   type="button"
                   onClick={goEvoPrev}
                   css={S.evoNavLeft}
-                  aria-label="Previous evolution"
+                  aria-label={t("LblAriaPreviousEvolution")}
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -266,7 +262,7 @@ export default function PokemonDetail() {
                   type="button"
                   onClick={goEvoNext}
                   css={S.evoNavRight}
-                  aria-label="Next evolution"
+                  aria-label={t("LblAriaNextEvolution")}
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -284,7 +280,10 @@ export default function PokemonDetail() {
                   </svg>
                 </button>
                 <p css={S.evoCounter}>
-                  {evoSlideIndex + 1} / {evoSlideCount}
+                  {t("LblEvoCounter", {
+                    current: evoSlideIndex + 1,
+                    total: evoSlideCount,
+                  })}
                 </p>
               </>
             )}
@@ -306,10 +305,11 @@ export default function PokemonDetail() {
 
       <section css={S.twoCol}>
         <div css={S.panel}>
-          <h2 css={S.panelTitle}>Base Stats</h2>
+          <h2 css={S.panelTitle}>{t("LblBaseStats")}</h2>
           <div css={S.statRows}>
             {pokemon.stats.map((s) => {
-              const label = STAT_LABELS[s.stat.name] ?? titleCase(s.stat.name);
+              const statKey = STAT_LABEL_KEYS[s.stat.name as keyof typeof STAT_LABEL_KEYS];
+              const label = statKey ? t(statKey) : titleCase(s.stat.name);
               const pct = Math.min(100, (s.base_stat / 200) * 100);
               return (
                 <div key={s.stat.name}>
@@ -325,20 +325,20 @@ export default function PokemonDetail() {
               );
             })}
             <div css={S.statTotal}>
-              <span css={{ color: colors.slate600 }}>Total</span>
+              <span css={{ color: colors.slate600 }}>{t("LblTotal")}</span>
               <span css={{ color: colors.slate900 }}>{totalStats}</span>
             </div>
           </div>
         </div>
 
         <div css={S.panel}>
-          <h2 css={S.panelTitle}>Abilities</h2>
+          <h2 css={S.panelTitle}>{t("LblAbilities")}</h2>
           <ul css={S.abilitiesList}>
             {pokemon.abilities.map((a) => (
               <li key={a.ability.name} css={S.abilityRow}>
                 <span css={S.abilityName}>{titleCase(a.ability.name)}</span>
                 {a.is_hidden && (
-                  <span css={S.hiddenTag}>Hidden</span>
+                  <span css={S.hiddenTag}>{t("LblHidden")}</span>
                 )}
               </li>
             ))}
@@ -346,7 +346,7 @@ export default function PokemonDetail() {
 
           {species?.habitat?.name && (
             <div>
-              <h3 css={S.habitatTitle}>Habitat</h3>
+              <h3 css={S.habitatTitle}>{t("LblHabitat")}</h3>
               <p css={S.habitatText}>{titleCase(species.habitat.name)}</p>
             </div>
           )}
@@ -355,7 +355,7 @@ export default function PokemonDetail() {
 
       {evoStages.length > 0 && (
         <section css={S.panel}>
-          <h2 css={S.panelTitle}>Evolution Chain</h2>
+          <h2 css={S.panelTitle}>{t("LblEvolutionChain")}</h2>
           <div css={S.evoSectionInner}>
             {evoStages.map((stage, sIdx) => (
               <div key={sIdx} css={S.evoStageRow}>

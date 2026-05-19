@@ -23,7 +23,9 @@
       "@PokeStore/*": ["src/store/*"],
       "@PokeTheme/*": ["src/theme/*"],
       "@PokeUtils/*": ["src/utils/*"],
-      "@PokeTypes/*": ["src/types/*"]
+      "@PokeTypes/*": ["src/types/*"],
+      "@PokeI18n": ["src/i18n/index.ts"],
+      "@PokeI18n/*": ["src/i18n/*"]
     }
   },
   "include": ["src"],

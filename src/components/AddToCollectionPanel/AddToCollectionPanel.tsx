@@ -5,6 +5,7 @@ import {
   pokemonInCollection,
   togglePokemonInCollection,
 } from "@PokeStore/slices/collectionsSlice";
+import { useAppTranslation } from "@PokeI18n";
 import * as S from "./AddToCollectionPanel.styles";
 
 interface Props {
@@ -12,6 +13,7 @@ interface Props {
 }
 
 export default function AddToCollectionPanel({ pokemonName }: Props) {
+  const { t } = useAppTranslation();
   const inputId = useId();
   const dispatch = useAppDispatch();
   const collections = useAppSelector((s) => s.collections.collections);
@@ -53,11 +55,11 @@ export default function AddToCollectionPanel({ pokemonName }: Props) {
             );
           })}
         </div>
-      : <p css={S.emptyHint}>No collections yet — create one below.</p>}
+      : <p css={S.emptyHint}>{t("LblNoCollectionsCreateBelow")}</p>}
 
       <form css={S.form} onSubmit={onCreate}>
         <label htmlFor={inputId} css={S.srOnly}>
-          New collection name
+          {t("LblNewCollectionNameAria")}
         </label>
         <div css={S.formRow}>
           <input
@@ -65,10 +67,10 @@ export default function AddToCollectionPanel({ pokemonName }: Props) {
             css={S.tinyInput}
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
-            placeholder="Name your collection…"
+            placeholder={t("LblNameYourCollectionPlaceholder")}
           />
           <button type="submit" css={S.tinyBtn}>
-            Create
+            {t("LblCreate")}
           </button>
         </div>
       </form>

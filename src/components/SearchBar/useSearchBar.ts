@@ -1,12 +1,7 @@
+import { SORT_LABEL_KEYS } from "@PokeI18n/config";
 import { useAppDispatch, useAppSelector } from "@PokeStore/hooks";
-import type { SortKey } from "@PokeStore/slices/filtersSlice";
 
-export const SORT_OPTIONS: { value: SortKey; label: string }[] = [
-  { value: "id-asc", label: "Number (ascending)" },
-  { value: "id-desc", label: "Number (descending)" },
-  { value: "name-asc", label: "Name (A → Z)" },
-  { value: "name-desc", label: "Name (Z → A)" },
-];
+export const SORT_OPTIONS = SORT_LABEL_KEYS;
 
 export function useSearchBar() {
   const dispatch = useAppDispatch();

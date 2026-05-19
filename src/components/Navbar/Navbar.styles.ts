@@ -25,6 +25,7 @@ export const header = css`
 `;
 
 export const inner = css`
+  position: relative;
   max-width: 80rem;
   margin-left: auto;
   margin-right: auto;
@@ -86,13 +87,133 @@ export const brandSubtitle = css`
 `;
 
 export const navRow = css`
-  display: flex;
+  display: none;
   align-items: center;
   gap: 0.25rem;
 
-  ${mq.sm} {
+  ${mq.md} {
+    display: flex;
     gap: 0.5rem;
   }
+`;
+
+export const menuBtn = css`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: ${radii.lg};
+  background: rgba(255, 255, 255, 0.15);
+  color: ${colors.white};
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  ${mq.md} {
+    display: none;
+  }
+`;
+
+export const menuIcon = css`
+  position: relative;
+  width: 1.25rem;
+  height: 1rem;
+
+  span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease,
+      top 0.2s ease;
+  }
+
+  span:nth-of-type(1) {
+    top: 0;
+  }
+  span:nth-of-type(2) {
+    top: 7px;
+  }
+  span:nth-of-type(3) {
+    top: 14px;
+  }
+
+  &[data-open] span:nth-of-type(1) {
+    top: 7px;
+    transform: rotate(45deg);
+  }
+  &[data-open] span:nth-of-type(2) {
+    opacity: 0;
+  }
+  &[data-open] span:nth-of-type(3) {
+    top: 7px;
+    transform: rotate(-45deg);
+  }
+`;
+
+export const mobileDropdown = css`
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 1rem;
+  left: 1rem;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border-radius: ${radii.xl};
+  background: ${colors.white};
+  box-shadow: ${shadows.xl};
+
+  ${mq.sm} {
+    right: 1.5rem;
+    left: auto;
+    width: min(18rem, calc(100vw - 3rem));
+  }
+
+  ${mq.md} {
+    display: none;
+  }
+`;
+
+const mobileLinkBase = css`
+  padding: 0.75rem 1rem;
+  border-radius: ${radii.lg};
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+`;
+
+export const mobileLinkInactive = css`
+  ${mobileLinkBase};
+  color: ${colors.slate700};
+
+  &:hover {
+    background: ${colors.slate50};
+    color: ${colors.slate900};
+  }
+`;
+
+export const mobileLinkActive = css`
+  ${mobileLinkBase};
+  background: ${colors.pokered};
+  color: ${colors.white};
 `;
 
 const linkBase = css`

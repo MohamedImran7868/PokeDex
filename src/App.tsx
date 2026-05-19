@@ -1,5 +1,8 @@
 import { Navigate, Route, Routes } from "react-router-dom";
+import { useAppTranslation } from "@PokeI18n";
+import GlobalLoading from "@PokeComponent/GlobalLoading";
 import Navbar from "@PokeComponent/Navbar";
+import ScrollToTop from "@PokeComponent/ScrollToTop";
 import Home from "@PokeFeature/Home";
 import PokemonDetail from "@PokeFeature/PokemonDetail";
 import Collections from "@PokeFeature/Collections";
@@ -8,9 +11,12 @@ import { GlobalStyles } from "@PokeTheme/globalStyles";
 import * as S from "./App.styles";
 
 export default function App() {
+  const { t } = useAppTranslation();
+
   return (
     <>
       <GlobalStyles />
+      <GlobalLoading />
       <div css={S.appRoot}>
         <Navbar />
         <main css={S.main}>
@@ -22,16 +28,17 @@ export default function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
+        <ScrollToTop />
         <footer css={S.footer}>
           <div css={S.footerInner}>
-            Built with React, TypeScript & Redux Toolkit • Data from{" "}
+            {t("LblFooterBuiltWith")}{" "}
             <a
               href="https://pokeapi.co/"
               target="_blank"
               rel="noreferrer"
               css={S.footerLink}
             >
-              PokéAPI
+              {t("LblFooterPokeApi")}
             </a>
           </div>
         </footer>

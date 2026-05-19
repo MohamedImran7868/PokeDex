@@ -9,7 +9,8 @@ import {
 import { Link } from "react-router-dom";
 import SortableCollectionCard from "@PokeComponent/collections/SortableCollectionCard";
 import PokemonCard from "@PokeComponent/PokemonCard";
-import { PokeButton, PokeGrid, PokeInput, PokeLink } from "@PokeComponent/ui";
+import { PokeButton, PokeInput, PokeLink } from "@PokeComponent/ui";
+import { useAppTranslation } from "@PokeI18n";
 import { removePokemonFromCollection } from "@PokeStore/slices/collectionsSlice";
 import { titleCase } from "@PokeUtils/typeColors";
 import * as S from "./Collections.styles";
@@ -38,22 +39,21 @@ export default function Collections() {
     handleDragEnd,
     pokemonNames,
   } = useCollections();
+  const { t } = useAppTranslation();
 
   return (
     <div css={S.layout}>
       <aside css={S.aside}>
         <div>
-          <p css={S.kicker}>LIBRARY</p>
-          <h1 css={S.pageTitle}>Collections</h1>
-          <p css={S.lead}>
-            Create sets, manage Pokémon, and reorder them when needed.
-          </p>
+          <p css={S.kicker}>{t("LblLibrary")}</p>
+          <h1 css={S.pageTitle}>{t("LblCollections")}</h1>
+          <p css={S.lead}>{t("LblCollectionsLead")}</p>
         </div>
 
         <form css={S.card} onSubmit={handleCreate}>
           <div css={S.formStack}>
             <label htmlFor="new-coll" css={S.fieldLabel}>
-              New collection
+              {t("LblNewCollection")}
             </label>
             <div css={S.row}>
               <div css={S.flex1}>
@@ -61,20 +61,20 @@ export default function Collections() {
                   id="new-coll"
                   value={newCollectionName}
                   onChange={(e) => setNewCollectionName(e.target.value)}
-                  placeholder="Name…"
+                  placeholder={t("LblCollectionNamePlaceholder")}
                 />
               </div>
               <PokeButton type="submit" variant="primary" size="md">
-                Create
+                {t("LblCreate")}
               </PokeButton>
             </div>
           </div>
         </form>
 
         <div css={S.card}>
-          <h2 css={S.sectionTitle}>Your collections</h2>
+          <h2 css={S.sectionTitle}>{t("LblYourCollections")}</h2>
           {collections.length === 0 ?
-            <p css={S.emptyCollections}>No collections yet.</p>
+            <p css={S.emptyCollections}>{t("LblNoCollectionsYet")}</p>
           : <ul css={S.listUl}>
               {collections.map((c) => (
                 <li key={c.id}>
@@ -85,7 +85,7 @@ export default function Collections() {
                   >
                     <span css={S.listItemName}>{c.name}</span>
                     <span css={S.listItemMeta(c.id === selectedId)}>
-                      {c.pokemonNames.length} Pokémon
+                      {t("LblPokemonCount", { count: c.pokemonNames.length })}
                     </span>
                   </button>
                 </li>
@@ -104,7 +104,7 @@ export default function Collections() {
                     autoFocus
                   />
                   <PokeButton type="submit" variant="dark" size="xs">
-                    Save
+                    {t("LblSave")}
                   </PokeButton>
                   <PokeButton
                     type="button"
@@ -115,7 +115,7 @@ export default function Collections() {
                       setRenameValue(selected.name);
                     }}
                   >
-                    Cancel
+                    {t("LblCancel")}
                   </PokeButton>
                 </form>
               : <div css={S.btnRow}>
@@ -125,7 +125,7 @@ export default function Collections() {
                     size="xs"
                     onClick={() => setRenaming(true)}
                   >
-                    Rename
+                    {t("LblRename")}
                   </PokeButton>
                   <PokeButton
                     type="button"
@@ -133,7 +133,7 @@ export default function Collections() {
                     size="xs"
                     onClick={handleDeleteCollection}
                   >
-                    Delete
+                    {t("LblDelete")}
                   </PokeButton>
                 </div>
               }
@@ -143,7 +143,7 @@ export default function Collections() {
 
         {selected && pokemonNames.length > 0 && (
           <div css={S.card}>
-            <h2 css={S.sectionTitle}>Pokémon in this set</h2>
+            <h2 css={S.sectionTitle}>{t("LblPokemonInThisSet")}</h2>
             <ol css={S.olList}>
               {pokemonNames.map((n, idx) => (
                 <li key={n} css={S.pokemonRow}>
@@ -162,9 +162,9 @@ export default function Collections() {
                         })
                       )
                     }
-                    aria-label={`Remove ${n}`}
+                    aria-label={t("LblAriaRemovePokemon", { name: n })}
                   >
-                    Remove
+                    {t("LblRemove")}
                   </button>
                 </li>
               ))}
@@ -176,23 +176,21 @@ export default function Collections() {
       <section css={S.main}>
         {!selected ?
           <div css={S.dashedPanel}>
-            <p css={S.mutedTitle}>Create a collection to get started.</p>
+            <p css={S.mutedTitle}>{t("LblCreateCollectionToStart")}</p>
             <PokeLink to="/" variant="primaryInline" css={{ marginTop: "1rem" }}>
-              Browse the Pokédex
+              {t("LblBrowsePokedex")}
             </PokeLink>
           </div>
         : pokemonNames.length === 0 ?
           <div css={S.dashedPanelSm}>
-            <p css={S.mutedTitle}>This collection is empty.</p>
-            <p css={S.mutedHint}>
-              Add Pokémon from the Pokédex or a Pokémon page.
-            </p>
+            <p css={S.mutedTitle}>{t("LblCollectionEmpty")}</p>
+            <p css={S.mutedHint}>{t("LblCollectionEmptyHint")}</p>
             <PokeLink
               to="/"
               variant="primaryButton"
               css={{ marginTop: "1rem" }}
             >
-              Open Pokédex
+              {t("LblOpenPokedex")}
             </PokeLink>
           </div>
         : <>
@@ -200,7 +198,7 @@ export default function Collections() {
               <div>
                 <h2 css={S.collectionTitle}>{selected.name}</h2>
                 <p css={S.collectionMeta}>
-                  {pokemonNames.length} Pokémon · same cards as the dashboard
+                  {t("LblCollectionMeta", { count: pokemonNames.length })}
                 </p>
               </div>
               <PokeButton
@@ -210,15 +208,12 @@ export default function Collections() {
                 aria-pressed={reorderMode}
                 onClick={() => setReorderMode((v) => !v)}
               >
-                {reorderMode ? "Done reordering" : "Change order"}
+                {reorderMode ? t("LblDoneReordering") : t("LblChangeOrder")}
               </PokeButton>
             </div>
 
             {reorderMode && (
-              <p css={S.reorderHint}>
-                Drag any Pokémon card to reorder. Use the heart or ⋮ menu
-                without dragging. Order saves when you drop a card.
-              </p>
+              <p css={S.reorderHint}>{t("LblReorderHint")}</p>
             )}
 
             {reorderMode ?
@@ -231,7 +226,7 @@ export default function Collections() {
                   items={pokemonNames}
                   strategy={rectSortingStrategy}
                 >
-                  <PokeGrid>
+                  <div css={S.collectionGrid}>
                     {pokemonNames.map((n) => (
                       <SortableCollectionCard
                         key={n}
@@ -240,10 +235,10 @@ export default function Collections() {
                         id={nationalDexByName.get(n)}
                       />
                     ))}
-                  </PokeGrid>
+                  </div>
                 </SortableContext>
               </DndContext>
-            : <PokeGrid>
+            : <div css={S.collectionGrid}>
                 {pokemonNames.map((n) => (
                   <PokemonCard
                     key={n}
@@ -252,7 +247,7 @@ export default function Collections() {
                     fetchPriority="low"
                   />
                 ))}
-              </PokeGrid>
+              </div>
             }
           </>
         }

@@ -19,6 +19,7 @@ export default defineConfig({
       "@PokeTheme": path.resolve(__dirname, "./src/theme"),
       "@PokeUtils": path.resolve(__dirname, "./src/utils"),
       "@PokeTypes": path.resolve(__dirname, "./src/types"),
+      "@PokeI18n": path.resolve(__dirname, "./src/i18n"),
     },
   },
 });

@@ -1,46 +1,113 @@
 import { NavLink } from "react-router-dom";
+import { useAppTranslation } from "@PokeI18n";
 import { useNavbar } from "./useNavbar";
 import * as S from "./Navbar.styles";
 
+function NavItems({
+  favCount,
+  collectionCount,
+  linkStyle,
+  onNavigate,
+}: {
+  favCount: number;
+  collectionCount: number;
+  linkStyle: (active: boolean) => typeof S.navLinkActive;
+  onNavigate?: () => void;
+}) {
+  const { t } = useAppTranslation();
+
+  return (
+    <>
+      <NavLink to="/" end onClick={onNavigate}>
+        {({ isActive }) => (
+          <span css={linkStyle(isActive)}>{t("LblNavPokedex")}</span>
+        )}
+      </NavLink>
+      <NavLink to="/collections" onClick={onNavigate}>
+        {({ isActive }) => (
+          <span css={linkStyle(isActive)}>
+            <span>{t("LblNavCollections")}</span>
+            <span css={S.countBadge}>{collectionCount}</span>
+          </span>
+        )}
+      </NavLink>
+      <NavLink to="/favorites" onClick={onNavigate}>
+        {({ isActive }) => (
+          <span css={linkStyle(isActive)}>
+            <span>{t("LblNavFavorites")}</span>
+            <span css={S.countBadge}>{favCount}</span>
+          </span>
+        )}
+      </NavLink>
+    </>
+  );
+}
+
 export default function Navbar() {
-  const { favCount, collectionCount } = useNavbar();
+  const { t } = useAppTranslation();
+  const {
+    favCount,
+    collectionCount,
+    menuId,
+    menuOpen,
+    menuRef,
+    toggleMenu,
+    closeMenu,
+  } = useNavbar();
+
+  const desktopLink = (active: boolean) =>
+    active ? S.navLinkActive : S.navLinkInactive;
+  const mobileLink = (active: boolean) =>
+    active ? S.mobileLinkActive : S.mobileLinkInactive;
 
   return (
     <header css={S.header}>
-      <div css={S.inner}>
-        <NavLink to="/" css={S.brand} end>
+      <div css={S.inner} ref={menuRef}>
+        <NavLink to="/" css={S.brand} end onClick={closeMenu}>
           <div css={S.pokeball} className="pokeball-bg pokeball-mark" />
           <div css={{ lineHeight: 1.2 }}>
-            <div css={S.brandTitle}>POKÉDEX</div>
-            <div css={S.brandSubtitle}>Gotta catch &apos;em all</div>
+            <div css={S.brandTitle}>{t("LblPokedexBrandTitle")}</div>
+            <div css={S.brandSubtitle}>{t("LblPokedexBrandSubtitle")}</div>
           </div>
         </NavLink>
 
-        <nav css={S.navRow}>
-          <NavLink to="/" end>
-            {({ isActive }) => (
-              <span css={isActive ? S.navLinkActive : S.navLinkInactive}>
-                Pokédex
-              </span>
-            )}
-          </NavLink>
-          <NavLink to="/collections">
-            {({ isActive }) => (
-              <span css={isActive ? S.navLinkActive : S.navLinkInactive}>
-                <span>Collections</span>
-                <span css={S.countBadge}>{collectionCount}</span>
-              </span>
-            )}
-          </NavLink>
-          <NavLink to="/favorites">
-            {({ isActive }) => (
-              <span css={isActive ? S.navLinkActive : S.navLinkInactive}>
-                <span>Favorites</span>
-                <span css={S.countBadge}>{favCount}</span>
-              </span>
-            )}
-          </NavLink>
+        <nav css={S.navRow} aria-label={t("LblAriaMainNav")}>
+          <NavItems
+            favCount={favCount}
+            collectionCount={collectionCount}
+            linkStyle={desktopLink}
+          />
         </nav>
+
+        <button
+          type="button"
+          css={S.menuBtn}
+          aria-label={menuOpen ? t("LblAriaCloseMenu") : t("LblAriaOpenMenu")}
+          aria-expanded={menuOpen}
+          aria-controls={menuId}
+          onClick={toggleMenu}
+        >
+          <span css={S.menuIcon} data-open={menuOpen || undefined}>
+            <span />
+            <span />
+            <span />
+          </span>
+        </button>
+
+        {menuOpen && (
+          <nav
+            id={menuId}
+            css={S.mobileDropdown}
+            aria-label={t("LblAriaMainNavMobile")}
+          >
+            <NavItems
+              favCount={favCount}
+              collectionCount={collectionCount}
+              linkStyle={mobileLink}
+              onNavigate={closeMenu}
+            />
+          </nav>
+        )}
       </div>
     </header>
   );

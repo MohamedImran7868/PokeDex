@@ -15,6 +15,7 @@ import {
   renameCollection,
   setCollectionPokemonOrder,
 } from "@PokeStore/slices/collectionsSlice";
+import { getLabel } from "@PokeI18n";
 import { getIdFromUrl } from "@PokeUtils/typeColors";
 
 export function useCollections() {
@@ -90,7 +91,7 @@ export function useCollections() {
     if (!selected) return;
     if (
       !window.confirm(
-        `Delete collection "${selected.name}"? This cannot be undone.`
+        getLabel("LblDeleteCollectionConfirm", { name: selected.name })
       )
     ) {
       return;

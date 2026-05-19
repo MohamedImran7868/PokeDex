@@ -1,6 +1,6 @@
 import { css, keyframes } from "@emotion/react";
 import { colors, radii, shadows } from "@PokeTheme/tokens";
-import { mq } from "@PokeTheme/media";
+import { mq, mqMax } from "@PokeTheme/media";
 
 const float = keyframes`
   0%,
@@ -16,6 +16,8 @@ export const page = css`
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  max-width: 100%;
+  min-width: 0;
 `;
 
 export const topBar = css`
@@ -91,10 +93,16 @@ export const favToggle = (isFav: boolean) => css`
 export const heroSection = css`
   position: relative;
   overflow: hidden;
+  max-width: 100%;
+  box-sizing: border-box;
   border-radius: ${radii["3xl"]};
   box-shadow: ${shadows.card};
   border: 1px solid ${colors.slate100};
   padding: 1.5rem;
+
+  ${mqMax.xs} {
+    padding: 1rem;
+  }
 
   ${mq.sm} {
     padding: 2.5rem;
@@ -128,9 +136,14 @@ export const heroGrid = css`
   display: grid;
   gap: 2rem;
   align-items: center;
+  min-width: 0;
+
+  & > * {
+    min-width: 0;
+  }
 
   ${mq.md} {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 `;
 
@@ -139,6 +152,7 @@ export const genusLine = css`
   font-weight: 700;
   letter-spacing: 0.12em;
   color: rgba(51, 65, 85, 0.7);
+  overflow-wrap: anywhere;
 `;
 
 export const nameTitle = css`
@@ -149,6 +163,11 @@ export const nameTitle = css`
   color: ${colors.slate900};
   text-shadow: 0 1px 2px rgba(255, 255, 255, 0.4);
   line-height: 1.1;
+  overflow-wrap: anywhere;
+
+  ${mqMax.xs} {
+    font-size: 1.75rem;
+  }
 
   ${mq.sm} {
     font-size: 3rem;
@@ -186,6 +205,7 @@ export const flavor = css`
   margin-top: 1.25rem;
   color: ${colors.slate700};
   line-height: 1.6;
+  overflow-wrap: anywhere;
 `;
 
 export const infoGrid = css`
@@ -225,9 +245,18 @@ export const artWrap = css`
   display: flex;
   justify-content: center;
   align-items: center;
+  width: 100%;
+  max-width: 100%;
   min-height: 16rem;
   padding-left: 2.75rem;
   padding-right: 2.75rem;
+  box-sizing: border-box;
+
+  ${mqMax.xs} {
+    min-height: 12rem;
+    padding-left: 2.25rem;
+    padding-right: 2.25rem;
+  }
 
   ${mq.sm} {
     min-height: 20rem;
@@ -242,11 +271,21 @@ export const evoNavBtn = css`
   transform: translateY(-50%);
   z-index: 10;
   display: flex;
-  height: 2.75rem;
-  width: 2.75rem;
   align-items: center;
   justify-content: center;
+  height: 2.5rem;
+  width: 2.5rem;
   border-radius: ${radii.full};
+
+  ${mqMax.xs} {
+    height: 2.25rem;
+    width: 2.25rem;
+  }
+
+  ${mq.sm} {
+    height: 2.75rem;
+    width: 2.75rem;
+  }
   background: rgba(255, 255, 255, 0.92);
   color: ${colors.slate700};
   border: 1px solid ${colors.slate200};
@@ -292,23 +331,28 @@ export const evoCounter = css`
 `;
 
 export const artwork = css`
-  width: 16rem;
-  height: 16rem;
+  width: min(16rem, 100%);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
   object-fit: contain;
   filter: drop-shadow(0 25px 35px rgba(15, 23, 42, 0.25));
   animation: ${float} 4s ease-in-out infinite;
 
   ${mq.sm} {
-    width: 20rem;
-    height: 20rem;
+    width: min(20rem, 100%);
   }
 `;
 
 export const artPlaceholder = css`
-  width: 16rem;
-  height: 16rem;
+  width: min(16rem, 100%);
+  aspect-ratio: 1;
   border-radius: ${radii.full};
   background: rgba(255, 255, 255, 0.6);
+
+  ${mq.sm} {
+    width: min(20rem, 100%);
+  }
 `;
 
 export const twoCol = css`
