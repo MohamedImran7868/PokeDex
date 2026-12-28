@@ -63,6 +63,14 @@ export function GlobalStyles() {
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
           background-color: ${colors.slate50};
+        }
+
+        /* Fixed to the window, so the tint does not repeat down a long page. */
+        body::before {
+          content: "";
+          position: fixed;
+          inset: 0;
+          z-index: -1;
           background-image:
             radial-gradient(
               circle at 25% 0%,
@@ -110,6 +118,17 @@ export function GlobalStyles() {
 
         .animate-pulse {
           animation: ${pulseSkeleton} 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          *,
+          *::before,
+          *::after {
+            animation-duration: 0.01ms !important;
+            animation-delay: 0s !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+          }
         }
 
         ::-webkit-scrollbar {

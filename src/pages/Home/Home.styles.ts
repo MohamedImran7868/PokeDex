@@ -1,5 +1,6 @@
 import { css, keyframes } from "@emotion/react";
 import { colors, fonts, shadows } from "@PokeTheme/tokens";
+import { riseIn } from "@PokeTheme/motion";
 import { mq } from "@PokeTheme/media";
 
 const float = keyframes`
@@ -10,6 +11,11 @@ const float = keyframes`
   50% {
     transform: translateY(-8px);
   }
+`;
+
+const drift = keyframes`
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 `;
 
 export const page = css`
@@ -28,6 +34,8 @@ export const hero = css`
     ${colors.pokered2} 45%,
     ${colors.pokeblue} 100%
   );
+  background-size: 180% 180%;
+  animation: ${drift} 16s ease-in-out infinite;
   color: ${colors.white};
   padding: 1.5rem;
   box-shadow: ${shadows.xl};
@@ -49,6 +57,8 @@ export const heroOrb = css`
 `;
 
 export const heroFloatBall = css`
+  /* Would sit behind the title on a phone. */
+  display: none;
   position: absolute;
   right: 2.5rem;
   top: 1.5rem;
@@ -57,11 +67,43 @@ export const heroFloatBall = css`
   border-radius: 9999px;
   opacity: 0.6;
   animation: ${float} 4s ease-in-out infinite;
+
+  ${mq.sm} {
+    display: block;
+  }
 `;
 
 export const heroInner = css`
   position: relative;
   max-width: 42rem;
+`;
+
+/** Shown once there is room beside the text. */
+export const parade = css`
+  display: none;
+
+  ${mq.lg} {
+    position: absolute;
+    right: 9rem;
+    bottom: 1.75rem;
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(1rem, 2.5vw, 3.5rem);
+  }
+`;
+
+export const paradeMember = css`
+  ${riseIn};
+`;
+
+export const paradeSprite = css`
+  display: block;
+  height: clamp(6rem, 9vw, 11rem);
+  width: auto;
+  max-width: 12rem;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 14px 14px rgba(15, 23, 42, 0.35));
 `;
 
 export const heroKicker = css`
@@ -74,14 +116,10 @@ export const heroKicker = css`
 
 export const heroTitle = css`
   margin: 0;
-  font-size: 1.875rem;
+  font-size: clamp(1.875rem, 1.2rem + 2.6vw, 4rem);
   font-weight: 800;
   line-height: 1.15;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
-
-  ${mq.sm} {
-    font-size: 3rem;
-  }
 `;
 
 export const heroLead = css`

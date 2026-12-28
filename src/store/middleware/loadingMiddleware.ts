@@ -4,10 +4,8 @@ import { pokemonApi } from "@PokeStore/services/pokemonApi";
 import { loadingEnded, loadingStarted } from "@PokeStore/slices/loadingSlice";
 
 /** Endpoints that trigger the global Pokéball loader (not per-card fetches). */
-/** List/pagination queries (dashboard) use inline / button loading only. */
+/** List, species and evolution queries never block the page, so they are left out. */
 const GLOBAL_LOADER_ENDPOINTS = new Set([
-  "getSpecies",
-  "getEvolutionChain",
   "getPokemonByName",
   "getPokemonById",
 ]);
