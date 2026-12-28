@@ -16,7 +16,6 @@ export const cardOuter = css`
   position: relative;
   ${riseIn};
   animation-delay: var(--card-delay, 0s);
-  perspective: 700px;
   border-radius: ${radii["2xl"]};
   box-shadow: ${shadows.card};
   border: 1px solid ${colors.slate100};
@@ -24,9 +23,17 @@ export const cardOuter = css`
     transform 0.2s ease,
     box-shadow 0.2s ease;
 
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: ${shadows.cardHover};
+  /* An open menu sits above the neighbouring cards. */
+  &:has([aria-expanded="true"]) {
+    z-index: 35;
+  }
+
+  /* Not on touch screens, where hover sticks after a tap and would offset the open menu. */
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: ${shadows.cardHover};
+    }
   }
 `;
 
@@ -37,7 +44,7 @@ export const cardShell = css`
   overflow: hidden;
   text-decoration: none;
   color: inherit;
-  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform: perspective(700px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transition: transform 0.2s ease-out;
 
   /* A highlight that follows the pointer. */

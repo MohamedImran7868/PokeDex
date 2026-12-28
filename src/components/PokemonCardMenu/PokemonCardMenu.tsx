@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import AddToCollectionPanel from "@PokeComponent/AddToCollectionPanel";
+import TeamAndCompareActions from "@PokeComponent/TeamAndCompareActions";
 import { PokeButton } from "@PokeComponent/ui";
 import { useAppTranslation } from "@PokeI18n";
 import { zIndex } from "@PokeTheme/tokens";
 import * as S from "./PokemonCardMenu.styles";
+
+/** Popover width plus a margin. */
+const POPOVER_ROOM_PX = 296;
 
 interface Props {
   pokemonName: string;
@@ -12,6 +16,7 @@ interface Props {
 export default function PokemonCardMenu({ pokemonName }: Props) {
   const { t } = useAppTranslation();
   const [open, setOpen] = useState(false);
+  const [side, setSide] = useState<"left" | "right">("right");
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -42,6 +47,9 @@ export default function PokemonCardMenu({ pokemonName }: Props) {
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();
+          // Next to the left edge there is no room to open leftwards.
+          const { right } = e.currentTarget.getBoundingClientRect();
+          setSide(right < POPOVER_ROOM_PX ? "left" : "right");
           setOpen((v) => !v);
         }}
         aria-expanded={open}
@@ -65,10 +73,14 @@ export default function PokemonCardMenu({ pokemonName }: Props) {
       </PokeButton>
 
       {open && (
-        <div css={S.popover(zIndex.menu)} role="menu">
+        <div css={S.popover(zIndex.menu, side)} role="menu">
           <div css={S.popoverHeader}>
             <p css={S.popoverHeaderText}>{t("LblQuickActions")}</p>
           </div>
+          <TeamAndCompareActions
+            pokemonName={pokemonName}
+            onDone={() => setOpen(false)}
+          />
           <div css={S.popoverSection}>
             <p css={S.sectionTitle}>{t("LblAddToCollection")}</p>
             <AddToCollectionPanel pokemonName={pokemonName} />

@@ -11,6 +11,7 @@ import EvolutionStage, {
   useEvolutionTransition,
 } from "@PokeComponent/EvolutionStage";
 import AddToCollectionDropdown from "@PokeComponent/AddToCollectionDropdown";
+import TeamAndCompareActions from "@PokeComponent/TeamAndCompareActions";
 import { PokeLink, PokeStatBar } from "@PokeComponent/ui";
 import { useAppDispatch, useAppSelector } from "@PokeStore/hooks";
 import { favouritesContain, toggleFavorite } from "@PokeStore/slices/favoritesSlice";
@@ -171,6 +172,7 @@ export default function PokemonDetail() {
         </button>
 
         <div css={S.actionsRow}>
+          <TeamAndCompareActions pokemonName={pokemon.name} />
           <button
             type="button"
             onClick={() => dispatch(toggleFavorite(pokemon.name))}

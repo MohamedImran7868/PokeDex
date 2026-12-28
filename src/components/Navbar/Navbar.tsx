@@ -1,16 +1,19 @@
 import { NavLink } from "react-router-dom";
 import { useAppTranslation } from "@PokeI18n";
+import { isAppLocale, SUPPORTED_LOCALES } from "@PokeI18n/constants";
 import { useNavbar } from "./useNavbar";
 import * as S from "./Navbar.styles";
 
 function NavItems({
   favCount,
   collectionCount,
+  teamCount,
   linkStyle,
   onNavigate,
 }: {
   favCount: number;
   collectionCount: number;
+  teamCount: number;
   linkStyle: (active: boolean) => typeof S.navLinkActive;
   onNavigate?: () => void;
 }) {
@@ -21,6 +24,19 @@ function NavItems({
       <NavLink to="/" end onClick={onNavigate}>
         {({ isActive }) => (
           <span css={linkStyle(isActive)}>{t("LblNavPokedex")}</span>
+        )}
+      </NavLink>
+      <NavLink to="/compare" onClick={onNavigate}>
+        {({ isActive }) => (
+          <span css={linkStyle(isActive)}>{t("LblNavCompare")}</span>
+        )}
+      </NavLink>
+      <NavLink to="/team" onClick={onNavigate}>
+        {({ isActive }) => (
+          <span css={linkStyle(isActive)}>
+            <span>{t("LblNavTeam")}</span>
+            <span key={teamCount} css={S.countBadge}>{teamCount}</span>
+          </span>
         )}
       </NavLink>
       <NavLink to="/collections" onClick={onNavigate}>
@@ -43,11 +59,32 @@ function NavItems({
   );
 }
 
+function LanguagePicker() {
+  const { t, locale, changeLocale } = useAppTranslation();
+  return (
+    <select
+      css={S.languageSelect}
+      aria-label={t("LblLanguage")}
+      value={locale}
+      onChange={(e) => {
+        if (isAppLocale(e.target.value)) void changeLocale(e.target.value);
+      }}
+    >
+      {SUPPORTED_LOCALES.map(({ code, nativeLabel }) => (
+        <option key={code} value={code}>
+          {nativeLabel}
+        </option>
+      ))}
+    </select>
+  );
+}
+
 export default function Navbar() {
   const { t } = useAppTranslation();
   const {
     favCount,
     collectionCount,
+    teamCount,
     menuId,
     menuOpen,
     menuRef,
@@ -75,8 +112,10 @@ export default function Navbar() {
           <NavItems
             favCount={favCount}
             collectionCount={collectionCount}
+            teamCount={teamCount}
             linkStyle={desktopLink}
           />
+          <LanguagePicker />
         </nav>
 
         <button
@@ -103,9 +142,11 @@ export default function Navbar() {
             <NavItems
               favCount={favCount}
               collectionCount={collectionCount}
+              teamCount={teamCount}
               linkStyle={mobileLink}
               onNavigate={closeMenu}
             />
+            <LanguagePicker />
           </nav>
         )}
       </div>
