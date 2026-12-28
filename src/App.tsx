@@ -13,7 +13,9 @@ import ScrollToTop from "@PokeComponent/ScrollToTop";
 import Home from "@PokeFeature/Home";
 import PokemonDetail from "@PokeFeature/PokemonDetail";
 import Collections from "@PokeFeature/Collections";
+import Compare from "@PokeFeature/Compare";
 import Favorites from "@PokeFeature/Favorites";
+import Team from "@PokeFeature/Team";
 import { GlobalStyles } from "@PokeTheme/globalStyles";
 import * as S from "./App.styles";
 
@@ -44,6 +46,8 @@ export default function App() {
               <Route path="/pokemon/:name" element={<PokemonDetail />} />
               <Route path="/collections" element={<Collections />} />
               <Route path="/favorites" element={<Favorites />} />
+              <Route path="/compare" element={<Compare />} />
+              <Route path="/team" element={<Team />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </div>

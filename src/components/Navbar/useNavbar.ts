@@ -7,6 +7,7 @@ export function useNavbar() {
   const collectionCount = useAppSelector(
     (s) => s.collections.collections.length
   );
+  const teamCount = useAppSelector((s) => s.team.names.length);
   const menuId = useId();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -46,6 +47,7 @@ export function useNavbar() {
   return {
     favCount,
     collectionCount,
+    teamCount,
     menuId,
     menuOpen,
     menuRef,

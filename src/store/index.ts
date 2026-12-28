@@ -7,6 +7,7 @@ import favoritesReducer from "./slices/favoritesSlice";
 import filtersReducer from "./slices/filtersSlice";
 import localeReducer from "./slices/localeSlice";
 import loadingReducer from "./slices/loadingSlice";
+import teamReducer from "./slices/teamSlice";
 import { loadingMiddleware } from "./middleware/loadingMiddleware";
 
 export const store = configureStore({
@@ -17,6 +18,7 @@ export const store = configureStore({
     filters: filtersReducer,
     locale: localeReducer,
     loading: loadingReducer,
+    team: teamReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware()
