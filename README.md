@@ -1,19 +1,21 @@
 # Pokédex — React + TypeScript + Redux Toolkit
 
-A modern Pokédex web app converted from a Lovable project. Built with React,
-TypeScript, Vite, Tailwind CSS, and **Redux Toolkit** (with RTK Query) for
-state management. Data is fetched from the public [PokéAPI](https://pokeapi.co/).
+**[Open the live site](https://mohamedimran7868.github.io/PokeDex/)**
+
+An animated Pokédex built with React, TypeScript, Vite, Emotion and Redux
+Toolkit (with RTK Query). Data comes from the public
+[PokéAPI](https://pokeapi.co/).
 
 ## Features
 
-- Browse 1,025+ Pokémon across multiple generations (Gen I → Gen IX)
-- Live search by name or Pokédex number
-- Filter by one or many types (Fire, Water, Electric, …)
-- Sort by number or name (asc/desc)
-- Beautiful, responsive grid with type-colored cards
-- Detail page with stats, abilities, evolution chain, habitat, height/weight
-- Favorites system — persisted to `localStorage`
-- Client-side cache via RTK Query (avoids re-fetching across pages)
+- Browse all 1,025 Pokémon with animated sprites, and load more as you scroll
+- Watch a Pokémon morph into its next form, with a choice where it branches
+- Compare two Pokémon side by side, and share the comparison as a link
+- Build a team of six and see which attack types it is weak to
+- Search by name or number, filter by type and sort
+- Save favorites and custom collections, reordered by drag and drop
+- English, Bahasa Melayu, 中文 and தமிழ்
+- Fits phones through wide screens, and respects reduced motion
 
 ## Tech stack
 
@@ -21,7 +23,7 @@ state management. Data is fetched from the public [PokéAPI](https://pokeapi.co/
 | --------------------- | ----------------------------------------- |
 | Build tool            | Vite                                      |
 | UI                    | React 18 + TypeScript                     |
-| Styling               | Tailwind CSS                              |
+| Styling               | Emotion                                   |
 | Routing               | React Router v6                           |
 | **State management**  | **Redux Toolkit (slices + RTK Query)**    |
 | Data source           | PokéAPI v2                                |
@@ -33,6 +35,9 @@ All app state is centralized in the Redux store at `src/store/index.ts`:
 - `pokemonApi` — RTK Query API slice for PokéAPI endpoints
   (`getPokemonList`, `getPokemonByName`, `getSpecies`, `getEvolutionChain`)
 - `favorites` — slice holding the user's favorited Pokémon, synced to
+  `localStorage`
+- `collections` — slice holding custom collections, synced to `localStorage`
+- `team` — slice holding the names of up to six team members, synced to
   `localStorage`
 - `filters` — slice holding the active search query, type filters, sort key,
   and generation cap
@@ -66,7 +71,7 @@ must be set to **GitHub Actions**.
 ```
 src/
   components/        Reusable UI (Navbar, SearchBar, TypeFilter, PokemonCard…)
-  pages/             Route pages (Home, PokemonDetail, Favorites)
+  pages/             Route pages (Home, PokemonDetail, Compare, Team, Collections, Favorites)
   store/
     index.ts         configureStore
     hooks.ts         typed Redux hooks
