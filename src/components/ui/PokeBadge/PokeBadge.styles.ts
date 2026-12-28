@@ -15,7 +15,7 @@ export const PokeBadgeRoot = styled("span", {
   height: 1.25rem;
   padding: 0 0.25rem;
   border-radius: ${radii.full};
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
   line-height: 1;
 

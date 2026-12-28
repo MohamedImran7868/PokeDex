@@ -30,7 +30,7 @@ const sizePadding: Record<PokeButtonSize, string> = {
 };
 
 const sizeFont: Record<PokeButtonSize, string> = {
-  xs: "0.6875rem",
+  xs: "0.75rem",
   sm: "0.8125rem",
   md: "0.875rem",
   lg: "1rem",

@@ -9,7 +9,7 @@ export const row = css`
 `;
 
 export const label = css`
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -18,8 +18,8 @@ export const label = css`
 `;
 
 export const select = css`
-  max-width: min(100%, 220px);
-  font-size: 0.75rem;
+  max-width: min(100%, 13.75rem);
+  font-size: 0.8125rem;
   font-weight: 600;
   border-radius: ${radii.sm};
   border: 1px solid ${colors.slate200};

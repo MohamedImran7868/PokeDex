@@ -33,7 +33,7 @@ export const versus = css`
   background: ${colors.pokered};
   color: ${colors.white};
   font-family: ${fonts.display};
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   box-shadow: ${shadows.md};
 
   ${mq.sm} {
@@ -103,7 +103,7 @@ export const artwork = css`
 
 export const dexNumber = css`
   margin-top: 0.5rem;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: ${colors.slate500};
@@ -154,7 +154,7 @@ export const plainRow = css`
 
 export const statLabel = css`
   text-align: center;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: ${colors.slate600};
 `;

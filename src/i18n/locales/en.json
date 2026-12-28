@@ -145,5 +145,9 @@
   "LblAttackType": "Attack",
   "LblWeak": "Weak",
   "LblResist": "Resist",
-  "LblAverageStats": "Average stats"
+  "LblAverageStats": "Average stats",
+  "LblWeakTo": "Weak to",
+  "LblResists": "Resists",
+  "LblImmuneTo": "Immune to",
+  "LblAbilitiesNotCounted": "Abilities are not counted."
 }

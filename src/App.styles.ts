@@ -26,7 +26,7 @@ export const footerInner = css`
   padding-top: 1rem;
   padding-bottom: 1rem;
   text-align: center;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: ${colors.slate500};
 `;
 

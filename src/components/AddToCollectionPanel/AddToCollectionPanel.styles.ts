@@ -3,8 +3,8 @@ import { colors, radii } from "@PokeTheme/tokens";
 
 export const root = css`
   padding: 0.5rem;
-  min-width: 220px;
-  max-width: min(100vw - 2rem, 280px);
+  min-width: 13.75rem;
+  max-width: min(100vw - 2rem, 17.5rem);
 `;
 
 export const listScroll = css`
@@ -42,14 +42,14 @@ export const nameTruncate = css`
 `;
 
 export const mark = (inCol: boolean) => css`
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   flex-shrink: 0;
   color: ${inCol ? colors.pokered : colors.slate300};
 `;
 
 export const emptyHint = css`
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: ${colors.slate500};
   padding: 0 0.5rem 0.5rem;
   margin: 0;
@@ -81,7 +81,7 @@ export const formRow = css`
 export const tinyInput = css`
   flex: 1;
   min-width: 0;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   border-radius: ${radii.lg};
   border: 1px solid ${colors.slate200};
   padding: 0.375rem 0.5rem;
@@ -98,7 +98,7 @@ export const tinyBtn = css`
   border-radius: ${radii.lg};
   background: ${colors.pokered};
   color: ${colors.white};
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   border: none;
   flex-shrink: 0;

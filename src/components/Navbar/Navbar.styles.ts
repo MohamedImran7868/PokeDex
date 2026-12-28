@@ -61,18 +61,18 @@ export const pokeball = css`
 export const brandTitle = css`
   font-family: ${fonts.display};
   color: ${colors.pokeyellow};
-  font-size: 10px;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 
   ${mq.sm} {
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
   }
 `;
 
 export const brandSubtitle = css`
   color: ${colors.white};
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 500;
   opacity: 0.9;
   line-height: 1.25;
@@ -252,13 +252,13 @@ export const countBadge = css`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 20px;
+  min-width: 1.25rem;
   height: 1.25rem;
   padding: 0 0.25rem;
   border-radius: ${radii.full};
   background: ${colors.pokeyellow};
   color: ${colors.slate900};
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 700;
   ${popIn};
 `;

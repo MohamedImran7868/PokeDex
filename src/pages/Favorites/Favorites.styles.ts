@@ -18,7 +18,7 @@ export const header = css`
 
 export const kicker = css`
   font-family: ${fonts.display};
-  font-size: 10px;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   color: ${colors.pokered};
   margin: 0 0 0.5rem;
