@@ -3,6 +3,8 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 
 export default defineConfig({
+  // GitHub Pages serves the site from /<repo name>/, so the deploy workflow sets this.
+  base: process.env.BASE_PATH ?? "/",
   plugins: [
     react({
       jsxImportSource: "@emotion/react",

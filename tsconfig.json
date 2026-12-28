@@ -28,6 +28,5 @@
       "@PokeI18n/*": ["src/i18n/*"]
     }
   },
-  "include": ["src"],
-  "references": [{ "path": "./tsconfig.node.json" }]
+  "include": ["src"]
 }

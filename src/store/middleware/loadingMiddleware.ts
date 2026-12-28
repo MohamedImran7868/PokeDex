@@ -1,3 +1,4 @@
+import { isAction } from "@reduxjs/toolkit";
 import type { Middleware, UnknownAction } from "@reduxjs/toolkit";
 import { pokemonApi } from "@PokeStore/services/pokemonApi";
 import { loadingEnded, loadingStarted } from "@PokeStore/slices/loadingSlice";
@@ -24,7 +25,6 @@ function isPokemonApiQueryAction(
   action: UnknownAction
 ): action is PokemonApiAction {
   return (
-    typeof action.type === "string" &&
     action.type.startsWith(`${pokemonApi.reducerPath}/`) &&
     action.type.includes("executeQuery")
   );
@@ -53,7 +53,7 @@ function shouldTrackGlobalLoading(action: PokemonApiAction): boolean {
 export const loadingMiddleware: Middleware = (store) => (next) => (action) => {
   const result = next(action);
 
-  if (!isPokemonApiQueryAction(action)) return result;
+  if (!isAction(action) || !isPokemonApiQueryAction(action)) return result;
 
   if (action.type.endsWith("/pending") && shouldTrackGlobalLoading(action)) {
     store.dispatch(loadingStarted());
