@@ -3,9 +3,10 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "packageManager": "yarn@1.22.22",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc && tsc -p tsconfig.node.json && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "clean": "rm -rf dist node_modules",
