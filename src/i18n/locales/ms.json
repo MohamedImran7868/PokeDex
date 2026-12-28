@@ -97,6 +97,8 @@
   "LblOrder": "Susunan",
   "LblAriaPreviousEvolution": "Evolusi sebelumnya",
   "LblAriaNextEvolution": "Evolusi seterusnya",
+  "LblEvolvedInto": "{{from}} telah berevolusi menjadi {{to}}!",
+  "LblChooseEvolution": "Pilih evolusi",
   "LblEvoCounter": "{{current}} / {{total}}",
   "LblBaseStats": "Stat Asas",
   "LblTotal": "Jumlah",

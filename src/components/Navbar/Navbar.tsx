@@ -27,7 +27,7 @@ function NavItems({
         {({ isActive }) => (
           <span css={linkStyle(isActive)}>
             <span>{t("LblNavCollections")}</span>
-            <span css={S.countBadge}>{collectionCount}</span>
+            <span key={collectionCount} css={S.countBadge}>{collectionCount}</span>
           </span>
         )}
       </NavLink>
@@ -35,7 +35,7 @@ function NavItems({
         {({ isActive }) => (
           <span css={linkStyle(isActive)}>
             <span>{t("LblNavFavorites")}</span>
-            <span css={S.countBadge}>{favCount}</span>
+            <span key={favCount} css={S.countBadge}>{favCount}</span>
           </span>
         )}
       </NavLink>

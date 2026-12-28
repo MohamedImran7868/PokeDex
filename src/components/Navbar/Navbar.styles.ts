@@ -1,5 +1,7 @@
 import { css, keyframes } from "@emotion/react";
 import { colors, fonts, radii, shadows } from "@PokeTheme/tokens";
+import { pageColumn } from "@PokeTheme/layout";
+import { popIn } from "@PokeTheme/motion";
 import { mq } from "@PokeTheme/media";
 
 const spinSlow = keyframes`
@@ -26,19 +28,13 @@ export const header = css`
 
 export const inner = css`
   position: relative;
-  max-width: 80rem;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 0.75rem 1rem;
+  ${pageColumn};
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-
-  ${mq.sm} {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-  }
 `;
 
 export const brand = css`
@@ -260,4 +256,5 @@ export const countBadge = css`
   color: ${colors.slate900};
   font-size: 11px;
   font-weight: 700;
+  ${popIn};
 `;

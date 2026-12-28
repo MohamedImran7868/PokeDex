@@ -48,8 +48,8 @@ export default function Favorites() {
         </div>
       ) : (
         <PokeGrid>
-          {favorites.map((f) => (
-            <PokemonCard key={f.name} name={f.name} />
+          {favorites.map((f, i) => (
+            <PokemonCard key={f.name} name={f.name} enterIndex={i} />
           ))}
         </PokeGrid>
       )}

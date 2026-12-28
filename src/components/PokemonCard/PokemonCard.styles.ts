@@ -1,4 +1,5 @@
 import { css, keyframes } from "@emotion/react";
+import { riseIn } from "@PokeTheme/motion";
 import { colors, radii, shadows } from "@PokeTheme/tokens";
 
 const pulse = keyframes`
@@ -13,6 +14,9 @@ const pulse = keyframes`
 
 export const cardOuter = css`
   position: relative;
+  ${riseIn};
+  animation-delay: var(--card-delay, 0s);
+  perspective: 700px;
   border-radius: ${radii["2xl"]};
   box-shadow: ${shadows.card};
   border: 1px solid ${colors.slate100};
@@ -33,9 +37,30 @@ export const cardShell = css`
   overflow: hidden;
   text-decoration: none;
   color: inherit;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.2s ease-out;
+
+  /* A highlight that follows the pointer. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    background: radial-gradient(
+      circle at var(--shine-x, 50%) var(--shine-y, 50%),
+      rgba(255, 255, 255, 0.65),
+      transparent 55%
+    );
+  }
+
+  &:hover::after {
+    opacity: 1;
+  }
 
   &:hover .card-sprite {
-    transform: scale(1.1) rotate(-3deg);
+    transform: translateY(-4px) scale(1.12);
   }
 `;
 
@@ -194,11 +219,4 @@ export const typePillSkeleton = (w: string) => css`
   width: ${w};
   border-radius: ${radii.full};
   background: rgba(255, 255, 255, 0.5);
-`;
-
-export const noSprite = css`
-  width: 8rem;
-  height: 8rem;
-  border-radius: ${radii.full};
-  background: ${colors.slate200};
 `;

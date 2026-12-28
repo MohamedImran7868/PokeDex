@@ -97,6 +97,8 @@
   "LblOrder": "Order",
   "LblAriaPreviousEvolution": "Previous evolution",
   "LblAriaNextEvolution": "Next evolution",
+  "LblEvolvedInto": "{{from}} evolved into {{to}}!",
+  "LblChooseEvolution": "Choose an evolution",
   "LblEvoCounter": "{{current}} / {{total}}",
   "LblBaseStats": "Base Stats",
   "LblTotal": "Total",

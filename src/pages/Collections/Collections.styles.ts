@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import { colors, fonts, radii, shadows } from "@PokeTheme/tokens";
 import { mq } from "@PokeTheme/media";
-import { collectionCardGrid } from "@PokeTheme/pokeGridTokens";
+import { pokeCardGrid } from "@PokeTheme/pokeGridTokens";
 
 export const layout = css`
   display: flex;
@@ -311,4 +311,4 @@ export const reorderHint = css`
   padding: 0.5rem 1rem;
 `;
 
-export const collectionGrid = collectionCardGrid;
+export const collectionGrid = pokeCardGrid;

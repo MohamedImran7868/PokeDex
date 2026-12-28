@@ -28,6 +28,16 @@ export const pokemonApi = createApi({
     }),
     getPokemonByName: builder.query<Pokemon, PokemonByNameArg>({
       query: (arg) => `pokemon/${resolvePokemonName(arg)}`,
+      // One cache entry per Pokémon, whether or not the caller wants the global loader.
+      serializeQueryArgs: ({ queryArgs }) => resolvePokemonName(queryArgs),
+      // A lookup by id also fills the entry for the name, so opening it needs no request.
+      async onQueryStarted(arg, { dispatch, queryFulfilled }) {
+        const { data } = await queryFulfilled.catch(() => ({ data: null }));
+        if (!data || resolvePokemonName(arg) === data.name) return;
+        void dispatch(
+          pokemonApi.util.upsertQueryData("getPokemonByName", data.name, data)
+        );
+      },
     }),
     getPokemonById: builder.query<Pokemon, number>({
       query: (id) => `pokemon/${id}`,

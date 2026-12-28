@@ -1,11 +1,26 @@
 import { css } from "@emotion/react";
 import { colors, radii } from "@PokeTheme/tokens";
+import { mq } from "@PokeTheme/media";
 
 export const row = css`
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
+  max-width: 100%;
+
+  /* One swipeable line on phones, so the cards stay near the top. */
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0.25rem 0;
+
+  & > * {
+    flex-shrink: 0;
+  }
+
+  ${mq.sm} {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
 `;
 
 export const label = css`
