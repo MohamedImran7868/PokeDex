@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
 import type { SerializedStyles } from "@emotion/react";
-import { hexToRgba } from "@PokeTheme/colorUtils";
+import { hexToRgba, readableTextOn } from "@PokeTheme/colorUtils";
 import { colors } from "@PokeTheme/tokens";
 import type { PokemonType } from "@PokeTypes/pokemon";
 
@@ -13,10 +13,10 @@ export function typePillStyles(t: PokemonType): SerializedStyles {
     display: inline-block;
     padding: 0.125rem 0.5rem;
     border-radius: 9999px;
-    font-size: 10px;
+    font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
-    color: ${colors.white};
+    color: ${readableTextOn(bg, colors.slate900)};
     background-color: ${bg};
   `;
 }
@@ -27,10 +27,10 @@ export function typeChipStyles(t: PokemonType): SerializedStyles {
   return css`
     padding: 0.25rem 0.75rem;
     border-radius: 9999px;
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     font-weight: 700;
     text-transform: uppercase;
-    color: ${colors.white};
+    color: ${readableTextOn(bg, colors.slate900)};
     background-color: ${bg};
   `;
 }

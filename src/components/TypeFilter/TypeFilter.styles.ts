@@ -1,4 +1,5 @@
 import { css } from "@emotion/react";
+import { readableTextOn } from "@PokeTheme/colorUtils";
 import { colors, radii } from "@PokeTheme/tokens";
 import { mq } from "@PokeTheme/media";
 
@@ -24,7 +25,7 @@ export const row = css`
 `;
 
 export const label = css`
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -35,10 +36,10 @@ export const label = css`
 export const typeBtn = (bg: string, isActive: boolean) => css`
   padding: 0.25rem 0.75rem;
   border-radius: ${radii.full};
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   text-transform: capitalize;
-  color: ${colors.white};
+  color: ${readableTextOn(bg, colors.slate900)};
   background-color: ${bg};
   border: 1px solid transparent;
   cursor: pointer;
@@ -50,11 +51,11 @@ export const typeBtn = (bg: string, isActive: boolean) => css`
 
   ${isActive
     ? `
-    box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 0 0 2px ${colors.white}, 0 0 0 4px ${colors.slate700};
     transform: scale(1.05);
   `
     : `
-    opacity: 0.75;
+    opacity: 0.85;
     &:hover {
       opacity: 1;
       transform: scale(1.05);
@@ -66,7 +67,7 @@ export const clearBtn = css`
   margin-left: 0.25rem;
   padding: 0.25rem 0.75rem;
   border-radius: ${radii.full};
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: ${colors.slate600};
   border: 1px solid ${colors.slate300};

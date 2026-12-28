@@ -11,6 +11,7 @@ import SortableCollectionCard from "@PokeComponent/collections/SortableCollectio
 import PokemonCard from "@PokeComponent/PokemonCard";
 import { PokeButton, PokeInput, PokeLink } from "@PokeComponent/ui";
 import { useAppTranslation } from "@PokeI18n";
+import { usePageTitle } from "../../hooks/usePageTitle";
 import { removePokemonFromCollection } from "@PokeStore/slices/collectionsSlice";
 import { titleCase } from "@PokeUtils/typeColors";
 import * as S from "./Collections.styles";
@@ -40,6 +41,7 @@ export default function Collections() {
     pokemonNames,
   } = useCollections();
   const { t } = useAppTranslation();
+  usePageTitle(t("LblCollections"));
 
   return (
     <div css={S.layout}>

@@ -2,6 +2,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import PokemonPicker from "@PokeComponent/PokemonPicker";
 import { PokeButton } from "@PokeComponent/ui";
 import { useAppTranslation } from "@PokeI18n";
+import { usePageTitle } from "../../hooks/usePageTitle";
 import { STAT_LABEL_KEYS } from "@PokeI18n/config";
 import { useGetPokemonByNameQuery } from "@PokeStore/services/pokemonApi";
 import * as P from "@PokeTheme/pageHeader";
@@ -25,6 +26,7 @@ const MAX_BASE_STAT = 255;
 /** Both choices live in the URL, so a comparison can be shared as a link. */
 export default function Compare() {
   const { t } = useAppTranslation();
+  usePageTitle(t("LblCompareTitle"));
   const [params, setParams] = useSearchParams();
   const nameA = params.get("a") ?? "";
   const nameB = params.get("b") ?? "";

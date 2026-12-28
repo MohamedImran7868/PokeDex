@@ -108,7 +108,7 @@ export const paradeSprite = css`
 
 export const heroKicker = css`
   font-family: ${fonts.display};
-  font-size: 10px;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   color: ${colors.pokeyellow};
   margin: 0 0 0.75rem;
@@ -187,7 +187,7 @@ export const emptyHint = css`
 `;
 
 export const resultsMeta = css`
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: ${colors.slate500};
 `;
 

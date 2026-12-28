@@ -145,5 +145,9 @@
   "LblAttackType": "தாக்குதல்",
   "LblWeak": "பலவீனம்",
   "LblResist": "எதிர்ப்பு",
-  "LblAverageStats": "சராசரி புள்ளிகள்"
+  "LblAverageStats": "சராசரி புள்ளிகள்",
+  "LblWeakTo": "பலவீனம்",
+  "LblResists": "எதிர்ப்பு",
+  "LblImmuneTo": "பாதிப்பில்லை",
+  "LblAbilitiesNotCounted": "திறன்கள் கணக்கில் கொள்ளப்படவில்லை."
 }

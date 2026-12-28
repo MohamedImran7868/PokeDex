@@ -34,6 +34,19 @@ export function typeMultiplier(
   return defenders.reduce((m, d) => m * (EFFECTIVENESS[attack][d] ?? 1), 1);
 }
 
+/** Attacking types that do not deal normal damage to a Pokémon, strongest first. */
+export function typeDefense(defenders: readonly PokemonType[]) {
+  const hits = ALL_TYPES.map((type) => ({
+    type,
+    multiplier: typeMultiplier(type, defenders),
+  })).sort((a, b) => b.multiplier - a.multiplier);
+  return {
+    weak: hits.filter((h) => h.multiplier > 1),
+    resist: hits.filter((h) => h.multiplier > 0 && h.multiplier < 1),
+    immune: hits.filter((h) => h.multiplier === 0),
+  };
+}
+
 /** The attacker's own type that hits the defender hardest. */
 export function bestAttack(
   attackers: readonly PokemonType[],

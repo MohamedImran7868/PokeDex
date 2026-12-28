@@ -53,7 +53,7 @@ export const name = css`
 `;
 
 export const number = css`
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: ${colors.slate500};
 `;
