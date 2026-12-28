@@ -98,10 +98,10 @@ export const rowTop = css`
 `;
 
 export const dexId = css`
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: rgba(51, 65, 85, 0.7);
+  color: ${colors.slate700};
 `;
 
 export const title = css`

@@ -45,7 +45,7 @@ export const fab = css`
 
 export const label = css`
   font-family: ${fonts.display};
-  font-size: 9px;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   line-height: 1;
 `;

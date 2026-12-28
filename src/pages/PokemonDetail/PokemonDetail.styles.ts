@@ -18,7 +18,7 @@ export const page = css`
   flex-direction: column;
   gap: 1.5rem;
   width: 100%;
-  max-width: 100rem;
+  max-width: 110rem;
   margin: 0 auto;
   min-width: 0;
 `;
@@ -151,10 +151,10 @@ export const heroGrid = css`
 `;
 
 export const genusLine = css`
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: rgba(51, 65, 85, 0.7);
+  color: ${colors.slate700};
   overflow-wrap: anywhere;
 `;
 
@@ -187,7 +187,7 @@ export const typeRow = css`
 export const tagLegendary = css`
   padding: 0.25rem 0.75rem;
   border-radius: ${radii.full};
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
   color: ${colors.slate900};
@@ -197,7 +197,7 @@ export const tagLegendary = css`
 export const tagMythical = css`
   padding: 0.25rem 0.75rem;
   border-radius: ${radii.full};
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
   color: ${colors.white};
@@ -206,6 +206,8 @@ export const tagMythical = css`
 
 export const flavor = css`
   margin-top: 1.25rem;
+  max-width: 60ch;
+  font-size: 1.0625rem;
   color: ${colors.slate700};
   line-height: 1.6;
   overflow-wrap: anywhere;
@@ -230,7 +232,7 @@ export const infoBox = css`
 `;
 
 export const infoLabel = css`
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -238,7 +240,7 @@ export const infoLabel = css`
 `;
 
 export const infoValue = css`
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 700;
   color: ${colors.slate900};
 `;
@@ -327,7 +329,7 @@ export const evoCounter = css`
   bottom: -1.5rem;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 600;
   color: rgba(71, 85, 105, 0.9);
   font-variant-numeric: tabular-nums;
@@ -393,7 +395,7 @@ export const evoPickerGrid = css`
   }
 
   a > span {
-    font-size: 0.625rem;
+    font-size: 0.6875rem;
   }
 
   ${mq.sm} {
@@ -410,7 +412,7 @@ export const evoPickerGrid = css`
     }
 
     a > span {
-      font-size: 0.75rem;
+      font-size: 0.8125rem;
     }
   }
 `;
@@ -448,7 +450,7 @@ export const statRowHead = css`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: ${colors.slate600};
   margin-bottom: 0.25rem;
@@ -491,7 +493,7 @@ export const abilityName = css`
 `;
 
 export const hiddenTag = css`
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -499,6 +501,39 @@ export const hiddenTag = css`
   border-radius: ${radii.full};
   background: ${colors.slate900};
   color: ${colors.white};
+`;
+
+export const matchups = css`
+  margin: 0.75rem 0 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem 1rem;
+  align-items: baseline;
+`;
+
+export const matchupLabel = css`
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: ${colors.slate600};
+`;
+
+export const matchupTypes = css`
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+`;
+
+export const matchupChip = css`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+`;
+
+export const matchupHint = css`
+  margin: 0.75rem 0 0;
+  font-size: 0.8125rem;
+  color: ${colors.slate500};
 `;
 
 export const habitatTitle = css`
@@ -583,7 +618,7 @@ export const evoPlaceholder = css`
 
 export const evoName = css`
   margin-top: 0.25rem;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-transform: capitalize;
   color: ${colors.slate700};

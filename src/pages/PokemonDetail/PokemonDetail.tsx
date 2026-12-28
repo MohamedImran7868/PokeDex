@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   useGetEvolutionChainQuery,
@@ -21,9 +21,10 @@ import {
   statBarColor,
   titleCase,
   typeChipStyles,
+  typePillStyles,
   typeSoftBgStyles,
 } from "@PokeUtils/typeColors";
-import type { Pokemon } from "@PokeTypes/pokemon";
+import type { Pokemon, PokemonType } from "@PokeTypes/pokemon";
 import {
   buildEvolutionTree,
   evolutionRelation,
@@ -31,6 +32,8 @@ import {
   groupByStage,
   type EvolutionNode,
 } from "@PokeUtils/evolution";
+import { formatMultiplier, typeDefense } from "@PokeUtils/typeChart";
+import { usePageTitle } from "../../hooks/usePageTitle";
 import { useAppTranslation } from "@PokeI18n";
 import { STAT_LABEL_KEYS } from "@PokeI18n/config";
 import { colors } from "@PokeTheme/tokens";
@@ -124,6 +127,8 @@ export default function PokemonDetail() {
       artRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   }, [transition]);
+
+  usePageTitle(pokemon && titleCase(pokemon.name));
 
   if (isLoading) return null;
 
@@ -368,6 +373,8 @@ export default function PokemonDetail() {
             ))}
           </ul>
 
+          <TypeMatchups types={pokemon.types.map(({ type }) => type.name)} />
+
           {species?.habitat?.name && (
             <div>
               <h3 css={S.habitatTitle}>{t("LblHabitat")}</h3>
@@ -419,6 +426,38 @@ export default function PokemonDetail() {
 
 function scrollIntoViewIfHidden(element: HTMLElement | null) {
   element?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function TypeMatchups({ types }: { types: PokemonType[] }) {
+  const { t } = useAppTranslation();
+  const { weak, resist, immune } = typeDefense(types);
+  const groups = [
+    { label: t("LblWeakTo"), hits: weak },
+    { label: t("LblResists"), hits: resist },
+    { label: t("LblImmuneTo"), hits: immune },
+  ].filter(({ hits }) => hits.length > 0);
+
+  return (
+    <>
+      <h3 css={S.habitatTitle}>{t("LblDefenseChart")}</h3>
+      <dl css={S.matchups}>
+        {groups.map(({ label, hits }) => (
+          <Fragment key={label}>
+            <dt css={S.matchupLabel}>{label}</dt>
+            <dd css={S.matchupTypes}>
+              {hits.map(({ type, multiplier }) => (
+                <span key={type} css={[typePillStyles(type), S.matchupChip]}>
+                  {type}
+                  <span>{formatMultiplier(multiplier)}</span>
+                </span>
+              ))}
+            </dd>
+          </Fragment>
+        ))}
+      </dl>
+      <p css={S.matchupHint}>{t("LblAbilitiesNotCounted")}</p>
+    </>
+  );
 }
 
 function Info({ label, value }: { label: string; value: string }) {

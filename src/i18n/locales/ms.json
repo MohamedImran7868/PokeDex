@@ -145,5 +145,9 @@
   "LblAttackType": "Serangan",
   "LblWeak": "Lemah",
   "LblResist": "Tahan",
-  "LblAverageStats": "Purata statistik"
+  "LblAverageStats": "Purata statistik",
+  "LblWeakTo": "Lemah terhadap",
+  "LblResists": "Tahan terhadap",
+  "LblImmuneTo": "Kebal terhadap",
+  "LblAbilitiesNotCounted": "Kebolehan tidak dikira."
 }

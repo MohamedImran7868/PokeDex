@@ -145,5 +145,9 @@
   "LblAttackType": "攻击",
   "LblWeak": "弱点",
   "LblResist": "抵抗",
-  "LblAverageStats": "平均能力值"
+  "LblAverageStats": "平均能力值",
+  "LblWeakTo": "弱点",
+  "LblResists": "抵抗",
+  "LblImmuneTo": "免疫",
+  "LblAbilitiesNotCounted": "未计入特性的影响。"
 }

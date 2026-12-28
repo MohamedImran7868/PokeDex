@@ -31,7 +31,7 @@ export const aside = css`
 
 export const kicker = css`
   font-family: ${fonts.display};
-  font-size: 10px;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   color: ${colors.pokered};
   margin: 0 0 0.25rem;
@@ -68,7 +68,7 @@ export const formStack = css`
 `;
 
 export const fieldLabel = css`
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: ${colors.slate600};
 `;
@@ -85,7 +85,7 @@ export const flex1 = css`
 
 export const sectionTitle = css`
   margin: 0 0 0.75rem;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -145,7 +145,7 @@ export const listItemName = css`
 
 export const listItemMeta = (active: boolean) => css`
   display: block;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 500;
   color: ${active ? "rgba(255,255,255,0.8)" : colors.slate500};
 `;
@@ -205,7 +205,7 @@ export const pokemonRow = css`
 
 export const idx = css`
   color: ${colors.slate400};
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-family: ui-monospace, monospace;
   width: 1.25rem;
   flex-shrink: 0;
@@ -229,7 +229,7 @@ export const pokeLink = css`
 
 export const removeBtn = css`
   flex-shrink: 0;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: ${colors.rose500};
   background: none;

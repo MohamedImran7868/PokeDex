@@ -27,5 +27,5 @@ export const dropdown = (z: number) => css`
   border: 1px solid ${colors.slate200};
   box-shadow: ${shadows.xl};
   overflow: hidden;
-  min-width: 260px;
+  min-width: 16.25rem;
 `;

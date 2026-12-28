@@ -26,7 +26,7 @@ export const popover = (z: number, side: "left" | "right") => css`
     right: ${side === "right" ? "0" : "auto"};
     bottom: 100%;
     margin-bottom: 0.375rem;
-    width: 280px;
+    width: 17.5rem;
   }
 
   border-radius: ${radii.xl};
@@ -44,7 +44,7 @@ export const popoverHeader = css`
 
 export const popoverHeaderText = css`
   margin: 0;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -57,7 +57,7 @@ export const popoverSection = css`
 
 export const sectionTitle = css`
   margin: 0;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: ${colors.slate700};
   padding: 0.5rem 0.75rem 0.25rem;
