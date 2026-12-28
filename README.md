@@ -42,8 +42,8 @@ Typed hooks `useAppDispatch` / `useAppSelector` live in `src/store/hooks.ts`.
 ## Getting started
 
 ```bash
-npm install
-npm run dev
+yarn install
+yarn dev
 ```
 
 Then open <http://localhost:5173>.
@@ -51,9 +51,15 @@ Then open <http://localhost:5173>.
 ### Build for production
 
 ```bash
-npm run build
-npm run preview
+yarn build
+yarn preview
 ```
+
+### Deployment
+
+Every push to `main` builds the app and publishes it to GitHub Pages through
+`.github/workflows/deploy.yml`. In the repository settings, **Pages → Source**
+must be set to **GitHub Actions**.
 
 ## Project structure
 
