@@ -87,7 +87,7 @@ export const navRow = css`
   align-items: center;
   gap: 0.25rem;
 
-  ${mq.md} {
+  ${mq.lg} {
     display: flex;
     gap: 0.5rem;
   }
@@ -110,7 +110,7 @@ export const menuBtn = css`
     background: rgba(255, 255, 255, 0.25);
   }
 
-  ${mq.md} {
+  ${mq.lg} {
     display: none;
   }
 `;
@@ -170,13 +170,17 @@ export const mobileDropdown = css`
   background: ${colors.white};
   box-shadow: ${shadows.xl};
 
+  a {
+    text-decoration: none;
+  }
+
   ${mq.sm} {
     right: 1.5rem;
     left: auto;
     width: min(18rem, calc(100vw - 3rem));
   }
 
-  ${mq.md} {
+  ${mq.lg} {
     display: none;
   }
 `;
@@ -257,4 +261,16 @@ export const countBadge = css`
   font-size: 11px;
   font-weight: 700;
   ${popIn};
+`;
+
+export const languageSelect = css`
+  padding: 0.5rem;
+  border: 1px solid ${colors.slate200};
+  border-radius: ${radii.lg};
+  background: ${colors.white};
+  color: ${colors.slate700};
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
 `;
