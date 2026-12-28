@@ -1,4 +1,5 @@
 import { css, keyframes } from "@emotion/react";
+import { heroDimming } from "@PokeComponent/EvolutionStage/EvolutionStage.styles";
 import { colors, radii, shadows } from "@PokeTheme/tokens";
 import { mq, mqMax } from "@PokeTheme/media";
 
@@ -16,7 +17,9 @@ export const page = css`
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  max-width: 100%;
+  width: 100%;
+  max-width: 100rem;
+  margin: 0 auto;
   min-width: 0;
 `;
 
@@ -321,7 +324,7 @@ export const evoNavRight = css`
 
 export const evoCounter = css`
   position: absolute;
-  bottom: 0;
+  bottom: -1.5rem;
   left: 50%;
   transform: translateX(-50%);
   font-size: 11px;
@@ -330,28 +333,85 @@ export const evoCounter = css`
   font-variant-numeric: tabular-nums;
 `;
 
-export const artwork = css`
-  width: min(16rem, 100%);
-  max-width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: contain;
-  filter: drop-shadow(0 25px 35px rgba(15, 23, 42, 0.25));
-  animation: ${float} 4s ease-in-out infinite;
+/** Darkens the hero so the glowing silhouette stands out. */
+export const heroDim = css`
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 70% 50%, #1e293b, #0b1120);
+  animation: ${heroDimming} both;
+`;
+
+export const heroText = (isEvolving: boolean) => css`
+  opacity: ${isEvolving ? 0 : 1};
+  transition: opacity ${isEvolving ? "0.25s" : "0.6s"} ease;
+`;
+
+export const evoPicker = css`
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  margin-right: 2.75rem;
+  border-radius: ${radii["3xl"]};
+  background: ${colors.white};
+  box-shadow: ${shadows.xl};
+  overflow: auto;
 
   ${mq.sm} {
-    width: min(20rem, 100%);
+    gap: 0.75rem;
+    padding: 0.75rem;
+    margin-right: 3.25rem;
   }
 `;
 
-export const artPlaceholder = css`
-  width: min(16rem, 100%);
-  aspect-ratio: 1;
-  border-radius: ${radii.full};
-  background: rgba(255, 255, 255, 0.6);
+export const evoPickerTitle = css`
+  margin: 0;
+  font-weight: 800;
+  color: ${colors.slate900};
+`;
+
+/** Phones get smaller tiles, so all of Eevee's evolutions fit without scrolling. */
+export const evoPickerGrid = css`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+
+  a {
+    width: 3.5rem;
+    padding: 0.25rem;
+  }
+
+  a > div {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  a > span {
+    font-size: 0.625rem;
+  }
 
   ${mq.sm} {
-    width: min(20rem, 100%);
+    gap: 0.5rem;
+
+    a {
+      width: auto;
+      padding: 0.75rem;
+    }
+
+    a > div {
+      width: 5rem;
+      height: 5rem;
+    }
+
+    a > span {
+      font-size: 0.75rem;
+    }
   }
 `;
 
@@ -512,7 +572,6 @@ export const evoItem = (active: boolean) => css`
 export const evoImg = css`
   width: 5rem;
   height: 5rem;
-  object-fit: contain;
 `;
 
 export const evoPlaceholder = css`

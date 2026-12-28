@@ -48,6 +48,10 @@ export interface PokemonSprites {
     dream_world?: {
       front_default: string | null;
     };
+    /** Animated GIFs. */
+    showdown?: {
+      front_default: string | null;
+    };
   };
 }
 
