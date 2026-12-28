@@ -56,6 +56,12 @@ export function GlobalStyles() {
           height: 100%;
         }
 
+        /* Everything is sized in rem, so the whole page grows with windows wider
+           than 1440px, including when the browser is zoomed out. */
+        html {
+          font-size: max(100%, calc(62.5% + 0.4167vw));
+        }
+
         body {
           margin: 0;
           font-family: ${fonts.sans};
@@ -63,6 +69,12 @@ export function GlobalStyles() {
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
           background-color: ${colors.slate50};
+        }
+
+        button,
+        input,
+        select {
+          font-family: inherit;
         }
 
         /* Fixed to the window, so the tint does not repeat down a long page. */

@@ -3,6 +3,7 @@ import AnimatedSprite from "@PokeComponent/AnimatedSprite";
 import PokemonPicker from "@PokeComponent/PokemonPicker";
 import { PokeButton, PokeStatBar } from "@PokeComponent/ui";
 import { useAppTranslation } from "@PokeI18n";
+import { usePageTitle } from "../../hooks/usePageTitle";
 import { STAT_LABEL_KEYS } from "@PokeI18n/config";
 import { useAppDispatch, useAppSelector } from "@PokeStore/hooks";
 import { useGetPokemonByNameQuery } from "@PokeStore/services/pokemonApi";
@@ -27,6 +28,7 @@ import { useTeamMembers } from "./useTeamMembers";
 
 export default function Team() {
   const { t } = useAppTranslation();
+  usePageTitle(t("LblTeamTitle"));
   const dispatch = useAppDispatch();
   const names = useAppSelector((s) => s.team.names);
   const members = useTeamMembers(names);

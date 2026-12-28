@@ -9,7 +9,7 @@ export const row = css`
 `;
 
 export const label = css`
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -28,7 +28,7 @@ export const toggle = (active: boolean) => css`
   gap: 0.5rem;
   padding: 0.25rem 0.75rem;
   border-radius: ${radii.full};
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   border: 1px solid
     ${active ? colors.pokered : colors.slate200};
@@ -59,7 +59,7 @@ export const countMini = (active: boolean) => css`
   height: 1.125rem;
   padding: 0 0.25rem;
   border-radius: ${radii.full};
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   display: inline-flex;

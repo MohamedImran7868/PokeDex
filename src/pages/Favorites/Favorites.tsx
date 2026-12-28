@@ -1,12 +1,14 @@
 import PokemonCard from "@PokeComponent/PokemonCard";
 import { PokeButton, PokeGrid, PokeLink } from "@PokeComponent/ui";
 import { useAppTranslation } from "@PokeI18n";
+import { usePageTitle } from "../../hooks/usePageTitle";
 import { useAppDispatch, useAppSelector } from "@PokeStore/hooks";
 import { clearFavorites } from "@PokeStore/slices/favoritesSlice";
 import * as S from "./Favorites.styles";
 
 export default function Favorites() {
   const { t } = useAppTranslation();
+  usePageTitle(t("LblFavoritePokemon"));
   const favorites = useAppSelector((s) => s.favorites.favourites);
   const dispatch = useAppDispatch();
 
