@@ -97,6 +97,8 @@
   "LblOrder": "வரிசை",
   "LblAriaPreviousEvolution": "முந்தைய பரிணாமம்",
   "LblAriaNextEvolution": "அடுத்த பரிணாமம்",
+  "LblEvolvedInto": "{{from}} {{to}} ஆக பரிணமித்தது!",
+  "LblChooseEvolution": "ஒரு பரிணாமத்தைத் தேர்ந்தெடுக்கவும்",
   "LblEvoCounter": "{{current}} / {{total}}",
   "LblBaseStats": "அடிப்படை புள்ளிவிவரங்கள்",
   "LblTotal": "மொத்தம்",

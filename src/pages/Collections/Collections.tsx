@@ -239,12 +239,13 @@ export default function Collections() {
                 </SortableContext>
               </DndContext>
             : <div css={S.collectionGrid}>
-                {pokemonNames.map((n) => (
+                {pokemonNames.map((n, i) => (
                   <PokemonCard
                     key={n}
                     name={n}
                     id={nationalDexByName.get(n)}
                     fetchPriority="low"
+                    enterIndex={i}
                   />
                 ))}
               </div>

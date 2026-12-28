@@ -97,6 +97,8 @@
   "LblOrder": "顺序",
   "LblAriaPreviousEvolution": "上一个进化",
   "LblAriaNextEvolution": "下一个进化",
+  "LblEvolvedInto": "{{from}}进化成了{{to}}！",
+  "LblChooseEvolution": "选择进化形态",
   "LblEvoCounter": "{{current}} / {{total}}",
   "LblBaseStats": "基础能力",
   "LblTotal": "合计",

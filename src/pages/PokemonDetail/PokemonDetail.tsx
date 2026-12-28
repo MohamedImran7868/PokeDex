@@ -1,10 +1,15 @@
-import { useEffect, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   useGetEvolutionChainQuery,
   useGetPokemonByNameQuery,
   useGetSpeciesQuery,
+  useLazyGetPokemonByNameQuery,
 } from "@PokeStore/services/pokemonApi";
+import AnimatedSprite from "@PokeComponent/AnimatedSprite";
+import EvolutionStage, {
+  useEvolutionTransition,
+} from "@PokeComponent/EvolutionStage";
 import AddToCollectionDropdown from "@PokeComponent/AddToCollectionDropdown";
 import { PokeLink, PokeStatBar } from "@PokeComponent/ui";
 import { useAppDispatch, useAppSelector } from "@PokeStore/hooks";
@@ -17,87 +22,107 @@ import {
   typeChipStyles,
   typeSoftBgStyles,
 } from "@PokeUtils/typeColors";
-import type { EvolutionLink } from "@PokeTypes/pokemon";
-import { pokemonFrontSprite, pokemonOfficialArtwork } from "@PokeUtils/spriteUrls";
+import type { Pokemon } from "@PokeTypes/pokemon";
+import {
+  buildEvolutionTree,
+  evolutionRelation,
+  flattenTree,
+  groupByStage,
+  type EvolutionNode,
+} from "@PokeUtils/evolution";
 import { useAppTranslation } from "@PokeI18n";
 import { STAT_LABEL_KEYS } from "@PokeI18n/config";
 import { colors } from "@PokeTheme/tokens";
 import * as S from "./PokemonDetail.styles";
-
-function flattenEvolution(link: EvolutionLink): string[][] {
-  const stages: string[][] = [[link.species.name]];
-  let current = link.evolves_to;
-  let depth = 1;
-  while (current.length > 0) {
-    stages[depth] = current.map((l) => l.species.name);
-    const next: EvolutionLink["evolves_to"] = [];
-    for (const c of current) next.push(...c.evolves_to);
-    current = next;
-    depth += 1;
-  }
-  return stages;
-}
-
-function flattenEvolutionSpeciesOrder(link: EvolutionLink): string[] {
-  const stages = flattenEvolution(link);
-  const seen = new Set<string>();
-  const out: string[] = [];
-  for (const stage of stages) {
-    for (const n of stage) {
-      if (!seen.has(n)) {
-        seen.add(n);
-        out.push(n);
-      }
-    }
-  }
-  return out;
-}
 
 export default function PokemonDetail() {
   const { t } = useAppTranslation();
   const { name = "" } = useParams<{ name: string }>();
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const isFav = useAppSelector((s) =>
-    favouritesContain(s.favorites.favourites, name)
-  );
+  const artRef = useRef<HTMLDivElement>(null);
+  const [isChoosing, setIsChoosing] = useState(false);
 
   const {
-    data: pokemon,
+    data: target,
     isLoading,
     isError,
   } = useGetPokemonByNameQuery(
     { name, globalLoader: true },
     { skip: !name }
   );
-  const { data: species } = useGetSpeciesQuery(name, { skip: !name });
-  const evoId = species ? getIdFromUrl(species.evolution_chain.url) : 0;
+  // Forms such as "wormadam-plant" have no species of that name, so ask by species.
+  const { data: targetSpecies } = useGetSpeciesQuery(
+    target?.species.name ?? "",
+    { skip: !target }
+  );
+  const evoId = targetSpecies
+    ? getIdFromUrl(targetSpecies.evolution_chain.url)
+    : 0;
   const { data: evolution } = useGetEvolutionChainQuery(evoId, {
     skip: !evoId,
   });
-
-  const evoSlideshowOrder = useMemo(
-    () => (evolution ? flattenEvolutionSpeciesOrder(evolution.chain) : []),
+  const evoTree = useMemo(
+    () => (evolution ? buildEvolutionTree(evolution.chain) : null),
     [evolution]
   );
+  const evoNodes = useMemo(() => (evoTree ? flattenTree(evoTree) : []), [evoTree]);
 
+  const { displayed: pokemon, transition } = useEvolutionTransition(
+    target,
+    (from, to) => evolutionRelation(evoNodes, from.species.name, to.species.name)
+  );
+  const { currentData: species } = useGetSpeciesQuery(
+    pokemon?.species.name ?? "",
+    { skip: !pokemon }
+  );
+  const isFav = useAppSelector((s) =>
+    favouritesContain(s.favorites.favourites, pokemon?.name ?? name)
+  );
+
+  const currentNode = evoNodes.find((n) => n.species === target?.species.name);
+  const evoParent = currentNode?.parent ?? null;
+  const evoChildren = currentNode?.children ?? [];
+
+  const [fetchPokemon] = useLazyGetPokemonByNameQuery();
+  const goToNode = useCallback(
+    async (node: EvolutionNode) => {
+      setIsChoosing(false);
+      const { data } = await fetchPokemon(String(node.id), true);
+      navigate(`/pokemon/${data?.name ?? node.species}`);
+    },
+    [fetchPokemon, navigate]
+  );
+  const goEvoPrev = () => {
+    if (evoParent) void goToNode(evoParent);
+  };
+  const goEvoNext = () => {
+    if (evoChildren.length > 1) setIsChoosing((open) => !open);
+    else if (evoChildren[0]) void goToNode(evoChildren[0]);
+  };
+
+  const evoKeys = useRef({ goEvoPrev, goEvoNext });
+  evoKeys.current = { goEvoPrev, goEvoNext };
   useEffect(() => {
-    if (evoSlideshowOrder.length < 2 || !name) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-      e.preventDefault();
-      const n = evoSlideshowOrder.length;
-      const idx = evoSlideshowOrder.indexOf(name.toLowerCase());
-      const i = idx >= 0 ? idx : 0;
-      const target =
-        e.key === "ArrowLeft"
-          ? evoSlideshowOrder[(i - 1 + n) % n]
-          : evoSlideshowOrder[(i + 1) % n];
-      navigate(`/pokemon/${target}`);
+      if (e.key === "Escape") setIsChoosing(false);
+      if (e.key === "ArrowLeft") evoKeys.current.goEvoPrev();
+      if (e.key === "ArrowRight") evoKeys.current.goEvoNext();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [evoSlideshowOrder, name, navigate]);
+  }, []);
+
+  useEffect(() => {
+    setIsChoosing(false);
+  }, [name]);
+
+  // An evolution picked from the chain below should not play off screen.
+  useEffect(() => {
+    if (transition) {
+      artRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [transition]);
 
   if (isLoading) return null;
 
@@ -113,13 +138,6 @@ export default function PokemonDetail() {
   }
 
   const primaryType = pokemon.types[0]?.type.name ?? "normal";
-  const img =
-    pokemon.sprites.other["official-artwork"].front_default ||
-    pokemon.sprites.other.home?.front_default ||
-    pokemon.sprites.front_default ||
-    pokemonOfficialArtwork(pokemon.id) ||
-    pokemonFrontSprite(pokemon.id);
-
   const flavor =
     species?.flavor_text_entries.find(
       (e) => e.language.name === "en"
@@ -129,23 +147,8 @@ export default function PokemonDetail() {
     t("LblUnknownPokemon");
 
   const totalStats = pokemon.stats.reduce((acc, s) => acc + s.base_stat, 0);
-  const evoStages = evolution ? flattenEvolution(evolution.chain) : [];
-  const evoSlideCount = evoSlideshowOrder.length;
-  const evoSlideRawIdx = evoSlideshowOrder.indexOf(pokemon.name.toLowerCase());
-  const evoSlideIndex = evoSlideRawIdx >= 0 ? evoSlideRawIdx : 0;
-  const goEvoPrev = () => {
-    if (evoSlideCount < 2) return;
-    const prev =
-      evoSlideshowOrder[
-        (evoSlideIndex - 1 + evoSlideCount) % evoSlideCount
-      ];
-    navigate(`/pokemon/${prev}`);
-  };
-  const goEvoNext = () => {
-    if (evoSlideCount < 2) return;
-    const next = evoSlideshowOrder[(evoSlideIndex + 1) % evoSlideCount];
-    navigate(`/pokemon/${next}`);
-  };
+  const evoStages = evoTree ? groupByStage(evoTree) : [];
+  const isEvolving = transition !== null && transition.to !== pokemon;
 
   return (
     <div css={S.page}>
@@ -195,8 +198,15 @@ export default function PokemonDetail() {
       <section css={[S.heroSection, typeSoftBgStyles(primaryType)]}>
         <div css={S.heroBlur} />
         <div css={S.heroPokeball} className="pokeball-bg" />
+        {transition && (
+          <div
+            key={transition.id}
+            css={S.heroDim}
+            style={{ animationDuration: `${transition.durationMs}ms` }}
+          />
+        )}
         <div css={S.heroGrid}>
-          <div>
+          <div css={S.heroText(isEvolving)}>
             <p css={S.genusLine}>
               {formatId(pokemon.id)} • {genus}
             </p>
@@ -234,9 +244,8 @@ export default function PokemonDetail() {
             </div>
           </div>
 
-          <div css={S.artWrap}>
-            {evoSlideCount > 1 && (
-              <>
+          <div css={S.artWrap} ref={artRef}>
+            {evoParent && (
                 <button
                   type="button"
                   onClick={goEvoPrev}
@@ -258,11 +267,14 @@ export default function PokemonDetail() {
                     />
                   </svg>
                 </button>
+            )}
+            {evoChildren.length > 0 && (
                 <button
                   type="button"
                   onClick={goEvoNext}
                   css={S.evoNavRight}
                   aria-label={t("LblAriaNextEvolution")}
+                  aria-expanded={evoChildren.length > 1 ? isChoosing : undefined}
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -279,25 +291,35 @@ export default function PokemonDetail() {
                     />
                   </svg>
                 </button>
-                <p css={S.evoCounter}>
-                  {t("LblEvoCounter", {
-                    current: evoSlideIndex + 1,
-                    total: evoSlideCount,
-                  })}
-                </p>
-              </>
             )}
-            {img ? (
-              <img
-                key={pokemon.name}
-                src={img}
-                alt={pokemon.name}
-                fetchPriority="high"
-                decoding="async"
-                css={S.artwork}
-              />
-            ) : (
-              <div css={S.artPlaceholder} />
+            {evoStages.length > 1 && currentNode && (
+              <p css={S.evoCounter}>
+                {t("LblEvoCounter", {
+                  current: currentNode.depth + 1,
+                  total: evoStages.length,
+                })}
+              </p>
+            )}
+            <EvolutionStage pokemon={pokemon} transition={transition} />
+            {isChoosing && (
+              <div
+                ref={scrollIntoViewIfHidden}
+                role="group"
+                aria-label={t("LblChooseEvolution")}
+                css={S.evoPicker}
+              >
+                <p css={S.evoPickerTitle}>{t("LblChooseEvolution")}</p>
+                <div css={S.evoPickerGrid}>
+                  {evoChildren.map((node) => (
+                    <EvolutionItem
+                      key={node.id}
+                      node={node}
+                      active={false}
+                      onSelect={goToNode}
+                    />
+                  ))}
+                </div>
+              </div>
             )}
           </div>
         </div>
@@ -360,11 +382,12 @@ export default function PokemonDetail() {
             {evoStages.map((stage, sIdx) => (
               <div key={sIdx} css={S.evoStageRow}>
                 <div css={S.evoSectionInner}>
-                  {stage.map((sn) => (
+                  {stage.map((node) => (
                     <EvolutionItem
-                      key={sn}
-                      name={sn}
-                      active={sn === pokemon.name}
+                      key={node.id}
+                      node={node}
+                      active={node === currentNode}
+                      onSelect={goToNode}
                     />
                   ))}
                 </div>
@@ -392,6 +415,10 @@ export default function PokemonDetail() {
   );
 }
 
+function scrollIntoViewIfHidden(element: HTMLElement | null) {
+  element?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
 function Info({ label, value }: { label: string; value: string }) {
   return (
     <div css={S.infoBox}>
@@ -401,17 +428,38 @@ function Info({ label, value }: { label: string; value: string }) {
   );
 }
 
-function EvolutionItem({ name, active }: { name: string; active: boolean }) {
-  const { data } = useGetPokemonByNameQuery(name);
-  const sprite = data
-    ? data.sprites.front_default || pokemonFrontSprite(data.id)
-    : "";
+function EvolutionItem({
+  node,
+  active,
+  onSelect,
+}: {
+  node: EvolutionNode;
+  active: boolean;
+  onSelect: (node: EvolutionNode) => void;
+}) {
+  const { data } = useGetPokemonByNameQuery(String(node.id));
   return (
-    <Link to={`/pokemon/${name}`} css={S.evoItem(active)}>
-      {sprite ?
-        <img src={sprite} alt={name} css={S.evoImg} loading="lazy" />
-      : <div css={S.evoPlaceholder} />}
-      <span css={S.evoName}>{titleCase(name)}</span>
+    <Link
+      to={`/pokemon/${data?.name ?? node.species}`}
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        if (!active) onSelect(node);
+      }}
+      aria-current={active ? "page" : undefined}
+      css={S.evoItem(active)}
+    >
+      <EvolutionSprite pokemon={data} />
+      <span css={S.evoName}>{titleCase(node.species)}</span>
     </Link>
+  );
+}
+
+function EvolutionSprite({ pokemon }: { pokemon: Pokemon | undefined }) {
+  if (!pokemon) return <div css={S.evoPlaceholder} />;
+  return (
+    <div css={S.evoImg}>
+      <AnimatedSprite pokemon={pokemon} />
+    </div>
   );
 }

@@ -1,4 +1,11 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import {
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigationType,
+} from "react-router-dom";
 import { useAppTranslation } from "@PokeI18n";
 import GlobalLoading from "@PokeComponent/GlobalLoading";
 import Navbar from "@PokeComponent/Navbar";
@@ -12,6 +19,17 @@ import * as S from "./App.styles";
 
 export default function App() {
   const { t } = useAppTranslation();
+  const { pathname } = useLocation();
+  const navigationType = useNavigationType();
+  // Moving between Pokémon stays on one page, so its evolution can play.
+  const page = pathname.split("/")[1];
+
+  const lastPage = useRef(page);
+  useEffect(() => {
+    if (lastPage.current === page) return;
+    lastPage.current = page;
+    if (navigationType === "PUSH") window.scrollTo(0, 0);
+  }, [page, navigationType]);
 
   return (
     <>
@@ -20,13 +38,15 @@ export default function App() {
       <div css={S.appRoot}>
         <Navbar />
         <main css={S.main}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/pokemon/:name" element={<PokemonDetail />} />
-            <Route path="/collections" element={<Collections />} />
-            <Route path="/favorites" element={<Favorites />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+          <div key={page} css={S.routeEnter}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/pokemon/:name" element={<PokemonDetail />} />
+              <Route path="/collections" element={<Collections />} />
+              <Route path="/favorites" element={<Favorites />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </div>
         </main>
         <ScrollToTop />
         <footer css={S.footer}>

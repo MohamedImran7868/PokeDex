@@ -6,7 +6,9 @@ import FavouriteFilter from "@PokeComponent/FavouriteFilter";
 import LoadingSpinner from "@PokeComponent/LoadingSpinner";
 import { PokeButton, PokeGrid } from "@PokeComponent/ui";
 import { useAppTranslation } from "@PokeI18n";
-import { GENERATIONS, useHome } from "./useHome";
+import { GENERATIONS, PAGE_SIZE, useHome } from "./useHome";
+import HeroParade from "./HeroParade";
+import { useAutoLoad } from "./useAutoLoad";
 import * as S from "./Home.styles";
 
 export default function Home() {
@@ -26,6 +28,11 @@ export default function Home() {
     loadMoreVisible,
     onPickGeneration,
   } = useHome();
+  const autoLoadRef = useAutoLoad(
+    hasMoreApiPages ? loadMoreApiPages : loadMoreVisible,
+    !isFetchingMore,
+    itemsToShow.length
+  );
 
   return (
     <div css={S.page}>
@@ -55,6 +62,7 @@ export default function Home() {
             })}
           </div>
         </div>
+        <HeroParade key={generationLimit} generationLimit={generationLimit} />
       </section>
 
       <section css={S.filtersSection}>
@@ -110,11 +118,12 @@ export default function Home() {
                 name={p.name}
                 id={p.id}
                 fetchPriority={i < 18 ? "high" : "low"}
+                enterIndex={i % PAGE_SIZE}
               />
             ))}
           </PokeGrid>
           {hasMoreApiPages && (
-            <div css={S.loadMoreWrap}>
+            <div css={S.loadMoreWrap} ref={autoLoadRef}>
               <PokeButton
                 size="lg"
                 variant="primary"
@@ -126,7 +135,7 @@ export default function Home() {
             </div>
           )}
           {hasMoreVisible && (
-            <div css={S.loadMoreWrap}>
+            <div css={S.loadMoreWrap} ref={autoLoadRef}>
               <PokeButton
                 size="lg"
                 variant="primary"

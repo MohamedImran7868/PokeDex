@@ -1,5 +1,6 @@
-import type { PointerEvent } from "react";
+import type { CSSProperties, PointerEvent } from "react";
 import { Link } from "react-router-dom";
+import AnimatedSprite from "@PokeComponent/AnimatedSprite";
 import PokemonCardMenu from "@PokeComponent/PokemonCardMenu";
 import {
   formatId,
@@ -7,9 +8,9 @@ import {
   typePillStyles,
   typeSoftBgStyles,
 } from "@PokeUtils/typeColors";
-import type { Pokemon } from "@PokeTypes/pokemon";
 import { pokemonFrontSprite } from "@PokeUtils/spriteUrls";
 import { useAppTranslation } from "@PokeI18n";
+import { useTilt } from "../../hooks/useTilt";
 import { usePokemonCard } from "./usePokemonCard";
 import * as S from "./PokemonCard.styles";
 
@@ -19,10 +20,8 @@ export interface PokemonCardProps {
   fetchPriority?: "high" | "low" | "auto";
   linkToDetail?: boolean;
   isolateInteractiveControls?: boolean;
-}
-
-function cardImageSrc(data: Pick<Pokemon, "id" | "sprites">): string {
-  return data.sprites.front_default || pokemonFrontSprite(data.id);
+  /** Position in the batch it arrived with; later cards rise in slightly later. */
+  enterIndex?: number;
 }
 
 export default function PokemonCard({
@@ -31,9 +30,14 @@ export default function PokemonCard({
   fetchPriority = "auto",
   linkToDetail = true,
   isolateInteractiveControls = false,
+  enterIndex = 0,
 }: PokemonCardProps) {
   const { t } = useAppTranslation();
   const { data, isLoading, isError, isFav, onToggleFav } = usePokemonCard(name);
+  const tilt = useTilt<HTMLDivElement>();
+  const enterStyle = {
+    "--card-delay": `${Math.min(enterIndex, 24) * 30}ms`,
+  } as CSSProperties;
   const favLabel = isFav ? t("LblRemoveFromFavorites") : t("LblAddToFavorites");
 
   const stopDrag: ((e: PointerEvent) => void) | undefined =
@@ -94,7 +98,7 @@ export default function PokemonCard({
     );
 
     return (
-      <div css={S.cardOuter}>
+      <div css={S.cardOuter} style={enterStyle} {...tilt}>
         {linkToDetail ?
           <Link
             to={`/pokemon/${name}`}
@@ -113,7 +117,6 @@ export default function PokemonCard({
   }
 
   const primaryType = data.types[0]?.type.name ?? "normal";
-  const img = cardImageSrc(data);
 
   const loadedBody = (
     <>
@@ -159,24 +162,16 @@ export default function PokemonCard({
         </div>
 
         <div css={S.spriteWrap}>
-          {img ?
-            <img
-              src={img}
-              alt={data.name}
-              loading={fetchPriority === "high" ? "eager" : "lazy"}
-              decoding="async"
-              fetchPriority={fetchPriority}
-              css={S.sprite}
-              className="card-sprite"
-            />
-          : <div css={S.noSprite} />}
+          <div css={S.sprite} className="card-sprite">
+            <AnimatedSprite pokemon={data} fetchPriority={fetchPriority} />
+          </div>
         </div>
       </div>
     </>
   );
 
   return (
-    <div css={S.cardOuter}>
+    <div css={S.cardOuter} style={enterStyle} {...tilt}>
       {linkToDetail ?
         <Link
           to={`/pokemon/${data.name}`}
