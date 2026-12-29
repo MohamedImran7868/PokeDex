@@ -34,7 +34,7 @@ export const StyledPokeLink = styled(Link, {
         `;
       case "primaryInline":
         return `
-          color: ${colors.pokered};
+          color: ${colors.accent};
           font-size: 0.875rem;
           &:hover {
             text-decoration: underline;

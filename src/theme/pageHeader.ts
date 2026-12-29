@@ -39,7 +39,7 @@ export const panel = css`
   min-width: 0;
   border-radius: ${radii["2xl"]};
   border: 1px solid ${colors.slate100};
-  background: ${colors.white};
+  background: ${colors.surface};
   box-shadow: ${shadows.card};
   padding: 1.25rem;
 

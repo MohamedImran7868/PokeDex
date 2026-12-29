@@ -11,6 +11,19 @@ export const STAT_LABEL_KEYS = {
   speed: "LblStatSpeed",
 } as const satisfies Record<string, TranslationKey>;
 
+export const MOVE_METHOD_LABEL_KEYS = {
+  "level-up": "LblMethodLevelUp",
+  machine: "LblMethodMachine",
+  egg: "LblMethodEgg",
+  tutor: "LblMethodTutor",
+} as const satisfies Record<string, TranslationKey>;
+
+export const DAMAGE_CLASS_LABEL_KEYS = {
+  physical: "LblPhysical",
+  special: "LblSpecial",
+  status: "LblStatus",
+} as const satisfies Record<string, TranslationKey>;
+
 /** Generation filter pill keys (for home page wiring later). */
 export const GENERATION_LABEL_KEYS = [
   { limit: 151, key: "LblGenI" as const },

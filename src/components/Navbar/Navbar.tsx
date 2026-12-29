@@ -1,6 +1,8 @@
 import { NavLink } from "react-router-dom";
 import { useAppTranslation } from "@PokeI18n";
 import { isAppLocale, SUPPORTED_LOCALES } from "@PokeI18n/constants";
+import { useAppDispatch, useAppSelector } from "@PokeStore/hooks";
+import { themeToggled } from "@PokeStore/slices/themeSlice";
 import { useNavbar } from "./useNavbar";
 import * as S from "./Navbar.styles";
 
@@ -39,6 +41,11 @@ function NavItems({
           </span>
         )}
       </NavLink>
+      <NavLink to="/play" onClick={onNavigate}>
+        {({ isActive }) => (
+          <span css={linkStyle(isActive)}>{t("LblNavPlay")}</span>
+        )}
+      </NavLink>
       <NavLink to="/collections" onClick={onNavigate}>
         {({ isActive }) => (
           <span css={linkStyle(isActive)}>
@@ -56,6 +63,39 @@ function NavItems({
         )}
       </NavLink>
     </>
+  );
+}
+
+function ThemeToggle() {
+  const { t } = useAppTranslation();
+  const dispatch = useAppDispatch();
+  const isDark = useAppSelector((s) => s.theme.mode === "dark");
+  return (
+    <button
+      type="button"
+      css={S.iconBtn}
+      aria-pressed={isDark}
+      aria-label={t("LblDarkMode")}
+      title={t("LblDarkMode")}
+      onClick={() => dispatch(themeToggled())}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        css={S.themeIcon}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden
+      >
+        {isDark ? (
+          <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" />
+        ) : (
+          <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />
+        )}
+      </svg>
+    </button>
   );
 }
 
@@ -118,20 +158,23 @@ export default function Navbar() {
           <LanguagePicker />
         </nav>
 
-        <button
-          type="button"
-          css={S.menuBtn}
-          aria-label={menuOpen ? t("LblAriaCloseMenu") : t("LblAriaOpenMenu")}
-          aria-expanded={menuOpen}
-          aria-controls={menuId}
-          onClick={toggleMenu}
-        >
-          <span css={S.menuIcon} data-open={menuOpen || undefined}>
-            <span />
-            <span />
-            <span />
-          </span>
-        </button>
+        <div css={S.controls}>
+          <ThemeToggle />
+          <button
+            type="button"
+            css={[S.iconBtn, S.menuBtn]}
+            aria-label={menuOpen ? t("LblAriaCloseMenu") : t("LblAriaOpenMenu")}
+            aria-expanded={menuOpen}
+            aria-controls={menuId}
+            onClick={toggleMenu}
+          >
+            <span css={S.menuIcon} data-open={menuOpen || undefined}>
+              <span />
+              <span />
+              <span />
+            </span>
+          </button>
+        </div>
 
         {menuOpen && (
           <nav

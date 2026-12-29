@@ -19,9 +19,18 @@ export function pokemonOfficialArtwork(id: number): string {
   return `${BASE}/other/official-artwork/${id}.png`;
 }
 
+/** Recording for the default form. */
+export function pokemonCry(id: number): string {
+  return `https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/${id}.ogg`;
+}
+
 /** Best large illustration available for a Pokémon. */
-export function pokemonArtwork(pokemon: Pick<Pokemon, "id" | "sprites">): string {
+export function pokemonArtwork(
+  pokemon: Pick<Pokemon, "id" | "sprites">,
+  isShiny = false
+): string {
   return (
+    (isShiny && pokemon.sprites.other["official-artwork"].front_shiny) ||
     pokemon.sprites.other["official-artwork"].front_default ||
     pokemon.sprites.other.home?.front_default ||
     pokemon.sprites.front_default ||

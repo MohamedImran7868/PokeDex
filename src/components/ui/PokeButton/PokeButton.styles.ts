@@ -1,5 +1,5 @@
 import styled from "@emotion/styled";
-import { colors, radii, shadows } from "@PokeTheme/tokens";
+import { colors, glass, radii, shadows } from "@PokeTheme/tokens";
 import { mq } from "@PokeTheme/media";
 
 export type PokeButtonVariant =
@@ -17,6 +17,7 @@ export type PokeButtonVariant =
   | "pillInactive"
   | "toggleOn"
   | "toggleOff"
+  | "shinyOn"
   | "iconGhost"
   | "iconFloating";
 
@@ -86,7 +87,7 @@ export const StyledPokeButton = styled("button", {
         `;
       case "secondary":
         return `
-          background: ${colors.white};
+          background: ${colors.surface};
           color: ${colors.slate700};
           border-color: ${colors.slate200};
           &:hover:not(:disabled) {
@@ -95,7 +96,7 @@ export const StyledPokeButton = styled("button", {
         `;
       case "outline":
         return `
-          background: ${colors.white};
+          background: ${colors.surface};
           color: ${colors.slate700};
           border-color: ${colors.slate200};
           &:hover:not(:disabled) {
@@ -113,7 +114,7 @@ export const StyledPokeButton = styled("button", {
         `;
       case "dangerOutline":
         return `
-          background: ${colors.white};
+          background: ${colors.surface};
           color: ${colors.rose600};
           border-color: ${colors.rose200};
           &:hover:not(:disabled) {
@@ -141,7 +142,7 @@ export const StyledPokeButton = styled("button", {
       case "dark":
         return `
           background: ${colors.slate900};
-          color: ${colors.white};
+          color: ${colors.surface};
           border-color: ${colors.slate900};
           &:hover:not(:disabled) {
             opacity: 0.92;
@@ -191,35 +192,41 @@ export const StyledPokeButton = styled("button", {
         `;
       case "toggleOff":
         return `
-          background: ${colors.white};
+          background: ${colors.surface};
           color: ${colors.slate700};
           border-color: ${colors.slate200};
           &:hover:not(:disabled) {
             background: ${colors.slate50};
           }
         `;
+      case "shinyOn":
+        return `
+          background: ${colors.pokeyellow};
+          color: ${colors.ink};
+          border-color: ${colors.pokeyellow};
+        `;
       case "iconGhost":
         return `
           padding: 0.375rem;
           border-radius: ${radii.full};
-          background: rgba(255, 255, 255, 0.7);
+          background: ${glass(0.7)};
           color: ${colors.slate500};
           border-color: transparent;
           &:hover:not(:disabled) {
-            background: ${colors.white};
+            background: ${colors.surface};
           }
         `;
       case "iconFloating":
         return `
           padding: 0.5rem;
           border-radius: ${radii.full};
-          background: rgba(255, 255, 255, 0.92);
+          background: ${glass(0.92)};
           color: ${colors.slate700};
           border-color: ${colors.slate200};
           box-shadow: ${shadows.md};
           &:hover:not(:disabled) {
-            background: ${colors.white};
-            color: ${colors.pokered};
+            background: ${colors.surface};
+            color: ${colors.accent};
           }
         `;
       default:

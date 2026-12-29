@@ -23,7 +23,7 @@ export const dropdown = (z: number) => css`
   margin-top: 0.375rem;
   z-index: ${z};
   border-radius: ${radii.xl};
-  background: ${colors.white};
+  background: ${colors.surface};
   border: 1px solid ${colors.slate200};
   box-shadow: ${shadows.xl};
   overflow: hidden;

@@ -35,9 +35,6 @@ const filtersSlice = createSlice({
       if (idx >= 0) state.types.splice(idx, 1);
       else state.types.push(action.payload);
     },
-    clearTypes: (state) => {
-      state.types = [];
-    },
     setCollectionFilterId: (state, action: PayloadAction<string | null>) => {
       state.collectionFilterId = action.payload;
     },
@@ -50,18 +47,29 @@ const filtersSlice = createSlice({
     setGenerationLimit: (state, action: PayloadAction<number>) => {
       state.generationLimit = action.payload;
     },
-    resetFilters: () => initialState,
+    /** Shows everything again, in the generation and order already chosen. */
+    clearFilters: (state) => ({
+      ...initialState,
+      sort: state.sort,
+      generationLimit: state.generationLimit,
+    }),
   },
 });
 
 export const {
   setSearch,
   toggleType,
-  clearTypes,
   setCollectionFilterId,
   toggleFavouritesOnly,
   setSort,
   setGenerationLimit,
-  resetFilters,
+  clearFilters,
 } = filtersSlice.actions;
+
+/** How many filters are on besides the search box. */
+export const selectPanelFilterCount = (state: { filters: FiltersState }) =>
+  state.filters.types.length +
+  Number(state.filters.favouritesOnly) +
+  Number(state.filters.collectionFilterId !== null);
+
 export default filtersSlice.reducer;
