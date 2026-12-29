@@ -1,5 +1,5 @@
 import { css, keyframes } from "@emotion/react";
-import { radii } from "@PokeTheme/tokens";
+import { colors, radii } from "@PokeTheme/tokens";
 import { mq } from "@PokeTheme/media";
 
 const REDUCED = "@media (prefers-reduced-motion: reduce)";
@@ -282,6 +282,26 @@ export const burstSpark = css`
   ${spark};
   animation-name: ${burst};
   animation-timing-function: ease-out;
+`;
+
+const twinkle = keyframes`
+  0% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(45deg); }
+  100% { opacity: 0; transform: scale(0) rotate(90deg); }
+`;
+
+export const sparkles = css`
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+`;
+
+export const sparkle = css`
+  position: absolute;
+  width: 14%;
+  fill: #fff;
+  filter: drop-shadow(0 0 6px ${colors.pokeyellow});
+  animation: ${twinkle} 0.8s ease-in-out both;
 `;
 
 export const visuallyHidden = css`

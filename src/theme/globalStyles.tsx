@@ -1,5 +1,6 @@
 import { Global, keyframes, css } from "@emotion/react";
 import { colors, fonts } from "@PokeTheme/tokens";
+import { themeVars } from "@PokeTheme/themeVars";
 
 const spin = keyframes`
   from {
@@ -44,6 +45,8 @@ export function GlobalStyles() {
   return (
     <Global
       styles={css`
+        ${themeVars}
+
         *,
         *::before,
         *::after {
@@ -68,7 +71,7 @@ export function GlobalStyles() {
           color: ${colors.slate900};
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
-          background-color: ${colors.slate50};
+          background-color: ${colors.page};
         }
 
         button,
@@ -148,11 +151,11 @@ export function GlobalStyles() {
           height: 10px;
         }
         ::-webkit-scrollbar-thumb {
-          background: rgba(15, 23, 42, 0.18);
+          background: ${colors.slate300};
           border-radius: 999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-          background: rgba(15, 23, 42, 0.3);
+          background: ${colors.slate400};
         }
       `}
     />

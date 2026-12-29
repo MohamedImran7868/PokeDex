@@ -45,7 +45,7 @@ export const mark = (inCol: boolean) => css`
   font-size: 0.8125rem;
   font-weight: 700;
   flex-shrink: 0;
-  color: ${inCol ? colors.pokered : colors.slate300};
+  color: ${inCol ? colors.accent : colors.slate300};
 `;
 
 export const emptyHint = css`
@@ -86,6 +86,8 @@ export const tinyInput = css`
   border: 1px solid ${colors.slate200};
   padding: 0.375rem 0.5rem;
   font-family: inherit;
+  color: inherit;
+  background: ${colors.surface};
 
   &:focus {
     outline: none;

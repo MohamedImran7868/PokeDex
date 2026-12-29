@@ -7,7 +7,6 @@ import {
   useNavigationType,
 } from "react-router-dom";
 import { useAppTranslation } from "@PokeI18n";
-import GlobalLoading from "@PokeComponent/GlobalLoading";
 import Navbar from "@PokeComponent/Navbar";
 import ScrollToTop from "@PokeComponent/ScrollToTop";
 import Home from "@PokeFeature/Home";
@@ -16,6 +15,7 @@ import Collections from "@PokeFeature/Collections";
 import Compare from "@PokeFeature/Compare";
 import Favorites from "@PokeFeature/Favorites";
 import Team from "@PokeFeature/Team";
+import WhosThat from "@PokeFeature/WhosThat";
 import { GlobalStyles } from "@PokeTheme/globalStyles";
 import * as S from "./App.styles";
 
@@ -36,7 +36,6 @@ export default function App() {
   return (
     <>
       <GlobalStyles />
-      <GlobalLoading />
       <div css={S.appRoot}>
         <Navbar />
         <main css={S.main}>
@@ -48,6 +47,7 @@ export default function App() {
               <Route path="/favorites" element={<Favorites />} />
               <Route path="/compare" element={<Compare />} />
               <Route path="/team" element={<Team />} />
+              <Route path="/play" element={<WhosThat />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </div>

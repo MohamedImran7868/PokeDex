@@ -1,12 +1,11 @@
 import { useId, useMemo, useState, type KeyboardEvent } from "react";
 import { PokeInput } from "@PokeComponent/ui";
 import { useAppTranslation } from "@PokeI18n";
-import { useGetPokemonListQuery } from "@PokeStore/services/pokemonApi";
+import { DEX, matchesQuery } from "@PokeUtils/dex";
 import { pokemonFrontSprite } from "@PokeUtils/spriteUrls";
-import { formatId, getIdFromUrl, titleCase } from "@PokeUtils/typeColors";
+import { formatId, titleCase } from "@PokeUtils/typeColors";
 import * as S from "./PokemonPicker.styles";
 
-const DEX_SIZE = 1025;
 const MAX_SUGGESTIONS = 8;
 
 interface PokemonPickerProps {
@@ -29,20 +28,19 @@ export default function PokemonPicker({
   const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [highlighted, setHighlighted] = useState(0);
-  const { data } = useGetPokemonListQuery({ limit: DEX_SIZE, offset: 0 });
 
   const matches = useMemo(() => {
     const q = query.trim().toLowerCase().replace(/\s+/g, "-");
-    if (!q || !data) return [];
-    const all = data.results
-      .map(({ name, url }) => ({ name, id: getIdFromUrl(url) }))
-      .filter((p) => !exclude.includes(p.name));
-    const starts = all.filter((p) => p.name.startsWith(q) || String(p.id) === q);
-    const contains = all.filter((p) => p.name.includes(q) && !starts.includes(p));
-    return [...starts, ...contains].slice(0, MAX_SUGGESTIONS);
-  }, [query, data, exclude]);
+    if (!q) return [];
+    const found = DEX.filter(
+      (p) => !exclude.includes(p.name) && matchesQuery(p, q)
+    );
+    const starts = found.filter((p) => p.name.startsWith(q));
+    const others = found.filter((p) => !p.name.startsWith(q));
+    return [...starts, ...others].slice(0, MAX_SUGGESTIONS);
+  }, [query, exclude]);
 
-  const showList = isOpen && query.trim() !== "" && data !== undefined;
+  const showList = isOpen && query.trim() !== "";
 
   const pick = (name: string) => {
     onPick(name);

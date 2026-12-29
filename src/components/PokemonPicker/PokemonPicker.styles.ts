@@ -19,7 +19,7 @@ export const list = css`
   overflow-y: auto;
   border-radius: ${radii.xl};
   border: 1px solid ${colors.slate200};
-  background: ${colors.white};
+  background: ${colors.surface};
   box-shadow: ${shadows.xl};
 `;
 

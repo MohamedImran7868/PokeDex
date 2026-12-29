@@ -9,6 +9,7 @@ import {
 import { Link } from "react-router-dom";
 import SortableCollectionCard from "@PokeComponent/collections/SortableCollectionCard";
 import PokemonCard from "@PokeComponent/PokemonCard";
+import StatusMessage from "@PokeComponent/StatusMessage";
 import { PokeButton, PokeInput, PokeLink } from "@PokeComponent/ui";
 import { useAppTranslation } from "@PokeI18n";
 import { usePageTitle } from "../../hooks/usePageTitle";
@@ -21,7 +22,6 @@ export default function Collections() {
   const {
     dispatch,
     collections,
-    nationalDexByName,
     selectedId,
     setSelectedId,
     newCollectionName,
@@ -177,24 +177,24 @@ export default function Collections() {
 
       <section css={S.main}>
         {!selected ?
-          <div css={S.dashedPanel}>
-            <p css={S.mutedTitle}>{t("LblCreateCollectionToStart")}</p>
-            <PokeLink to="/" variant="primaryInline" css={{ marginTop: "1rem" }}>
-              {t("LblBrowsePokedex")}
-            </PokeLink>
-          </div>
+          <StatusMessage
+            title={t("LblCreateCollectionToStart")}
+            action={
+              <PokeLink to="/" variant="primaryInline">
+                {t("LblBrowsePokedex")}
+              </PokeLink>
+            }
+          />
         : pokemonNames.length === 0 ?
-          <div css={S.dashedPanelSm}>
-            <p css={S.mutedTitle}>{t("LblCollectionEmpty")}</p>
-            <p css={S.mutedHint}>{t("LblCollectionEmptyHint")}</p>
-            <PokeLink
-              to="/"
-              variant="primaryButton"
-              css={{ marginTop: "1rem" }}
-            >
-              {t("LblOpenPokedex")}
-            </PokeLink>
-          </div>
+          <StatusMessage
+            title={t("LblCollectionEmpty")}
+            hint={t("LblCollectionEmptyHint")}
+            action={
+              <PokeLink to="/" variant="primaryButton">
+                {t("LblOpenPokedex")}
+              </PokeLink>
+            }
+          />
         : <>
             <div css={S.headerRow}>
               <div>
@@ -234,7 +234,6 @@ export default function Collections() {
                         key={n}
                         sortableId={n}
                         name={n}
-                        id={nationalDexByName.get(n)}
                       />
                     ))}
                   </div>
@@ -245,7 +244,6 @@ export default function Collections() {
                   <PokemonCard
                     key={n}
                     name={n}
-                    id={nationalDexByName.get(n)}
                     fetchPriority="low"
                     enterIndex={i}
                   />

@@ -20,7 +20,7 @@ export const kicker = css`
   font-family: ${fonts.display};
   font-size: 0.75rem;
   letter-spacing: 0.2em;
-  color: ${colors.pokered};
+  color: ${colors.accent};
   margin: 0 0 0.5rem;
 `;
 
@@ -39,27 +39,4 @@ export const subtitle = css`
   margin: 0.25rem 0 0;
   font-size: 0.875rem;
   color: ${colors.slate500};
-`;
-
-export const emptyCard = css`
-  text-align: center;
-  padding: 4rem 1rem;
-  border-radius: 1.5rem;
-  border: 1px dashed ${colors.slate300};
-  background: ${colors.white};
-`;
-
-export const emptyBall = css`
-  margin: 0 auto 1rem;
-  width: 5rem;
-  height: 5rem;
-  border-radius: 9999px;
-  border: 2px solid ${colors.slate900};
-  opacity: 0.7;
-`;
-
-export const emptyText = css`
-  font-weight: 600;
-  color: ${colors.slate700};
-  margin: 0;
 `;

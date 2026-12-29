@@ -4,9 +4,9 @@ import PokemonPicker from "@PokeComponent/PokemonPicker";
 import { PokeButton, PokeStatBar } from "@PokeComponent/ui";
 import { useAppTranslation } from "@PokeI18n";
 import { usePageTitle } from "../../hooks/usePageTitle";
+import { usePokemonSummary } from "../../hooks/usePokemonSummary";
 import { STAT_LABEL_KEYS } from "@PokeI18n/config";
 import { useAppDispatch, useAppSelector } from "@PokeStore/hooks";
-import { useGetPokemonByNameQuery } from "@PokeStore/services/pokemonApi";
 import {
   addToTeam,
   clearTeam,
@@ -23,6 +23,7 @@ import {
   typePillStyles,
   typeSoftBgStyles,
 } from "@PokeUtils/typeColors";
+import Suggestions from "./Suggestions";
 import * as S from "./Team.styles";
 import { useTeamMembers } from "./useTeamMembers";
 
@@ -74,6 +75,7 @@ export default function Team() {
         ))}
       </div>
 
+      {members.length > 0 && !isFull && <Suggestions members={members} />}
       {members.length > 0 && <TeamAnalysis members={members} />}
     </div>
   );
@@ -81,16 +83,16 @@ export default function Team() {
 
 function TeamSlot({ name, onRemove }: { name: string; onRemove: () => void }) {
   const { t } = useAppTranslation();
-  const { data } = useGetPokemonByNameQuery(name);
+  const { pokemon } = usePokemonSummary(name);
   return (
-    <div css={[S.slot, data && typeSoftBgStyles(data.types[0].type.name)]}>
+    <div css={[S.slot, pokemon && typeSoftBgStyles(pokemon.types[0])]}>
       <Link to={`/pokemon/${name}`} css={S.slotLink}>
-        <span css={S.sprite}>{data && <AnimatedSprite pokemon={data} />}</span>
+        <span css={S.sprite}>{pokemon && <AnimatedSprite pokemon={pokemon} />}</span>
         <span css={S.slotName}>{titleCase(name)}</span>
         <span css={S.slotTypes}>
-          {data?.types.map(({ type }) => (
-            <span key={type.name} css={typePillStyles(type.name)}>
-              {type.name}
+          {pokemon?.types.map((type) => (
+            <span key={type} css={typePillStyles(type)}>
+              {type}
             </span>
           ))}
         </span>

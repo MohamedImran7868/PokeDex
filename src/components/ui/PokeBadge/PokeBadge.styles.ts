@@ -1,5 +1,5 @@
 import styled from "@emotion/styled";
-import { colors, radii } from "@PokeTheme/tokens";
+import { colors, glass, radii } from "@PokeTheme/tokens";
 
 export type PokeBadgeTone = "yellow" | "muted" | "dark" | "fuchsia" | "whiteGhost";
 
@@ -24,7 +24,7 @@ export const PokeBadgeRoot = styled("span", {
       case "yellow":
         return `
           background: ${colors.pokeyellow};
-          color: ${colors.slate900};
+          color: ${colors.ink};
         `;
       case "muted":
         return `
@@ -34,7 +34,7 @@ export const PokeBadgeRoot = styled("span", {
       case "dark":
         return `
           background: ${colors.slate900};
-          color: ${colors.white};
+          color: ${colors.surface};
         `;
       case "fuchsia":
         return `
@@ -43,7 +43,7 @@ export const PokeBadgeRoot = styled("span", {
         `;
       case "whiteGhost":
         return `
-          background: rgba(255, 255, 255, 0.5);
+          background: ${glass(0.5)};
           color: ${colors.slate700};
         `;
       default:

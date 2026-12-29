@@ -1,4 +1,5 @@
 import PokemonCard from "@PokeComponent/PokemonCard";
+import StatusMessage from "@PokeComponent/StatusMessage";
 import { PokeButton, PokeGrid, PokeLink } from "@PokeComponent/ui";
 import { useAppTranslation } from "@PokeI18n";
 import { usePageTitle } from "../../hooks/usePageTitle";
@@ -37,17 +38,15 @@ export default function Favorites() {
       </section>
 
       {favorites.length === 0 ? (
-        <div css={S.emptyCard}>
-          <div css={S.emptyBall} className="pokeball-bg" />
-          <p css={S.emptyText}>{t("LblFavoritesEmptyText")}</p>
-          <PokeLink
-            to="/"
-            variant="primaryButton"
-            css={{ marginTop: "1rem" }}
-          >
-            {t("LblExplorePokedex")}
-          </PokeLink>
-        </div>
+        <StatusMessage
+          title={t("LblFavoritesEmptyText")}
+          hint={t("LblFavoritesEmptyHint")}
+          action={
+            <PokeLink to="/" variant="primaryButton">
+              {t("LblExplorePokedex")}
+            </PokeLink>
+          }
+        />
       ) : (
         <PokeGrid>
           {favorites.map((f, i) => (

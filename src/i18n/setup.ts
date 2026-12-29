@@ -10,7 +10,7 @@ void i18n.use(initReactI18next).init({
   resources: translationResources,
   lng: initialLocale,
   fallbackLng: DEFAULT_LOCALE,
-  supportedLngs: ["en", "ms", "zh", "ta"],
+  supportedLngs: ["en", "ms"],
   nonExplicitSupportedLngs: true,
   interpolation: {
     escapeValue: false,

@@ -1,19 +1,12 @@
-import { css, keyframes } from "@emotion/react";
-import { riseIn } from "@PokeTheme/motion";
-import { colors, radii, shadows } from "@PokeTheme/tokens";
-
-const pulse = keyframes`
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-`;
+import { css } from "@emotion/react";
+import { pulsing, riseIn } from "@PokeTheme/motion";
+import { colors, glass, radii, shadows } from "@PokeTheme/tokens";
 
 export const cardOuter = css`
   position: relative;
+  /* The browser skips cards that are off screen, which keeps long lists smooth. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 16.375rem;
   ${riseIn};
   animation-delay: var(--card-delay, 0s);
   border-radius: ${radii["2xl"]};
@@ -26,6 +19,8 @@ export const cardOuter = css`
   /* An open menu sits above the neighbouring cards. */
   &:has([aria-expanded="true"]) {
     z-index: 35;
+    /* Otherwise the card would cut the menu off at its edge. */
+    content-visibility: visible;
   }
 
   /* Not on touch screens, where hover sticks after a tap and would offset the open menu. */
@@ -57,9 +52,14 @@ export const cardShell = css`
     transition: opacity 0.25s ease;
     background: radial-gradient(
       circle at var(--shine-x, 50%) var(--shine-y, 50%),
-      rgba(255, 255, 255, 0.65),
+      var(--shine),
       transparent 55%
     );
+  }
+
+  /* Drawn inside, because the card cuts off anything past its edge. */
+  &:focus-visible {
+    outline-offset: -3px;
   }
 
   &:hover::after {
@@ -78,7 +78,7 @@ export const glowOrb = css`
   width: 7rem;
   height: 7rem;
   border-radius: ${radii.full};
-  background: rgba(255, 255, 255, 0.4);
+  background: var(--glow);
   filter: blur(24px);
   pointer-events: none;
 `;
@@ -159,10 +159,10 @@ export const favBtn = (isFav: boolean) => css`
     box-shadow: ${shadows.md};
   `
     : `
-    background: rgba(255, 255, 255, 0.7);
+    background: ${glass(0.7)};
     color: ${colors.slate500};
     &:hover {
-      background: ${colors.white};
+      background: ${colors.surface};
     }
   `}
 `;
@@ -175,26 +175,33 @@ export const favIcon = css`
 
 export const errorCard = css`
   border-radius: ${radii["2xl"]};
-  background: ${colors.white};
+  background: ${colors.surface};
   box-shadow: ${shadows.card};
   border: 1px solid ${colors.rose200};
   padding: 1rem;
   height: 14rem;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: ${colors.rose500};
+  gap: 0.75rem;
+  text-align: center;
+`;
+
+export const errorText = css`
+  margin: 0;
   font-size: 0.875rem;
+  color: ${colors.rose600};
 `;
 
 export const skeletonCard = css`
   border-radius: ${radii["2xl"]};
-  background: ${colors.white};
+  background: ${colors.surface};
   box-shadow: ${shadows.card};
   border: 1px solid ${colors.slate100};
   padding: 1rem;
   height: 14rem;
-  animation: ${pulse} 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  ${pulsing};
 `;
 
 export const skLine = (w: string, h: string, mb?: string) => css`
@@ -212,18 +219,4 @@ export const skCircle = css`
   height: 7rem;
   border-radius: ${radii.full};
   background: ${colors.slate200};
-`;
-
-export const placeholderFav = css`
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: ${radii.full};
-  background: rgba(255, 255, 255, 0.5);
-`;
-
-export const typePillSkeleton = (w: string) => css`
-  height: 1.25rem;
-  width: ${w};
-  border-radius: ${radii.full};
-  background: rgba(255, 255, 255, 0.5);
 `;

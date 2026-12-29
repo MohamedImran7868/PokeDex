@@ -16,7 +16,7 @@ export function typePillStyles(t: PokemonType): SerializedStyles {
     font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
-    color: ${readableTextOn(bg, colors.slate900)};
+    color: ${readableTextOn(bg, colors.ink)};
     background-color: ${bg};
   `;
 }
@@ -30,7 +30,7 @@ export function typeChipStyles(t: PokemonType): SerializedStyles {
     font-size: 0.8125rem;
     font-weight: 700;
     text-transform: uppercase;
-    color: ${readableTextOn(bg, colors.slate900)};
+    color: ${readableTextOn(bg, colors.ink)};
     background-color: ${bg};
   `;
 }

@@ -19,7 +19,7 @@ export const PokeCardRoot = styled("div", {
   shouldForwardProp: (p) => !String(p).startsWith("$"),
 })<RootProps>`
   border-radius: ${radii["3xl"]};
-  background: ${colors.white};
+  background: ${colors.surface};
   box-shadow: ${shadows.card};
   border: 1px solid ${colors.slate100};
   padding: ${(p) => paddingMap[p.$padding ?? "none"]};

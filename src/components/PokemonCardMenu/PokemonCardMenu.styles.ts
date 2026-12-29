@@ -30,7 +30,7 @@ export const popover = (z: number, side: "left" | "right") => css`
   }
 
   border-radius: ${radii.xl};
-  background: ${colors.white};
+  background: ${colors.surface};
   border: 1px solid ${colors.slate200};
   box-shadow: ${shadows.xl};
   overflow: hidden;

@@ -12,7 +12,9 @@ import EvolutionStage, {
 } from "@PokeComponent/EvolutionStage";
 import AddToCollectionDropdown from "@PokeComponent/AddToCollectionDropdown";
 import TeamAndCompareActions from "@PokeComponent/TeamAndCompareActions";
-import { PokeLink, PokeStatBar } from "@PokeComponent/ui";
+import CryButton from "@PokeComponent/CryButton";
+import StatusMessage from "@PokeComponent/StatusMessage";
+import { PokeButton, PokeLink, PokeStatBar } from "@PokeComponent/ui";
 import { useAppDispatch, useAppSelector } from "@PokeStore/hooks";
 import { favouritesContain, toggleFavorite } from "@PokeStore/slices/favoritesSlice";
 import {
@@ -32,11 +34,15 @@ import {
   groupByStage,
   type EvolutionNode,
 } from "@PokeUtils/evolution";
+import { DEX, findInDex } from "@PokeUtils/dex";
 import { formatMultiplier, typeDefense } from "@PokeUtils/typeChart";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import { useAppTranslation } from "@PokeI18n";
 import { STAT_LABEL_KEYS } from "@PokeI18n/config";
 import { colors } from "@PokeTheme/tokens";
+import DetailSkeleton from "./DetailSkeleton";
+import Facts from "./Facts";
+import MovesPanel from "./MovesPanel";
 import * as S from "./PokemonDetail.styles";
 
 export default function PokemonDetail() {
@@ -46,15 +52,16 @@ export default function PokemonDetail() {
   const dispatch = useAppDispatch();
   const artRef = useRef<HTMLDivElement>(null);
   const [isChoosing, setIsChoosing] = useState(false);
+  /** Stays on while evolving, so a shiny evolves into a shiny. */
+  const [isShiny, setIsShiny] = useState(false);
 
   const {
     data: target,
     isLoading,
-    isError,
-  } = useGetPokemonByNameQuery(
-    { name, globalLoader: true },
-    { skip: !name }
-  );
+    isFetching,
+    error,
+    refetch,
+  } = useGetPokemonByNameQuery(name, { skip: !name });
   // Forms such as "wormadam-plant" have no species of that name, so ask by species.
   const { data: targetSpecies } = useGetSpeciesQuery(
     target?.species.name ?? "",
@@ -74,7 +81,8 @@ export default function PokemonDetail() {
 
   const { displayed: pokemon, transition } = useEvolutionTransition(
     target,
-    (from, to) => evolutionRelation(evoNodes, from.species.name, to.species.name)
+    (from, to) => evolutionRelation(evoNodes, from.species.name, to.species.name),
+    isShiny
   );
   const { currentData: species } = useGetSpeciesQuery(
     pokemon?.species.name ?? "",
@@ -92,7 +100,7 @@ export default function PokemonDetail() {
   const goToNode = useCallback(
     async (node: EvolutionNode) => {
       setIsChoosing(false);
-      const { data } = await fetchPokemon(String(node.id), true);
+      const { data } = await fetchPokemon(evolutionPokemonName(node), true);
       navigate(`/pokemon/${data?.name ?? node.species}`);
     },
     [fetchPokemon, navigate]
@@ -130,19 +138,33 @@ export default function PokemonDetail() {
 
   usePageTitle(pokemon && titleCase(pokemon.name));
 
-  if (isLoading) return null;
+  if (isLoading) {
+    return <DetailSkeleton type={findInDex(name)?.types[0] ?? "normal"} />;
+  }
 
-  if (isError || !pokemon) {
+  if (error || !pokemon) {
+    const isMissing = error && "status" in error && error.status === 404;
     return (
-      <div css={S.notFound}>
-        <p css={S.notFoundText}>{t("LblPokemonNotFound")}</p>
-        <PokeLink to="/" variant="primaryButton" css={{ marginTop: "1rem" }}>
-          {t("LblBackToPokedex")}
-        </PokeLink>
-      </div>
+      <StatusMessage
+        tone="error"
+        title={isMissing ? t("LblPokemonNotFound") : t("LblErrorLoadPokemon")}
+        hint={isMissing ? undefined : t("LblOfflineHint")}
+        action={
+          isMissing ? (
+            <PokeLink to="/" variant="primaryButton">
+              {t("LblBackToPokedex")}
+            </PokeLink>
+          ) : (
+            <PokeButton disabled={isFetching} onClick={() => void refetch()}>
+              {isFetching ? t("LblLoading") : t("LblRetry")}
+            </PokeButton>
+          )
+        }
+      />
     );
   }
 
+  const cry = pokemon.cries.latest ?? pokemon.cries.legacy;
   const primaryType = pokemon.types[0]?.type.name ?? "normal";
   const flavor =
     species?.flavor_text_entries.find(
@@ -232,23 +254,26 @@ export default function PokemonDetail() {
               )}
             </div>
 
+            <div css={S.heroActions}>
+              {cry && <CryButton src={cry} />}
+              {pokemon.sprites.other["official-artwork"].front_shiny && (
+                <PokeButton
+                  size="sm"
+                  variant={isShiny ? "shinyOn" : "secondary"}
+                  aria-pressed={isShiny}
+                  onClick={() => setIsShiny((shiny) => !shiny)}
+                >
+                  <svg viewBox="0 0 24 24" css={S.favIcon} fill="currentColor" aria-hidden>
+                    <path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" />
+                  </svg>
+                  {t("LblShiny")}
+                </PokeButton>
+              )}
+            </div>
+
             {flavor && <p css={S.flavor}>{flavor}</p>}
 
-            <div css={S.infoGrid}>
-              <Info
-                label={t("LblHeight")}
-                value={`${(pokemon.height / 10).toFixed(1)} m`}
-              />
-              <Info
-                label={t("LblWeight")}
-                value={`${(pokemon.weight / 10).toFixed(1)} kg`}
-              />
-              <Info
-                label={t("LblBaseExp")}
-                value={`${pokemon.base_experience ?? "?"}`}
-              />
-              <Info label={t("LblOrder")} value={`${pokemon.order}`} />
-            </div>
+            <Facts pokemon={pokemon} species={species} />
           </div>
 
           <div css={S.artWrap} ref={artRef}>
@@ -307,7 +332,11 @@ export default function PokemonDetail() {
                 })}
               </p>
             )}
-            <EvolutionStage pokemon={pokemon} transition={transition} />
+            <EvolutionStage
+              pokemon={pokemon}
+              transition={transition}
+              isShiny={isShiny}
+            />
             {isChoosing && (
               <div
                 ref={scrollIntoViewIfHidden}
@@ -420,8 +449,15 @@ export default function PokemonDetail() {
           </div>
         </section>
       )}
+
+      <MovesPanel moves={pokemon.moves} />
     </div>
   );
+}
+
+/** The dex name when known; PokéAPI also accepts the number. */
+function evolutionPokemonName(node: EvolutionNode): string {
+  return DEX[node.id - 1]?.name ?? String(node.id);
 }
 
 function scrollIntoViewIfHidden(element: HTMLElement | null) {
@@ -460,15 +496,6 @@ function TypeMatchups({ types }: { types: PokemonType[] }) {
   );
 }
 
-function Info({ label, value }: { label: string; value: string }) {
-  return (
-    <div css={S.infoBox}>
-      <div css={S.infoLabel}>{label}</div>
-      <div css={S.infoValue}>{value}</div>
-    </div>
-  );
-}
-
 function EvolutionItem({
   node,
   active,
@@ -478,7 +505,7 @@ function EvolutionItem({
   active: boolean;
   onSelect: (node: EvolutionNode) => void;
 }) {
-  const { data } = useGetPokemonByNameQuery(String(node.id));
+  const { data } = useGetPokemonByNameQuery(evolutionPokemonName(node));
   return (
     <Link
       to={`/pokemon/${data?.name ?? node.species}`}
