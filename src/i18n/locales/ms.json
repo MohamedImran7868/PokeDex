@@ -184,5 +184,14 @@
   "LblQuizBest": "Terbaik",
   "LblQuizCorrect": "Betul! Ia",
   "LblQuizWrong": "Salah. Ia",
-  "LblQuizNext": "Pokémon seterusnya"
+  "LblQuizNext": "Pokémon seterusnya",
+  "LblSurprise": "Kejutkan saya dengan Pokémon",
+  "LblClose": "Tutup",
+  "LblSurpriseWaiting": "Ada sesuatu di dalam…",
+  "LblSurpriseWild": "Pokémon liar muncul!",
+  "LblSurpriseShiny": "Penemuan jarang! Ia shiny!",
+  "LblSurpriseLegendary": "Penemuan jarang! Sang legenda muncul!",
+  "LblSurpriseEscaped": "Ia terlepas! Semak sambungan anda dan cuba lagi.",
+  "LblSurpriseAgain": "Buka lagi",
+  "LblSurpriseDetails": "Lihat butiran penuh"
 }

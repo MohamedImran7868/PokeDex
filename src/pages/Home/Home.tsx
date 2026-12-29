@@ -1,6 +1,9 @@
+import { useState } from "react";
 import FilterBar from "@PokeComponent/FilterBar";
 import PokemonCard from "@PokeComponent/PokemonCard";
 import StatusMessage from "@PokeComponent/StatusMessage";
+import WildEncounter from "@PokeComponent/WildEncounter";
+import PokeBall from "@PokeComponent/WildEncounter/PokeBall";
 import { PokeButton, PokeGrid } from "@PokeComponent/ui";
 import { useAppTranslation } from "@PokeI18n";
 import { useAppDispatch, useAppSelector } from "@PokeStore/hooks";
@@ -27,13 +30,22 @@ export default function Home() {
   const isFiltered = useAppSelector(
     (s) => s.filters.search.trim() !== "" || selectPanelFilterCount(s) > 0
   );
+  const [isEncounterOpen, setIsEncounterOpen] = useState(false);
   const autoLoadRef = useAutoLoad(loadMore, hasMore, shown.length);
 
   return (
     <div css={S.page}>
       <section css={S.hero}>
         <div css={S.heroOrb} className="pokeball-bg" />
-        <div css={S.heroFloatBall} className="pokeball-bg" />
+        <button
+          type="button"
+          css={S.heroFloatBall}
+          aria-label={t("LblSurprise")}
+          title={t("LblSurprise")}
+          onClick={() => setIsEncounterOpen(true)}
+        >
+          <PokeBall />
+        </button>
         <div css={S.heroInner}>
           <p css={S.heroKicker}>
             {t("LblHomeIndexKicker", { count: generationLimit })}
@@ -60,6 +72,10 @@ export default function Home() {
         </div>
         <HeroParade key={generationLimit} generationLimit={generationLimit} />
       </section>
+
+      {isEncounterOpen && (
+        <WildEncounter onClose={() => setIsEncounterOpen(false)} />
+      )}
 
       <FilterBar />
 

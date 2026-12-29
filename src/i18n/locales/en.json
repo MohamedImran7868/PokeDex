@@ -184,5 +184,14 @@
   "LblQuizBest": "Best",
   "LblQuizCorrect": "Correct! It's",
   "LblQuizWrong": "Not quite. It's",
-  "LblQuizNext": "Next Pokémon"
+  "LblQuizNext": "Next Pokémon",
+  "LblSurprise": "Surprise me with a Pokémon",
+  "LblClose": "Close",
+  "LblSurpriseWaiting": "Something is inside…",
+  "LblSurpriseWild": "A wild Pokémon appeared!",
+  "LblSurpriseShiny": "Rare find! It's shiny!",
+  "LblSurpriseLegendary": "Rare find! A legend appeared!",
+  "LblSurpriseEscaped": "It got away! Check your connection and try again.",
+  "LblSurpriseAgain": "Open another",
+  "LblSurpriseDetails": "See full details"
 }
