@@ -20,7 +20,7 @@ Toolkit (with RTK Query). Data comes from the public
 - Install it as an app; Pokémon you opened recently work offline
 - Search by name or number, filter by type and sort
 - Save favorites and custom collections, reordered by drag and drop
-- English, Bahasa Melayu, 中文 and தமிழ்
+- English and Bahasa Melayu
 - Fits phones through wide screens, and respects reduced motion
 
 ## Tech stack

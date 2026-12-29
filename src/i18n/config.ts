@@ -50,10 +50,6 @@ export function localeToHtmlLang(locale: AppLocale): string {
   switch (locale) {
     case "ms":
       return "ms";
-    case "zh":
-      return "zh-Hans";
-    case "ta":
-      return "ta";
     default:
       return "en";
   }
