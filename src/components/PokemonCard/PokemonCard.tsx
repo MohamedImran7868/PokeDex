@@ -1,4 +1,4 @@
-import type { CSSProperties, PointerEvent } from "react";
+import { memo, type CSSProperties, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
 import AnimatedSprite from "@PokeComponent/AnimatedSprite";
 import PokemonCardMenu from "@PokeComponent/PokemonCardMenu";
@@ -19,11 +19,11 @@ export interface PokemonCardProps {
   fetchPriority?: "high" | "low" | "auto";
   linkToDetail?: boolean;
   isolateInteractiveControls?: boolean;
-  /** Position in the batch it arrived with; later cards rise in slightly later. */
-  enterIndex?: number;
+  /** Position in the batch it arrived with; later cards rise in slightly later. Null to skip the entrance. */
+  enterIndex?: number | null;
 }
 
-export default function PokemonCard({
+function PokemonCard({
   name,
   fetchPriority = "auto",
   linkToDetail = true,
@@ -34,9 +34,11 @@ export default function PokemonCard({
   const { pokemon, isError, refetch, isFav, onToggleFav, prefetchDetail } =
     usePokemonCard(name);
   const tilt = useTilt<HTMLDivElement>();
-  const enterStyle = {
-    "--card-delay": `${Math.min(enterIndex, 24) * 30}ms`,
-  } as CSSProperties;
+  const enterStyle = (
+    enterIndex === null
+      ? { animation: "none" }
+      : { "--card-delay": `${Math.min(enterIndex, 24) * 30}ms` }
+  ) as CSSProperties;
   const favLabel = isFav ? t("LblRemoveFromFavorites") : t("LblAddToFavorites");
 
   const stopDrag: ((e: PointerEvent) => void) | undefined =
@@ -141,3 +143,5 @@ export default function PokemonCard({
     </div>
   );
 }
+
+export default memo(PokemonCard);

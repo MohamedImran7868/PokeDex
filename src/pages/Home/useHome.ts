@@ -7,6 +7,7 @@ import {
 } from "@PokeStore/slices/filtersSlice";
 import type { PokemonType } from "@PokeTypes/pokemon";
 import { DEX, findInDex, matchesQuery } from "@PokeUtils/dex";
+import { useListPlace, useSavedPlace } from "./useListPlace";
 
 /** Cards added each time the end of the list comes into view. */
 export const PAGE_SIZE = 24;
@@ -39,11 +40,14 @@ export function useHome() {
   } = filters;
   const collections = useAppSelector((s) => s.collections.collections);
   const favourites = useAppSelector((s) => s.favorites.favourites);
-  const [visible, setVisible] = useState(PAGE_SIZE);
-
-  useEffect(() => {
-    setVisible(PAGE_SIZE);
-  }, [filters]);
+  const place = useSavedPlace(filters);
+  const [loaded, setLoaded] = useState({
+    filters,
+    count: place?.count ?? PAGE_SIZE,
+  });
+  // Changing a filter starts again from the first batch.
+  const visible = loaded.filters === filters ? loaded.count : PAGE_SIZE;
+  const gridRef = useListPlace(place, filters, visible);
 
   const collection = collections.find((c) => c.id === collectionFilterId);
   useEffect(() => {
@@ -82,7 +86,10 @@ export function useHome() {
     results,
     shown: results.slice(0, visible),
     hasMore: visible < results.length,
-    loadMore: () => setVisible((count) => count + PAGE_SIZE),
+    loadMore: () => setLoaded({ filters, count: visible + PAGE_SIZE }),
+    gridRef,
+    /** The visitor came back to a list that was already there. */
+    isRestored: place !== undefined,
     onPickGeneration: (limit: number) => dispatch(setGenerationLimit(limit)),
   };
 }

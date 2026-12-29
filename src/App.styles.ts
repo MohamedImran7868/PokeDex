@@ -1,7 +1,6 @@
-import { css } from "@emotion/react";
+import { css, keyframes } from "@emotion/react";
 import { colors } from "@PokeTheme/tokens";
 import { pageColumn } from "@PokeTheme/layout";
-import { riseIn } from "@PokeTheme/motion";
 
 export const appRoot = css`
   min-height: 100%;
@@ -40,4 +39,11 @@ export const footerLink = css`
   }
 `;
 
-export const routeEnter = riseIn;
+const slideIn = keyframes`
+  from { opacity: 0; transform: translateY(18px); }
+`;
+
+/* No scaling: on a long list that would swing the cards in view by a whole screen. */
+export const routeEnter = css`
+  animation: ${slideIn} 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+`;

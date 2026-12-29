@@ -4,6 +4,9 @@ import { colors, glass, radii, shadows } from "@PokeTheme/tokens";
 
 export const cardOuter = css`
   position: relative;
+  /* The browser skips cards that are off screen, which keeps long lists smooth. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 16.375rem;
   ${riseIn};
   animation-delay: var(--card-delay, 0s);
   border-radius: ${radii["2xl"]};
@@ -16,6 +19,8 @@ export const cardOuter = css`
   /* An open menu sits above the neighbouring cards. */
   &:has([aria-expanded="true"]) {
     z-index: 35;
+    /* Otherwise the card would cut the menu off at its edge. */
+    content-visibility: visible;
   }
 
   /* Not on touch screens, where hover sticks after a tap and would offset the open menu. */
@@ -50,6 +55,11 @@ export const cardShell = css`
       var(--shine),
       transparent 55%
     );
+  }
+
+  /* Drawn inside, because the card cuts off anything past its edge. */
+  &:focus-visible {
+    outline-offset: -3px;
   }
 
   &:hover::after {
