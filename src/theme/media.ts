@@ -10,4 +10,5 @@ export const mq = {
 /** Max-width breakpoints for tight mobile layouts. */
 export const mqMax = {
   xs: "@media (max-width: 399px)",
+  sm: "@media (max-width: 639px)",
 } as const;

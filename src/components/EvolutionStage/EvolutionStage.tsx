@@ -8,17 +8,27 @@ import type { EvolutionTransition } from "./useEvolutionTransition";
 import * as S from "./EvolutionStage.styles";
 
 const SPARK_COUNT = 16;
+const SHINY_SPARKLES = [
+  { left: "18%", top: "24%", delayMs: 0 },
+  { left: "74%", top: "14%", delayMs: 110 },
+  { left: "46%", top: "44%", delayMs: 220 },
+  { left: "82%", top: "56%", delayMs: 330 },
+  { left: "22%", top: "70%", delayMs: 440 },
+  { left: "60%", top: "80%", delayMs: 550 },
+];
 const MORPH_FILTER_ID = "evolution-morph";
 
 interface EvolutionStageProps {
   pokemon: Pokemon;
   transition: EvolutionTransition | null;
+  isShiny: boolean;
 }
 
 /** The detail page artwork: idles gently, and plays the evolution when there is one. */
 export default function EvolutionStage({
   pokemon,
   transition,
+  isShiny,
 }: EvolutionStageProps) {
   const { t } = useAppTranslation();
   const announcement =
@@ -35,7 +45,7 @@ export default function EvolutionStage({
         <div css={S.groundShadow} />
         <div css={S.floating}>
           <img
-            src={pokemonArtwork(pokemon)}
+            src={pokemonArtwork(pokemon, isShiny)}
             alt={pokemon.name}
             fetchPriority="high"
             decoding="async"
@@ -44,8 +54,13 @@ export default function EvolutionStage({
         </div>
       </div>
       {transition && (
-        <EvolutionEffect key={transition.id} transition={transition} />
+        <EvolutionEffect
+          key={transition.id}
+          transition={transition}
+          isShiny={isShiny}
+        />
       )}
+      {isShiny && !transition && <ShinySparkles key={pokemon.id} />}
       <span role="status" css={S.visuallyHidden}>
         {announcement}
       </span>
@@ -53,10 +68,34 @@ export default function EvolutionStage({
   );
 }
 
-function EvolutionEffect({ transition }: { transition: EvolutionTransition }) {
+/** The twinkle that shiny Pokémon make when they appear. */
+function ShinySparkles() {
+  return (
+    <div css={S.sparkles} aria-hidden>
+      {SHINY_SPARKLES.map(({ left, top, delayMs }) => (
+        <svg
+          key={delayMs}
+          viewBox="0 0 24 24"
+          css={S.sparkle}
+          style={{ left, top, animationDelay: `${delayMs}ms` }}
+        >
+          <path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
+function EvolutionEffect({
+  transition,
+  isShiny,
+}: {
+  transition: EvolutionTransition;
+  isShiny: boolean;
+}) {
   const { from, to, kind, durationMs } = transition;
-  const fromSrc = pokemonArtwork(from);
-  const toSrc = pokemonArtwork(to);
+  const fromSrc = pokemonArtwork(from, isShiny);
+  const toSrc = pokemonArtwork(to, isShiny);
   const typeColor = colors.types[to.types[0]?.type.name ?? "normal"];
   const style = {
     "--evo-duration": `${durationMs}ms`,

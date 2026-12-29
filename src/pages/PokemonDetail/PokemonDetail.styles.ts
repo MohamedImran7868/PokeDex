@@ -1,6 +1,6 @@
 import { css, keyframes } from "@emotion/react";
 import { heroDimming } from "@PokeComponent/EvolutionStage/EvolutionStage.styles";
-import { colors, radii, shadows } from "@PokeTheme/tokens";
+import { colors, glass, radii, shadows } from "@PokeTheme/tokens";
 import { mq, mqMax } from "@PokeTheme/media";
 
 const float = keyframes`
@@ -84,7 +84,7 @@ export const favToggle = (isFav: boolean) => css`
     box-shadow: ${shadows.md};
   `
     : `
-    background: ${colors.white};
+    background: ${colors.surface};
     color: ${colors.slate700};
     border: 1px solid ${colors.slate200};
     &:hover {
@@ -119,7 +119,7 @@ export const heroBlur = css`
   width: 18rem;
   height: 18rem;
   border-radius: ${radii.full};
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--glow);
   filter: blur(40px);
 `;
 
@@ -164,7 +164,6 @@ export const nameTitle = css`
   font-weight: 800;
   text-transform: capitalize;
   color: ${colors.slate900};
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.4);
   line-height: 1.1;
   overflow-wrap: anywhere;
 
@@ -190,7 +189,7 @@ export const tagLegendary = css`
   font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: ${colors.slate900};
+  color: ${colors.ink};
   background: ${colors.pokeyellow};
 `;
 
@@ -213,21 +212,28 @@ export const flavor = css`
   overflow-wrap: anywhere;
 `;
 
+export const heroActions = css`
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+`;
+
 export const infoGrid = css`
-  margin-top: 1.25rem;
+  margin: 1.25rem 0 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
 
   ${mq.sm} {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 `;
 
 export const infoBox = css`
   border-radius: ${radii.xl};
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid ${colors.white};
+  background: ${glass(0.7)};
+  border: 1px solid ${glass(1)};
   padding: 0.5rem 0.75rem;
 `;
 
@@ -240,6 +246,7 @@ export const infoLabel = css`
 `;
 
 export const infoValue = css`
+  margin: 0;
   font-size: 1rem;
   font-weight: 700;
   color: ${colors.slate900};
@@ -291,7 +298,7 @@ export const evoNavBtn = css`
     height: 2.75rem;
     width: 2.75rem;
   }
-  background: rgba(255, 255, 255, 0.92);
+  background: ${glass(0.92)};
   color: ${colors.slate700};
   border: 1px solid ${colors.slate200};
   box-shadow: ${shadows.md};
@@ -301,8 +308,8 @@ export const evoNavBtn = css`
     color 0.15s ease;
 
   &:hover {
-    background: ${colors.white};
-    color: ${colors.pokered};
+    background: ${colors.surface};
+    color: ${colors.accent};
   }
 `;
 
@@ -331,7 +338,7 @@ export const evoCounter = css`
   transform: translateX(-50%);
   font-size: 0.75rem;
   font-weight: 600;
-  color: rgba(71, 85, 105, 0.9);
+  color: ${colors.slate600};
   font-variant-numeric: tabular-nums;
 `;
 
@@ -360,7 +367,7 @@ export const evoPicker = css`
   padding: 0.5rem;
   margin-right: 2.75rem;
   border-radius: ${radii["3xl"]};
-  background: ${colors.white};
+  background: ${colors.surface};
   box-shadow: ${shadows.xl};
   overflow: auto;
 
@@ -428,7 +435,7 @@ export const twoCol = css`
 
 export const panel = css`
   border-radius: ${radii["2xl"]};
-  background: ${colors.white};
+  background: ${colors.surface};
   box-shadow: ${shadows.card};
   border: 1px solid ${colors.slate100};
   padding: 1.5rem;
@@ -500,7 +507,7 @@ export const hiddenTag = css`
   padding: 0.125rem 0.5rem;
   border-radius: ${radii.full};
   background: ${colors.slate900};
-  color: ${colors.white};
+  color: ${colors.surface};
 `;
 
 export const matchups = css`
@@ -574,16 +581,6 @@ export const evoChevron = css`
   width: 1.5rem;
   height: 1.5rem;
   color: ${colors.slate400};
-`;
-
-export const notFound = css`
-  text-align: center;
-  padding: 4rem 1rem;
-`;
-
-export const notFoundText = css`
-  color: ${colors.rose600};
-  font-weight: 600;
 `;
 
 export const evoItem = (active: boolean) => css`

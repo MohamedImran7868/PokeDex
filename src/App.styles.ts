@@ -18,7 +18,7 @@ export const main = css`
 
 export const footer = css`
   border-top: 1px solid ${colors.slate200};
-  background: ${colors.white};
+  background: ${colors.surface};
 `;
 
 export const footerInner = css`
@@ -32,7 +32,7 @@ export const footerInner = css`
 
 export const footerLink = css`
   font-weight: 600;
-  color: ${colors.pokered};
+  color: ${colors.accent};
   text-decoration: none;
 
   &:hover {

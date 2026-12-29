@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc && tsc -p tsconfig.node.json && vite build",
     "lint": "eslint .",
+    "data": "node scripts/build-data.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist node_modules",
     "clean cache": "rm -rf .vite"
@@ -33,6 +34,7 @@
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
     "typescript": "^5.5.4",
-    "vite": "^5.4.3"
+    "vite": "^5.4.3",
+    "vite-plugin-pwa": "^2.0.0"
   }
 }

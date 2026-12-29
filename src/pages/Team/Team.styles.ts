@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import { mq } from "@PokeTheme/media";
 import { riseIn } from "@PokeTheme/motion";
-import { colors, radii, shadows } from "@PokeTheme/tokens";
+import { colors, glass, radii, shadows } from "@PokeTheme/tokens";
 
 export const pickerRow = css`
   display: flex;
@@ -41,7 +41,7 @@ export const slot = css`
   min-height: 13rem;
   border-radius: ${radii["2xl"]};
   border: 1px solid ${colors.slate100};
-  background-color: ${colors.white};
+  background-color: ${colors.surface};
   box-shadow: ${shadows.card};
 `;
 
@@ -82,15 +82,15 @@ export const removeBtn = css`
   height: 2rem;
   border: none;
   border-radius: ${radii.full};
-  background: rgba(255, 255, 255, 0.8);
+  background: ${glass(0.8)};
   color: ${colors.slate600};
   font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
 
   &:hover {
-    background: ${colors.white};
-    color: ${colors.pokered};
+    background: ${colors.surface};
+    color: ${colors.accent};
   }
 `;
 
@@ -103,7 +103,7 @@ export const emptySlot = css`
   min-height: 13rem;
   border-radius: ${radii["2xl"]};
   border: 1px dashed ${colors.slate300};
-  background: ${colors.white};
+  background: ${colors.surface};
   font-size: 0.875rem;
   font-weight: 600;
   color: ${colors.slate500};
@@ -112,7 +112,7 @@ export const emptySlot = css`
 export const emptyBall = css`
   width: 3rem;
   height: 3rem;
-  border: 2px solid ${colors.slate900};
+  border: 2px solid ${colors.ink};
   border-radius: ${radii.full};
   opacity: 0.4;
 `;
@@ -172,7 +172,7 @@ export const table = css`
   th:first-of-type {
     position: sticky;
     left: 0;
-    background: ${colors.white};
+    background: ${colors.surface};
     text-align: left;
   }
 
@@ -196,11 +196,11 @@ export const cell = (multiplier: number) => css`
   border-radius: ${radii.md};
   font-weight: 700;
   ${multiplier > 1
-    ? `background: ${multiplier > 2 ? colors.rose600 : colors.rose200}; color: ${
+    ? `background: ${multiplier > 2 ? colors.roseStrong : colors.rose200}; color: ${
         multiplier > 2 ? colors.white : colors.rose700
       };`
     : multiplier < 1
-      ? "background: #d1fae5; color: #065f46;"
+      ? `background: ${colors.good50}; color: ${colors.good700};`
       : `color: ${colors.slate400};`}
 `;
 
@@ -215,6 +215,54 @@ export const statHead = css`
   display: flex;
   justify-content: space-between;
   margin-bottom: 0.25rem;
+  font-size: 0.8125rem;
+  color: ${colors.slate600};
+`;
+
+export const suggestions = css`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  ${mq.sm} {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  ${mq.lg} {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+`;
+
+export const suggestion = css`
+  ${riseIn};
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem 0.5rem;
+  border-radius: ${radii.xl};
+  background: ${colors.slate50};
+  text-align: center;
+`;
+
+export const suggestionLink = css`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+`;
+
+export const suggestionSprite = css`
+  width: 5rem;
+  height: 5rem;
+`;
+
+export const covers = css`
+  flex: 1;
+  margin: 0.5rem 0 0.75rem;
   font-size: 0.8125rem;
   color: ${colors.slate600};
 `;

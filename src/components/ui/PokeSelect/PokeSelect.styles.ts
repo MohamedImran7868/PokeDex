@@ -6,7 +6,7 @@ export const PokeSelectField = styled("select")`
   font-size: 0.875rem;
   font-weight: 500;
   color: ${colors.slate900};
-  background: ${colors.white};
+  background: ${colors.surface};
   border: 1px solid ${colors.slate200};
   border-radius: ${radii.xl};
   padding: 0.75rem 1rem;

@@ -8,7 +8,6 @@ import {
 import { arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import { useEffect, useMemo, useState } from "react";
 import { useAppDispatch, useAppSelector } from "@PokeStore/hooks";
-import { useGetPokemonListQuery } from "@PokeStore/services/pokemonApi";
 import {
   createCollection,
   deleteCollection,
@@ -16,20 +15,10 @@ import {
   setCollectionPokemonOrder,
 } from "@PokeStore/slices/collectionsSlice";
 import { getLabel } from "@PokeI18n";
-import { getIdFromUrl } from "@PokeUtils/typeColors";
 
 export function useCollections() {
   const dispatch = useAppDispatch();
   const collections = useAppSelector((s) => s.collections.collections);
-
-  const { data: dexData } = useGetPokemonListQuery({ limit: 1025, offset: 0 });
-  const nationalDexByName = useMemo(() => {
-    const m = new Map<string, number>();
-    dexData?.results.forEach((r) => {
-      m.set(r.name, getIdFromUrl(r.url));
-    });
-    return m;
-  }, [dexData]);
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [newCollectionName, setNewCollectionName] = useState("");
@@ -120,7 +109,6 @@ export function useCollections() {
   return {
     dispatch,
     collections,
-    nationalDexByName,
     selectedId,
     setSelectedId,
     newCollectionName,

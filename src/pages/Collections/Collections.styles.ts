@@ -33,7 +33,7 @@ export const kicker = css`
   font-family: ${fonts.display};
   font-size: 0.75rem;
   letter-spacing: 0.2em;
-  color: ${colors.pokered};
+  color: ${colors.accent};
   margin: 0 0 0.25rem;
 `;
 
@@ -56,7 +56,7 @@ export const lead = css`
 
 export const card = css`
   border-radius: ${radii["2xl"]};
-  background: ${colors.white};
+  background: ${colors.surface};
   padding: 1rem;
   box-shadow: ${shadows.card};
 `;
@@ -171,6 +171,8 @@ export const renameInput = css`
   border: 1px solid ${colors.slate200};
   padding: 0.375rem 0.5rem;
   font-family: inherit;
+  color: inherit;
+  background: ${colors.surface};
 
   &:focus {
     outline: none;
@@ -223,7 +225,7 @@ export const pokeLink = css`
   text-decoration: none;
 
   &:hover {
-    color: ${colors.pokered};
+    color: ${colors.accent};
   }
 `;
 
@@ -249,34 +251,6 @@ export const main = css`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-`;
-
-export const dashedPanel = css`
-  border-radius: ${radii["3xl"]};
-  border: 1px dashed ${colors.slate300};
-  background: ${colors.white};
-  text-align: center;
-  padding: 5rem 1rem;
-`;
-
-export const dashedPanelSm = css`
-  border-radius: ${radii["3xl"]};
-  border: 1px dashed ${colors.slate300};
-  background: ${colors.white};
-  text-align: center;
-  padding: 4rem 1rem;
-`;
-
-export const mutedTitle = css`
-  margin: 0;
-  font-weight: 600;
-  color: ${colors.slate700};
-`;
-
-export const mutedHint = css`
-  margin: 0.5rem 0 0;
-  font-size: 0.875rem;
-  color: ${colors.slate500};
 `;
 
 export const headerRow = css`

@@ -28,15 +28,9 @@ export interface NamedAPIResource {
   url: string;
 }
 
-export interface PokemonListResponse {
-  count: number;
-  next: string | null;
-  previous: string | null;
-  results: NamedAPIResource[];
-}
-
 export interface PokemonSprites {
   front_default: string | null;
+  front_shiny: string | null;
   other: {
     "official-artwork": {
       front_default: string | null;
@@ -51,6 +45,7 @@ export interface PokemonSprites {
     /** Animated GIFs. */
     showdown?: {
       front_default: string | null;
+      front_shiny: string | null;
     };
   };
 }
@@ -72,14 +67,24 @@ export interface PokemonTypeSlot {
   type: { name: PokemonType; url: string };
 }
 
+export interface PokemonMove {
+  move: NamedAPIResource;
+  version_group_details: {
+    level_learned_at: number;
+    move_learn_method: NamedAPIResource;
+    version_group: NamedAPIResource;
+  }[];
+}
+
 export interface Pokemon {
   id: number;
   name: string;
   height: number;
   weight: number;
-  base_experience: number | null;
-  order: number;
   sprites: PokemonSprites;
+  /** Ogg recordings. "legacy" is the older, 8-bit one. */
+  cries: { latest: string | null; legacy: string | null };
+  moves: PokemonMove[];
   stats: PokemonStat[];
   abilities: PokemonAbility[];
   types: PokemonTypeSlot[];
@@ -99,6 +104,12 @@ export interface PokemonSpecies {
   habitat: NamedAPIResource | null;
   is_legendary: boolean;
   is_mythical: boolean;
+  /** 0 to 255; higher is easier. */
+  capture_rate: number;
+  /** Eighths that are female, or -1 for no gender. */
+  gender_rate: number;
+  egg_groups: NamedAPIResource[];
+  generation: NamedAPIResource;
   evolution_chain: { url: string };
 }
 

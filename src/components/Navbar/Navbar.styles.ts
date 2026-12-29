@@ -51,10 +51,11 @@ export const brand = css`
 
 export const pokeball = css`
   position: relative;
+  flex-shrink: 0;
   width: 2.5rem;
   height: 2.5rem;
   border-radius: ${radii.full};
-  border: 2px solid ${colors.slate900};
+  border: 2px solid ${colors.ink};
   box-shadow: ${shadows.md};
 `;
 
@@ -80,10 +81,20 @@ export const brandSubtitle = css`
   ${mq.sm} {
     font-size: 0.875rem;
   }
+
+  /* The links need the room here. */
+  ${mq.lg} {
+    display: none;
+  }
+
+  ${mq.xl} {
+    display: block;
+  }
 `;
 
 export const navRow = css`
   display: none;
+  margin-left: auto;
   align-items: center;
   gap: 0.25rem;
 
@@ -93,7 +104,17 @@ export const navRow = css`
   }
 `;
 
-export const menuBtn = css`
+export const controls = css`
+  display: flex;
+  gap: 0.5rem;
+`;
+
+export const themeIcon = css`
+  width: 1.25rem;
+  height: 1.25rem;
+`;
+
+export const iconBtn = css`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -109,7 +130,9 @@ export const menuBtn = css`
   &:hover {
     background: rgba(255, 255, 255, 0.25);
   }
+`;
 
+export const menuBtn = css`
   ${mq.lg} {
     display: none;
   }
@@ -167,7 +190,7 @@ export const mobileDropdown = css`
   gap: 0.25rem;
   padding: 0.5rem;
   border-radius: ${radii.xl};
-  background: ${colors.white};
+  background: ${colors.surface};
   box-shadow: ${shadows.xl};
 
   a {
@@ -257,7 +280,7 @@ export const countBadge = css`
   padding: 0 0.25rem;
   border-radius: ${radii.full};
   background: ${colors.pokeyellow};
-  color: ${colors.slate900};
+  color: ${colors.ink};
   font-size: 0.75rem;
   font-weight: 700;
   ${popIn};
@@ -267,7 +290,7 @@ export const languageSelect = css`
   padding: 0.5rem;
   border: 1px solid ${colors.slate200};
   border-radius: ${radii.lg};
-  background: ${colors.white};
+  background: ${colors.surface};
   color: ${colors.slate700};
   font: inherit;
   font-size: 0.8125rem;

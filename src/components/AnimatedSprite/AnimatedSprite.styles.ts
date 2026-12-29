@@ -1,4 +1,6 @@
 import { css, keyframes } from "@emotion/react";
+import { pulsing } from "@PokeTheme/motion";
+import { colors, radii } from "@PokeTheme/tokens";
 
 const bob = keyframes`
   0%,
@@ -15,6 +17,23 @@ export const frame = css`
   display: block;
   width: 100%;
   height: 100%;
+`;
+
+/** Stands in for a picture that is loading, or a grey Poké Ball for one that failed. */
+export const placeholder = (isLoading: boolean) => css`
+  position: absolute;
+  inset: 18%;
+  border-radius: ${radii.full};
+  ${isLoading
+    ? css`
+        background: ${colors.slate200};
+        opacity: 0.6;
+        ${pulsing};
+      `
+    : css`
+        filter: grayscale(1);
+        opacity: 0.25;
+      `}
 `;
 
 export const still = css`

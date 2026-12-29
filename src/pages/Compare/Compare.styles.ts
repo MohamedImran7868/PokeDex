@@ -67,7 +67,7 @@ export const card = css`
   ${riseIn};
   border: 1px solid ${colors.slate100};
   box-shadow: ${shadows.card};
-  background-color: ${colors.white};
+  background-color: ${colors.surface};
   color: inherit;
   text-decoration: none;
 
@@ -80,7 +80,7 @@ export const emptyCard = css`
   ${cardBase};
   gap: 1rem;
   border: 1px dashed ${colors.slate300};
-  background: ${colors.white};
+  background: ${colors.surface};
   font-weight: 600;
   color: ${colors.slate500};
 `;
@@ -88,7 +88,7 @@ export const emptyCard = css`
 export const emptyBall = css`
   width: 4rem;
   height: 4rem;
-  border: 2px solid ${colors.slate900};
+  border: 2px solid ${colors.ink};
   border-radius: ${radii.full};
   opacity: 0.5;
 `;
@@ -218,7 +218,7 @@ export const multiplier = (multiplier: number) => css`
   font-size: 1.25rem;
   font-weight: 800;
   color: ${multiplier > 1
-    ? "#047857"
+    ? colors.good700
     : multiplier < 1
       ? colors.rose700
       : colors.slate600};

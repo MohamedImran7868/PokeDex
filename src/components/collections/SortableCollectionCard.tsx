@@ -7,15 +7,12 @@ interface Props {
   /** Must match `name` and be unique within the sortable list. */
   sortableId: string;
   name: string;
-  /** National Dex id for optimistic sprite (same as dashboard). */
-  id?: number;
 }
 
 /** Whole card is draggable; fav + burger menu opt out via PokemonCard props. */
 export default function SortableCollectionCard({
   sortableId,
   name,
-  id,
 }: Props) {
   const {
     attributes,
@@ -43,7 +40,6 @@ export default function SortableCollectionCard({
     >
       <PokemonCard
         name={name}
-        id={id && id > 0 ? id : undefined}
         linkToDetail={false}
         isolateInteractiveControls
         fetchPriority="low"

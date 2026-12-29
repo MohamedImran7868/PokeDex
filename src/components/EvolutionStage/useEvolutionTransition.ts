@@ -33,18 +33,19 @@ function preloadArtwork(src: string): Promise<void> {
  */
 export function useEvolutionTransition(
   target: Pokemon | undefined,
-  relate: (from: Pokemon, to: Pokemon) => EvolutionRelation
+  relate: (from: Pokemon, to: Pokemon) => EvolutionRelation,
+  isShiny: boolean
 ) {
   const reducedMotion = usePrefersReducedMotion();
   const [displayed, setDisplayed] = useState(target);
   const [transition, setTransition] = useState<EvolutionTransition | null>(null);
-  const latest = useRef({ displayed, relate, reducedMotion });
-  latest.current = { displayed, relate, reducedMotion };
+  const latest = useRef({ displayed, relate, reducedMotion, isShiny });
+  latest.current = { displayed, relate, reducedMotion, isShiny };
   const nextId = useRef(0);
 
   useEffect(() => {
     if (!target) return;
-    const { displayed: from, relate, reducedMotion } = latest.current;
+    const { displayed: from, relate, reducedMotion, isShiny } = latest.current;
     setTransition(null);
 
     const kind = from && !reducedMotion ? relate(from, target) : "none";
@@ -57,7 +58,7 @@ export function useEvolutionTransition(
     const timers: number[] = [];
     const durationMs = DURATION_MS[kind];
 
-    void preloadArtwork(pokemonArtwork(target)).then(() => {
+    void preloadArtwork(pokemonArtwork(target, isShiny)).then(() => {
       if (cancelled) return;
       nextId.current += 1;
       setTransition({ id: nextId.current, kind, from, to: target, durationMs });
