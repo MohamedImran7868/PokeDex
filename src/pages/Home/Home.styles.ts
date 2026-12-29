@@ -16,6 +16,17 @@ const float = keyframes`
   }
 `;
 
+const beckon = keyframes`
+  0%, 70%, 100% { transform: rotate(0deg); box-shadow: 0 0 0.5rem rgba(255, 203, 5, 0.35); }
+  76%, 88% { transform: rotate(-14deg); }
+  82%, 94% { transform: rotate(14deg); box-shadow: 0 0 1.75rem rgba(255, 203, 5, 0.9); }
+`;
+
+const wiggle = keyframes`
+  25% { transform: rotate(-16deg); }
+  75% { transform: rotate(16deg); }
+`;
+
 const drift = keyframes`
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -63,20 +74,41 @@ export const heroOrb = css`
   filter: blur(6px);
 `;
 
+/** Opens a surprise Pokémon. Glows so it looks worth pressing. */
 export const heroFloatBall = css`
-  /* Would sit behind the title on a phone. */
-  display: none;
   position: absolute;
-  right: 2.5rem;
-  top: 1.5rem;
-  width: 5rem;
-  height: 5rem;
+  right: 1rem;
+  top: 0.875rem;
+  z-index: 1;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  border: none;
   border-radius: 9999px;
-  opacity: 0.6;
+  background: none;
+  cursor: pointer;
   animation: ${float} 4s ease-in-out infinite;
 
-  ${mq.sm} {
+  svg {
     display: block;
+    border-radius: 9999px;
+    animation: ${beckon} 4s ease-in-out infinite;
+  }
+
+  &:hover svg {
+    animation: ${wiggle} 0.5s ease-in-out infinite;
+  }
+
+  &:focus-visible {
+    outline: 3px solid ${colors.pokeyellow};
+    outline-offset: 4px;
+  }
+
+  ${mq.sm} {
+    right: 2.5rem;
+    top: 1.5rem;
+    width: 5rem;
+    height: 5rem;
   }
 `;
 
@@ -126,6 +158,11 @@ export const heroKicker = css`
 `;
 
 export const heroTitle = css`
+  ${onPhone} {
+    /* Room for the Poké Ball. */
+    padding-right: 4.5rem;
+  }
+
   margin: 0;
   font-size: clamp(1.5rem, 1rem + 2.7vw, 4rem);
   font-weight: 800;

@@ -15,6 +15,7 @@ Toolkit (with RTK Query). Data comes from the public
   suggested that cover those weak spots
 - See every move a Pokémon learns, by game and by how it learns it
 - Hear cries, and switch to shiny colours (which carry over when it evolves)
+- Press the Poké Ball on the home page for a surprise Pokémon, sometimes a rare one
 - Play "Who's that Pokémon?" and keep a streak going
 - Dark mode, which follows the device until you choose
 - Install it as an app; Pokémon you opened recently work offline
