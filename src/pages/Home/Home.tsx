@@ -26,6 +26,8 @@ export default function Home() {
     hasMore,
     loadMore,
     onPickGeneration,
+    gridRef,
+    isRestored,
   } = useHome();
   const isFiltered = useAppSelector(
     (s) => s.filters.search.trim() !== "" || selectPanelFilterCount(s) > 0
@@ -108,21 +110,27 @@ export default function Home() {
               </button>
             )}
           </div>
-          <PokeGrid>
+          <PokeGrid ref={gridRef}>
             {shown.map((p, i) => (
               <PokemonCard
                 key={p.name}
                 name={p.name}
                 fetchPriority={i < 18 ? "high" : "low"}
-                enterIndex={i % PAGE_SIZE}
+                enterIndex={isRestored || i >= PAGE_SIZE ? null : i}
               />
             ))}
           </PokeGrid>
           {hasMore && (
             <div css={S.loadMoreWrap} ref={autoLoadRef}>
-              <PokeButton size="lg" variant="primary" onClick={loadMore}>
-                {t("LblLoadMore")}
-              </PokeButton>
+              <button
+                type="button"
+                css={S.loadMoreBall}
+                aria-label={t("LblLoadMore")}
+                title={t("LblLoadMore")}
+                onClick={loadMore}
+              >
+                <PokeBall />
+              </button>
             </div>
           )}
         </>

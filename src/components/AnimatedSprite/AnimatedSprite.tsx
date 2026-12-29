@@ -42,7 +42,7 @@ function spriteSources(
 }
 
 /**
- * Shows the still sprite at once and swaps in the animated one when it arrives.
+ * Fetches the still sprite (about 1 KB) ahead of scrolling, shows it at once and swaps in the animated one when it arrives.
  * Pokémon without an animated sprite keep the still one with an idle bob.
  */
 export default function AnimatedSprite({
@@ -63,7 +63,6 @@ export default function AnimatedSprite({
     !reducedMotion && animated !== null && animated !== failedSrc;
   const isAnimatedReady = showAnimated && loaded?.src === animated;
   const stillStatus = stillState?.src === still ? stillState.status : "loading";
-  const loading = fetchPriority === "high" ? "eager" : "lazy";
 
   return (
     <span css={S.frame}>
@@ -76,7 +75,6 @@ export default function AnimatedSprite({
       <img
         src={still}
         alt={pokemon.name}
-        loading={loading}
         decoding="async"
         fetchPriority={fetchPriority}
         onLoad={() => setStillState({ src: still, status: "loaded" })}
@@ -91,7 +89,7 @@ export default function AnimatedSprite({
         <img
           src={animated}
           alt=""
-          loading={loading}
+          loading={fetchPriority === "high" ? "eager" : "lazy"}
           decoding="async"
           onLoad={(e) =>
             setLoaded({ src: animated, style: spriteSize(e.currentTarget) })

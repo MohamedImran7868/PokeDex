@@ -225,3 +225,22 @@ export const loadMoreWrap = css`
   justify-content: center;
   padding-top: 1rem;
 `;
+
+const roll = keyframes`
+  to { transform: rotate(360deg); }
+`;
+
+export const loadMoreBall = css`
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+
+  svg {
+    display: block;
+    animation: ${roll} 0.9s linear infinite;
+  }
+`;

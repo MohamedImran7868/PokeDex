@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 
+/** Far enough ahead that a fast scroll does not catch up with it. */
+const LOAD_AHEAD = "3000px";
+
 /**
- * Loads the next batch shortly before the returned element scrolls into view.
+ * Loads the next batch well before the returned element scrolls into view.
  * `shownCount` re-arms it, because a tall screen can still show the element after a batch.
  */
 export function useAutoLoad(
@@ -21,7 +24,7 @@ export function useAutoLoad(
         observer.disconnect();
         latestLoadMore.current();
       },
-      { rootMargin: "300px" }
+      { rootMargin: LOAD_AHEAD }
     );
     observer.observe(element);
     return () => observer.disconnect();
